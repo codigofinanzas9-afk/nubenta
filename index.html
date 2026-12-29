@@ -99,6 +99,33 @@ body.light .solution-final-cta{background:linear-gradient(115deg,#123f50,#17657b
 body.light .drop-icon,body.light .card-icon,body.light .sector-icon,body.light .solution-module-icon{
   color:#155568!important;
 }
+
+/* Iconografía visible en Soluciones e Industrias, sin fondos */
+.industry-icon{
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ width:38px;
+ height:38px;
+ margin:0!important;
+ padding:0!important;
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ color:#69c5d2!important;
+ font-size:25px!important;
+ line-height:1!important;
+}
+body.light .industry-icon{color:#155568!important}
+.card-icon{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ color:#69c5d2!important;
+}
+body.light .card-icon{color:#155568!important}
 </style>
 </head>
 <body>
@@ -193,7 +220,7 @@ function renderHome(){document.getElementById('mainContent').innerHTML=`
 <section class="trust"><div class="shell trust-inner"><div class="trust-label">Pensada para distintos modelos de negocio</div><div class="trust-tags"><span>Pequeñas empresas</span><span>PyMEs</span><span>Estudios contables</span><span>Corporaciones</span></div></div></section>
 <section class="section" id="soluciones-destacadas"><div class="shell"><div class="section-head"><div class="section-kicker">Soluciones</div><h2>Las áreas de tu negocio, trabajando conectadas.</h2><p>Una plataforma modular para ordenar la operación diaria y consultar la información clave de tu empresa.</p></div><div class="cards">${menuData.soluciones.map(x=>card(x[0],x[1],x[2])).join('')}</div></div></section>
 <section class="section alt"><div class="shell flow-section"><div><div class="section-kicker">Procesos integrados</div><h2>Menos doble carga. Más visibilidad.</h2><p style="color:var(--muted)">Una operación puede alimentar distintos procesos: una compra impacta en proveedores, inventario, pagos y contabilidad; una venta conecta clientes, stock, cobranzas e informes.</p><a class="btn btn-outline" href="./app.html" style="margin-top:14px">Conocer NUBENTA →</a></div><div class="flow-list"><div class="flow-row"><span class="flow-number">01</span><div><strong>Compras y proveedores</strong><p>Ordená pedidos, recepciones y obligaciones de pago.</p></div></div><div class="flow-row"><span class="flow-number">02</span><div><strong>Inventario y logística</strong><p>Seguí existencias, depósitos y movimientos.</p></div></div><div class="flow-row"><span class="flow-number">03</span><div><strong>Ventas y clientes</strong><p>Gestioná presupuestos, pedidos y cobranzas.</p></div></div><div class="flow-row"><span class="flow-number">04</span><div><strong>Contabilidad y finanzas</strong><p>Consultá resultados y registros vinculados a la operación.</p></div></div></div></div></section>
-<section class="section"><div class="shell"><div class="section-head"><div class="section-kicker">Industrias</div><h2>Una plataforma adaptable a tu actividad.</h2><p>Elegí tu sector para conocer qué procesos puede acompañar NUBENTA.</p></div><div class="industry-grid">${menuData.industrias.slice(0,8).map(x=>`<a class="industry" href="#${slug(x[0])}" data-page="${slug(x[0])}"><span>${x[2]}</span><strong>${escapeHtml(x[0])}</strong></a>`).join('')}</div></div></section>
+<section class="section"><div class="shell"><div class="section-head"><div class="section-kicker">Industrias</div><h2>Una plataforma adaptable a tu actividad.</h2><p>Elegí tu sector para conocer qué procesos puede acompañar NUBENTA.</p></div><div class="industry-grid">${menuData.industrias.slice(0,8).map(x=>`<a class="industry" href="#${slug(x[0])}" data-page="${slug(x[0])}"><span class="industry-icon" aria-hidden="true">${x[2]}</span><strong>${escapeHtml(x[0])}</strong></a>`).join('')}</div></div></section>
 <section class="section alt"><div class="shell"><div class="section-head"><div class="section-kicker">Empresas que eligen NUBENTA</div><h2>Hecha para distintos equipos y sectores.</h2><p>Una propuesta para comercios, industrias, estudios contables y empresas de toda Argentina.</p></div><div class="sector-grid">${[['Comercios','▣'],['Industrias','⚙'],['Agroindustria','♧'],['Empresas','▦'],['Estudios contables','▥'],['Distribuidores','⇄']].map(x=>`<div class="sector"><span class="sector-icon">${x[1]}</span><strong>${x[0]}</strong></div>`).join('')}</div><p class="legal-note">En esta etapa se muestran categorías de empresas, no clientes, logotipos ni testimonios. Las referencias reales se incorporarán únicamente con autorización.</p></div></section>
 <section class="section" id="planes"><div class="shell"><div class="section-head"><div class="section-kicker">Planes y precios</div><h2>Probá NUBENTA durante 15 días.</h2><p>Acceso de prueba completo, sin tarjeta ni pago inicial. Después elegís libremente tu plan.</p></div><div class="pricing">${[['Esencial','$24.900','$253.980','Para emprendedores y pequeñas empresas',['1 empresa','1 usuario','Contabilidad y gestión básica']],['Pro','$44.900','$457.980','Para empresas en crecimiento',['Hasta 3 empresas','Hasta 3 usuarios','Finanzas, inventarios y gestión avanzada']],['Estudios','$79.900','$814.980','Para contadores y estudios contables',['Hasta 10 empresas cliente','Hasta 10 usuarios','Herramientas para estudios']]].map((p,i)=>`<article class="price-card ${i===1?'recommended':''}">${i===1?'<span class="recommended-label">RECOMENDADO</span>':''}<h3>${p[0]}</h3><div class="desc">${p[3]}</div><div class="price">${p[1]} <small>/ mes</small></div><div class="annual">Anual: ${p[2]} · 15% de descuento</div><ul>${p[4].map(f=>`<li>${f}</li>`).join('')}<li>15 días de prueba gratuita</li></ul><a class="btn ${i===1?'btn-primary':'btn-outline'}" href="./app.html">Elegir ${p[0]}</a></article>`).join('')}</div><p class="legal-note">Precios de lanzamiento propuestos en pesos argentinos. Importes y alcance sujetos a condiciones comerciales finales; impuestos según corresponda. La contratación y los cobros reales requieren que el medio de pago esté conectado.</p></div></section>
 <section class="section alt"><div class="shell"><div class="cta-band"><div><h2>Empezá a ordenar tu empresa.</h2><p>Conocé NUBENTA con 15 días de acceso completo.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></div></div></section>`;
