@@ -171,6 +171,22 @@ body.light .solution-module-icon{color:#69c5d2!important}
 }
 .industry-drop-icon svg{stroke:#69c5d2!important;overflow:visible}
 body.light .industry-drop-icon{color:#69c5d2!important}
+
+/* Recursos: iconos SVG visibles y alineados en el desplegable */
+.resource-drop-icon{
+ width:38px!important;height:38px!important;min-width:38px!important;
+ flex:0 0 38px!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#69c5d2!important;font-size:0!important;line-height:0!important;
+}
+.resource-drop-icon .solution-svg{
+ display:block!important;width:32px!important;height:32px!important;
+ min-width:32px!important;flex:0 0 32px!important;margin:0!important;
+}
+.resource-drop-icon svg{stroke:#69c5d2!important;overflow:visible}
+body.light .resource-drop-icon{color:#69c5d2!important}
 </style>
 </head>
 <body>
@@ -244,7 +260,12 @@ const menuData={
   ['Comercio minorista','Ventas, compras, caja e inventarios para comercios.','▣'],['Manufactura e industria','Materiales, fabricación, costos y control.','⚙'],['Agroindustria','Gestión de operaciones, compras y costos del sector.','♧'],['Construcción y proyectos','Presupuestos, obras, materiales y seguimiento.','⌂'],['Distribuidores y mayoristas','Pedidos, depósitos, logística y cuentas comerciales.','⇄'],['Droguerías y laboratorios','Productos, lotes, vencimientos y trazabilidad.','✚'],['Hotelería y turismo','Operación, reservas, ingresos y gastos.','⌑'],['Empresas de servicios','Clientes, proyectos, horas y rentabilidad.','◇'],['Estudios contables','Clientes, obligaciones, cierres y reportes.','▥'],['Corporaciones y PyMEs','Procesos, áreas, permisos y datos consolidados.','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V6a2 2 0 0 1 2-2h7v17M14 10h3a2 2 0 0 1 2 2v9"/><path d="M8 8h2M8 12h2M8 16h2M16 14h1M16 17h1"/></svg>'],['Educación y formación','Compras, proveedores, matrículas, cuotas, inventarios y administración de instituciones educativas.','▣']
  ],
  recursos:[
-  ['Centro de ayuda','Orientación para utilizar las funciones de NUBENTA.','?'],['Tutoriales de uso','Guías paso a paso para las tareas frecuentes.','▶'],['Capacitación','Material de aprendizaje para equipos y profesionales.','▣'],['Guías contables y fiscales','Material de consulta con fuentes y períodos identificados.','§'],['Actualidad empresarial','Novedades de interés con referencias verificables.','▤'],['Preguntas frecuentes','Respuestas sobre acceso, módulos y planes.','⋯']
+  ['Centro de ayuda','Orientación para utilizar las funciones de NUBENTA.','help'],
+  ['Tutoriales de uso','Guías paso a paso para las tareas frecuentes.','video'],
+  ['Capacitación','Material de aprendizaje para equipos y profesionales.','graduation'],
+  ['Guías contables y fiscales','Material de consulta con fuentes y períodos identificados.','book'],
+  ['Actualidad empresarial','Novedades de interés con referencias verificables.','newspaper'],
+  ['Preguntas frecuentes','Respuestas sobre acceso, módulos y planes.','messages']
  ],
  nosotros:[
   ['Quiénes somos','Conocé el propósito y la propuesta de NUBENTA.','N'],['Por qué elegir NUBENTA','Una plataforma modular pensada para la gestión argentina.','◈'],['Empresas que eligen NUBENTA','Sectores a los que está dirigida la plataforma.','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V6a2 2 0 0 1 2-2h7v17M14 10h3a2 2 0 0 1 2 2v9"/><path d="M8 8h2M8 12h2M8 16h2M16 14h1M16 17h1"/></svg>'],['Contacto','Canales de contacto e información comercial.','✉']
@@ -285,6 +306,11 @@ function solutionIcon(name){
   sparkles:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9zM5 3l.7 1.7L7.5 5.5l-1.8.8L5 8l-.7-1.7-1.8-.8 1.8-.8z"/>',
   spreadsheet:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
   cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.2 4.2 0 0 0 7 18z"/><path d="M12 14v6M9.5 16.5 12 14l2.5 2.5"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1-1.8 1.4-1.8 3"/><path d="M12 17.2h.01"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>',
+  newspaper:'<path d="M4 5h16v15H4z"/><path d="M7 9h4v4H7zM14 9h3M14 12h3M7 16h10"/>',
+  messages:'<path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.5 8.5 0 0 1-3.5-.8L4 20l1.5-3.3A7 7 0 0 1 4 12c0-4.2 3.6-7 8-7s8 2.8 8 6.5z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h7"/>
   leaf:'<path d="M20 4c-8 0-14 3.5-14 10a6 6 0 0 0 6 6c6.5 0 8-8 8-16z"/><path d="M4 21c3-5 7-8 13-12"/>',
   hardhat:'<path d="M3 18h18M5 18v-2a7 7 0 0 1 14 0v2M12 4v4M8 9l-1-3M16 9l1-3M3 18l-1 2h20l-1-2"/>',
   flask:'<path d="M9 3h6M10 3v6l-5.5 9.2A2.5 2.5 0 0 0 6.6 22h10.8a2.5 2.5 0 0 0 2.1-3.8L14 9V3"/><path d="M8 15h8M9.5 18h.01M14.5 18h.01"/>',
@@ -316,6 +342,17 @@ function industryIcon(title){
   'Educación y formación':'graduation'
  };
  return solutionIcon(map[title]||'buildings').replace('width="28" height="28"','width="32" height="32"');
+}
+function resourceIcon(title){
+ const map={
+  'Centro de ayuda':'help',
+  'Tutoriales de uso':'video',
+  'Capacitación':'graduation',
+  'Guías contables y fiscales':'book',
+  'Actualidad empresarial':'newspaper',
+  'Preguntas frecuentes':'messages'
+ };
+ return solutionIcon(map[title]||'book').replace('width="28" height="28"','width="32" height="32"');
 }
 function featureIcon(label){
  const exact={
@@ -369,7 +406,7 @@ function featureIcon(label){
  return solutionIcon(key);
 }
 function card(title,desc,icon,group){return `<article class="card"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="#${slug(title)}" data-page="${slug(title)}">Conocer más →</a></article>`}
-function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':'drop-icon';return `<button class="drop-item" role="menuitem" data-page="${slug(title)}"><span class="${iconClass}">${renderedIcon}</span><span class="drop-text"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(desc)}</small></span></button>`}).join('')})}
+function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':'drop-icon';return '<button class="drop-item" role="menuitem" data-page="'+slug(title)+'"><span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span></button>'}).join('')})}
 function renderHome(){document.getElementById('mainContent').innerHTML=`
 <section class="shell hero"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ERP integral para empresas argentinas</div><h1>Tu empresa, <span class="gradient">conectada y bajo control.</span></h1><p class="hero-copy">Contabilidad, finanzas, compras, ventas, inventarios, producción, recursos humanos e impuestos en una sola plataforma de gestión, con Excel Inteligente y conexión opcional a Google Drive.</p><div class="hero-actions"><a class="btn btn-primary" href="./app.html">Comenzar 15 días gratis →</a><a class="btn btn-outline" href="#soluciones-destacadas">Conocer soluciones</a></div><p class="hero-note">Sin tarjeta ni pago inicial. Al finalizar la prueba, elegís libremente tu plan.</p></div><div class="preview"><div class="preview-head"><strong>Centro de operaciones</strong><span class="preview-label">VISTA ILUSTRATIVA</span></div><div class="preview-grid"><div class="preview-tile"><span>Finanzas</span><b>Ingresos y gastos</b></div><div class="preview-tile"><span>Contabilidad</span><b>Asientos y balances</b></div><div class="preview-tile"><span>Inventarios</span><b>Stock y almacenes</b></div><div class="preview-tile"><span>Gestión</span><b>Compras y ventas</b></div></div><div class="preview-bottom"><span style="font-size:11px;color:#9eb4cf">Procesos conectados</span><div class="preview-flow"><span class="flow-node">Compras</span><span class="flow-arrow">→</span><span class="flow-node">Inventario</span><span class="flow-arrow">→</span><span class="flow-node">Ventas</span><span class="flow-arrow">→</span><span class="flow-node">Finanzas</span></div></div><div class="preview-foot">Pantalla conceptual. Las funciones disponibles dependen de la versión y las integraciones habilitadas.</div></div></section>
 <section class="trust"><div class="shell trust-inner"><div class="trust-label">Pensada para distintos modelos de negocio</div><div class="trust-tags"><span>Pequeñas empresas</span><span>PyMEs</span><span>Estudios contables</span><span>Corporaciones</span></div></div></section>
