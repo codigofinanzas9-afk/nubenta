@@ -84,6 +84,25 @@ body.light .solution-benefit,body.light .solution-module,body.light .solution-st
 body.light .solution-final-cta{background:linear-gradient(115deg,#123f50,#17657b);border-color:#3c91a6}
 @media(max-width:850px){.solution-hero{grid-template-columns:1fr;gap:25px}.solution-visual{min-height:340px}.solution-module-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.solution-hero{padding:20px 0 38px}.solution-benefit-grid{grid-template-columns:1fr}.solution-workflow{grid-template-columns:1fr;gap:20px}.solution-final-cta{align-items:flex-start;flex-direction:column;padding:23px}.solution-module-grid{grid-template-columns:1fr 1fr}.solution-trust{display:grid;gap:8px}.solution-visual{min-height:320px;padding:13px}}
+
+/* Tarjetas comerciales: jerarquía visual e iconografía NUBENTA */
+.solution-module-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.solution-module{position:relative;overflow:hidden;min-height:205px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.solution-module::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;right:-48px;top:-55px;background:radial-gradient(circle,rgba(39,190,224,.13),transparent 70%);pointer-events:none}
+.solution-module:hover{transform:translateY(-5px);border-color:#36b9d5;box-shadow:0 16px 35px rgba(14,111,147,.14)}
+.solution-module-icon{width:48px;height:48px;border-radius:15px;font-size:23px;font-weight:850;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.solution-module-icon.icon-tone-0{background:linear-gradient(145deg,#123f67,#167eaa);color:#a8f1ff}
+.solution-module-icon.icon-tone-1{background:linear-gradient(145deg,#164c50,#159b91);color:#b9fff0}
+.solution-module-icon.icon-tone-2{background:linear-gradient(145deg,#42356f,#7960c5);color:#e0d7ff}
+.solution-module-icon.icon-tone-3{background:linear-gradient(145deg,#69421c,#c18432);color:#ffebbf}
+.module-card-link{display:inline-flex;gap:8px;align-items:center;margin-top:17px;color:#53cbe5;font-size:11px;font-weight:850;letter-spacing:.2px}
+.module-card-link b{font-size:15px}
+.brand-symbol{width:54px;height:50px;border:1px solid rgba(75,208,240,.18);background:radial-gradient(circle at 50% 40%,rgba(43,199,240,.2),rgba(11,39,70,.12) 72%);box-shadow:0 7px 22px rgba(16,123,185,.12)}
+.brand-symbol img{width:51px;height:46px;filter:drop-shadow(0 5px 13px rgba(20,132,220,.28))}
+@media(max-width:900px){.solution-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.solution-module-grid{grid-template-columns:1fr}.solution-module{min-height:0}}
+body.light .solution-module{background:linear-gradient(150deg,#fff,#f4fafc);border-color:#d7e7ed}
+body.light .module-card-link{color:#087e9d}
 </style>
 </head>
 <body>
@@ -216,9 +235,150 @@ function renderPage(title,group){
  const chosen=(isIndustry?industryData[title]:isResource?resourceData[title]:isAbout?aboutData[title]:null)||info;
  const headline=chosen[0],desc=chosen[1],features=chosen[2];
  const proof=isIndustry?[['01','Procesos de tu actividad','Reuní las tareas y la información clave de tu sector en un entorno de gestión.'],['02','Seguimiento operativo','Dale continuidad a compras, ventas, inventarios, proyectos o servicios.'],['03','Control económico','Relacioná la actividad diaria con costos, cuentas y resultados.']]:isResource?[['01','Contenido práctico','Material pensado para resolver dudas y acompañar tareas habituales.'],['02','Contexto y claridad','Explicaciones organizadas por tema, módulo y tipo de usuario.'],['03','Uso responsable','Consultá fecha, período y fuente cuando corresponda.']]:isAbout?[['01','Simple para trabajar','Una experiencia clara para que las tareas de gestión sean fáciles de seguir.'],['02','Conectada por diseño','Una propuesta modular para relacionar procesos e información.'],['03','Con foco local','Prioridad en las necesidades de empresas y profesionales de Argentina.']]:[['01','Más orden en el día a día','Centralizá la información y los pasos habituales de este proceso.'],['02','Seguimiento y control','Consultá movimientos, pendientes y resultados con mayor trazabilidad.'],['03','Decisiones con información','Usá reportes y datos organizados para trabajar con más claridad.']];
- const modules=isERP?[['∑','Finanzas y contabilidad','Asientos, conciliación, balances y flujo de fondos.'],['⇄','Compras y ventas','Proveedores, clientes, pedidos, facturación y cobranzas.'],['▤','Inventarios y logística','Existencias, depósitos, movimientos y trazabilidad.'],['⚙','Producción','Materiales, órdenes, consumos y costos.'],['♙','Recursos Humanos','Legajos, novedades, turnos y gestión laboral.'],['%','Impuestos argentinos','Controles fiscales, IVA, Ingresos Brutos y vencimientos.'],['◫','Activos y presupuestos','Bienes, depreciaciones, presupuestos y desvíos.'],['✧','Excel Inteligente y Drive','Importación, validación y gestión documental conectada.']]:features.map(f=>['✓',f,'Conocé el alcance, los requisitos y el estado de disponibilidad de cada capacidad.']);
+ const featureCopy={
+ 'Ventas y cobranzas':['↗','Clientes, ventas y cobranzas','Registrá operaciones comerciales, seguí cuentas por cobrar y visualizá los pagos pendientes.'],
+ 'Compras y proveedores':['⇩','Compras y proveedores','Organizá pedidos, proveedores, recepciones y obligaciones de pago.'],
+ 'Stock y movimientos':['▤','Stock y movimientos','Consultá existencias, movimientos de mercadería y disponibilidad por depósito.'],
+ 'Caja y resultados':['
+ const orbit=(isIndustry?['Operación','Compras','Ventas','Stock','Costos','Finanzas']:isResource?['Guías','Tutoriales','Ayuda','Capacitación','Consultas','Fuentes']:isAbout?['Simple','Modular','Argentina','Empresas','Equipos','Control']:['Finanzas','Compras','Ventas','Inventario','Personas','Impuestos']).map(x=>'<span>'+x+'</span>').join('');
+ const promise=isIndustry?'Cada actividad tiene circuitos y prioridades diferentes. NUBENTA busca ayudarte a organizar las operaciones, relacionar la información y tener una visión más clara de la gestión.':isResource?'Queremos que puedas aprender haciendo: materiales concretos, lenguaje claro y referencias identificables para acompañar el uso de la plataforma.':isAbout?'Nuestro propósito es acercar herramientas de gestión modernas, útiles y accesibles a quienes administran empresas y trabajan con sus números.':isERP?'Dejá de trabajar con información dispersa. Con NUBENTA podés organizar las áreas de tu empresa, conectar procesos y tener una visión más clara de la operación.':'Organizá este proceso con información centralizada, seguimiento y herramientas que acompañan el trabajo cotidiano de tu empresa.';
+ const sectionTitle=isIndustry?'Procesos que importan en tu actividad':isResource?'Recursos para aprender y resolver tareas':isAbout?'Una propuesta construida alrededor de la gestión':isERP?'Las áreas principales de tu empresa, en un mismo entorno.':'Herramientas para organizar esta área de trabajo.';
+ const sectionLead=isIndustry?'Explorá los circuitos que NUBENTA busca acompañar en organizaciones de este sector.':isResource?'Estos son los temas que organizan el espacio de recursos. Los materiales se publicarán y actualizarán progresivamente.':isAbout?'Conocé los principios que orientan el desarrollo de NUBENTA.':isERP?'Activá y utilizá las soluciones que tu organización necesita, con una visión integral de los procesos.':'Conocé las capacidades previstas para acompañar este proceso de forma ordenada.';
+ document.getElementById('mainContent').innerHTML=
+ '<section class="shell content-page solution-page"><button class="back-home" id="backHome">← Volver al inicio</button>'+
+ '<div class="breadcrumbs">NUBENTA / '+escapeHtml(group)+' / '+escapeHtml(title)+'</div>'+
+ '<div class="solution-hero"><div class="solution-hero-copy"><div class="section-kicker">'+(isIndustry?'SOLUCIONES POR INDUSTRIA':isResource?'CENTRO DE RECURSOS':isAbout?'CONOCÉ NUBENTA':isERP?'GESTIÓN EMPRESARIAL INTEGRAL':escapeHtml(group.toUpperCase()))+'</div>'+
+ '<h1>'+escapeHtml(headline)+'</h1><p class="lead">'+escapeHtml(desc)+'</p><p class="solution-promise">'+promise+'</p>'+
+ '<div class="solution-actions"><a class="btn btn-primary" href="./app.html">'+(isResource?'Explorar NUBENTA →':'Comenzar 15 días gratis →')+'</a><a class="btn btn-outline" href="#solution-modules">'+(isResource?'Ver temas':'Conocer funcionalidades')+'</a></div>'+
+ '<div class="solution-trust"><span>✓ Prueba gratuita de 15 días</span><span>✓ Sin tarjeta ni pago inicial</span><span>✓ Diseñada para empresas argentinas</span></div></div>'+
+ '<div class="solution-visual"><div class="solution-visual-top"><span class="solution-live-dot"></span><strong>'+(isIndustry?'Gestión adaptada a tu actividad':isResource?'Aprendizaje y orientación':isAbout?'El propósito de NUBENTA':'Visión general de la operación')+'</strong><small>NUBENTA</small></div>'+
+ '<div class="solution-visual-main"><div class="solution-visual-label">'+(isResource?'CONOCIMIENTO PARA EL TRABAJO DIARIO':isAbout?'TECNOLOGÍA CON FOCO EN LA GESTIÓN':'UN ENTORNO DE TRABAJO CONECTADO')+'</div><div class="solution-hub">NUBENTA</div><div class="solution-orbit">'+orbit+'</div></div>'+
+ '<div class="solution-visual-bottom"><span>Procesos relacionados</span><b>'+(isResource?'Información clara':'De la operación al análisis')+'</b></div><small class="solution-disclaimer">Representación conceptual de la propuesta y las áreas de NUBENTA.</small></div></div>'+
+ '<section class="solution-benefits"><div class="section-kicker">'+(isIndustry?'PARA TU ACTIVIDAD':isResource?'APRENDER CON CLARIDAD':isAbout?'NUESTRO ENFOQUE':'EL VALOR PARA TU EMPRESA')+'</div><h2>'+(isIndustry?'Una gestión que acompaña el ritmo de tu sector.':isResource?'Encontrá orientación para aprovechar mejor las herramientas.':isAbout?'Tus números claros. Tu negocio en control.':'Más control sobre el trabajo. Más claridad para decidir.')+'</h2><p class="solution-section-lead">'+(isIndustry?'La operación, los costos y las prioridades cambian según la actividad. Por eso la gestión debe poder adaptarse a cada organización.':isResource?'El objetivo es que cada persona pueda encontrar explicaciones útiles y aplicar los pasos con confianza.':isAbout?'Diseñamos NUBENTA con foco en la claridad, la utilidad y las necesidades cotidianas de la gestión empresarial.':'NUBENTA reúne información y procesos para que tu equipo pueda dedicar menos tiempo a buscar datos y más tiempo a gestionar.')+'</p><div class="solution-benefit-grid">'+cards+'</div></section>'+
+ '<section class="solution-modules" id="solution-modules"><div class="section-kicker">'+(isResource?'TEMAS Y MATERIALES':isAbout?'LO QUE NOS GUÍA':'QUÉ PODÉS GESTIONAR')+'</div><h2>'+sectionTitle+'</h2><p class="solution-section-lead">'+sectionLead+'</p><div class="solution-module-grid">'+moduleCards+'</div></section>'+
+ '<section class="solution-workflow"><div><div class="section-kicker">'+(isResource?'APRENDIZAJE CONTINUO':isAbout?'NUESTRO COMPROMISO':isIndustry?'GESTIÓN CONECTADA':'UNA FORMA DE TRABAJAR MÁS CONECTADA')+'</div><h2>'+(isResource?'Aprendé, aplicá y consultá cuando lo necesites.':isAbout?'Tecnología útil, con expectativas claras.':isIndustry?'De la operación diaria a una visión más completa.':'La información no debería quedar aislada en cada área.')+'</h2><p>'+(isResource?'Vamos a organizar los contenidos por módulo y tema, con instrucciones claras y referencias cuando se trate de información contable o fiscal.':isAbout?'Preferimos explicar con claridad qué ofrece cada herramienta, qué está disponible y qué requiere configuración, sin prometer automatizaciones que todavía no estén habilitadas.':isIndustry?'Una operación bien organizada permite relacionar compras, ventas, inventarios, costos y finanzas para seguir mejor el funcionamiento del negocio.':'Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.')+'</p><a class="btn btn-outline" href="./app.html">Explorar NUBENTA →</a></div>'+
+ '<div class="solution-steps"><div><b>01</b><span><strong>'+(isResource?'Encontrá':'Organizá')+'</strong><small>'+(isResource?'Elegí el tema o módulo que necesitás.':'Centralizá operaciones y documentación.')+'</small></span></div><div><b>02</b><span><strong>'+(isResource?'Aprendé':'Conectá')+'</strong><small>'+(isResource?'Seguí instrucciones y revisá los pasos.':'Relacioná procesos entre las áreas.')+'</small></span></div><div><b>03</b><span><strong>'+(isResource?'Aplicá':'Analizá')+'</strong><small>'+(isResource?'Llevá lo aprendido a tu trabajo.':'Consultá reportes y seguí resultados.')+'</small></span></div></div></section>'+
+ '<section class="solution-final-cta"><div><div class="section-kicker">EMPEZÁ CON NUBENTA</div><h2>'+(isResource?'Conocé la plataforma y aprendé a utilizarla.':isAbout?'Conocé una nueva forma de organizar tu gestión.':'Tu empresa puede trabajar con más orden y control.')+'</h2><p>Probá NUBENTA durante 15 días y conocé cómo se adapta a tu forma de gestionar.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></section>'+
+ '<p class="solution-note">Las funcionalidades e integraciones se habilitan de acuerdo con el estado de implementación, el plan y la configuración de cada organización. Los contenidos contables y fiscales deben verificarse según su fuente y vigencia. NUBENTA no reemplaza el asesoramiento profesional ni las presentaciones ante organismos.</p></section>';
+ document.getElementById('backHome').onclick=()=>{location.hash='';renderHome();window.scrollTo(0,0)};
+}
+function routeFromHash(){const key=decodeURIComponent(location.hash.slice(1));if(!key||key==='soluciones-destacadas'||key==='planes'){renderHome();return}let found=null,group='NUBENTA';for(const [g,items] of Object.entries(menuData)){const item=items.find(x=>slug(x[0])===key);if(item){found=item[0];group={soluciones:'Soluciones',industrias:'Industrias',recursos:'Recursos',nosotros:'Nosotros'}[g];break}}if(found)renderPage(found,group);else renderHome()}
+function closeMenus(){document.querySelectorAll('.nav-group').forEach(g=>{g.classList.remove('open');g.querySelector('.nav-trigger').setAttribute('aria-expanded','false')})}
+
+const landingThemeButton=document.getElementById('landingThemeBtn');
+function applyLandingTheme(theme,persist=true){
+ const light=theme==='light';
+ document.body.classList.toggle('light',light);
+ if(landingThemeButton){
+  landingThemeButton.textContent=light?'☾ Tema oscuro':'☀ Tema claro';
+  landingThemeButton.setAttribute('aria-label',light?'Cambiar a tema oscuro':'Cambiar a tema claro');
+  landingThemeButton.setAttribute('aria-pressed',String(light));
+ }
+ if(persist){try{localStorage.setItem('nubenta_landing_theme',light?'light':'dark');localStorage.setItem('nubenta_theme',light?'light':'dark')}catch(e){}}
+}
+let landingSavedTheme='dark';
+try{landingSavedTheme=localStorage.getItem('nubenta_landing_theme')||localStorage.getItem('nubenta_theme')||'dark'}catch(e){}
+applyLandingTheme(landingSavedTheme,false);
+landingThemeButton?.addEventListener('click',()=>applyLandingTheme(document.body.classList.contains('light')?'dark':'light'));
+
+buildMenus();renderHome();document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.nav-trigger').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const group=btn.closest('.nav-group'),wasOpen=group.classList.contains('open');closeMenus();if(!wasOpen){group.classList.add('open');btn.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();const key=btn.dataset.page;closeMenus();document.getElementById('mainNav').classList.remove('mobile-open');document.getElementById('mobileToggle').setAttribute('aria-expanded','false');location.hash=key;routeFromHash();window.scrollTo({top:0,behavior:'smooth'})}));
+document.getElementById('mobileToggle').addEventListener('click',()=>{const nav=document.getElementById('mainNav'),isOpen=nav.classList.toggle('mobile-open');document.getElementById('mobileToggle').setAttribute('aria-expanded',String(isOpen));document.getElementById('mobileToggle').textContent=isOpen?'✕':'☰'});window.addEventListener('hashchange',routeFromHash);routeFromHash();
+</script>
+</body>
+</html>
+,'Caja y resultados','Seguí ingresos, egresos y resultados para entender cómo evoluciona tu negocio.'],
+ 'Materiales e inventarios':['▦','Materiales e inventarios','Ordená insumos, existencias y movimientos vinculados a la operación.'],
+ 'Órdenes de producción':['⚙','Órdenes de producción','Organizá órdenes, etapas y seguimiento de fabricación.'],
+ 'Costos y consumos':['∑','Costos y consumos','Analizá consumos y costos para conocer el impacto de la operación.'],
+ 'Compras y finanzas':['◈','Compras y finanzas','Relacioná las compras con proveedores, pagos y control financiero.'],
+ 'Compras e insumos':['⇩','Compras e insumos','Centralizá pedidos, insumos y seguimiento de proveedores.'],
+ 'Inventarios y depósitos':['▤','Inventarios y depósitos','Visualizá existencias y movimientos entre depósitos.'],
+ 'Costos por actividad':['∑','Costos por actividad','Organizá costos para analizar cada actividad o unidad de negocio.'],
+ 'Finanzas y reportes':['▥','Finanzas y reportes','Consultá información económica y reportes para tomar decisiones.'],
+ 'Presupuestos por obra':['▧','Presupuestos por obra','Compará importes previstos, gastos y evolución de cada proyecto.'],
+ 'Materiales y compras':['▦','Materiales y compras','Seguí materiales, pedidos y compromisos con proveedores.'],
+ 'Costos y avances':['◷','Costos y avances','Dale seguimiento a costos y avances para detectar desvíos.'],
+ 'Análisis de desvíos':['⌁','Análisis de desvíos','Identificá diferencias entre lo presupuestado y lo ejecutado.'],
+ 'Pedidos y clientes':['◎','Pedidos y clientes','Centralizá pedidos, datos comerciales y seguimiento de clientes.'],
+ 'Depósitos y stock':['▤','Depósitos y stock','Controlá disponibilidad y movimientos de mercadería.'],
+ 'Preparación y entregas':['⇢','Preparación y entregas','Organizá preparación de pedidos y seguimiento de entregas.'],
+ 'Cuentas corrientes':['◫','Cuentas corrientes','Consultá saldos y movimientos de clientes y proveedores.'],
+ 'Productos y catálogos':['▣','Productos y catálogos','Mantené organizada la información de productos y artículos.'],
+ 'Lotes y vencimientos':['◷','Lotes y vencimientos','Acompañá el control de lotes y fechas según la configuración habilitada.'],
+ 'Ingresos y gastos':['↗','Ingresos y gastos','Reuní movimientos para seguir el desempeño económico.'],
+ 'Inventarios y consumos':['▤','Inventarios y consumos','Controlá insumos y consumos de la operación.'],
+ 'Clientes y contratos':['◎','Clientes y contratos','Organizá relaciones comerciales, clientes y acuerdos.'],
+ 'Proyectos y presupuestos':['▧','Proyectos y presupuestos','Seguí proyectos, presupuestos y recursos asignados.'],
+ 'Costos y gastos':['∑','Costos y gastos','Ordená gastos y costos para analizar resultados.'],
+ 'Facturación y cobranzas':['
+ const orbit=(isIndustry?['Operación','Compras','Ventas','Stock','Costos','Finanzas']:isResource?['Guías','Tutoriales','Ayuda','Capacitación','Consultas','Fuentes']:isAbout?['Simple','Modular','Argentina','Empresas','Equipos','Control']:['Finanzas','Compras','Ventas','Inventario','Personas','Impuestos']).map(x=>'<span>'+x+'</span>').join('');
+ const promise=isIndustry?'Cada actividad tiene circuitos y prioridades diferentes. NUBENTA busca ayudarte a organizar las operaciones, relacionar la información y tener una visión más clara de la gestión.':isResource?'Queremos que puedas aprender haciendo: materiales concretos, lenguaje claro y referencias identificables para acompañar el uso de la plataforma.':isAbout?'Nuestro propósito es acercar herramientas de gestión modernas, útiles y accesibles a quienes administran empresas y trabajan con sus números.':isERP?'Dejá de trabajar con información dispersa. Con NUBENTA podés organizar las áreas de tu empresa, conectar procesos y tener una visión más clara de la operación.':'Organizá este proceso con información centralizada, seguimiento y herramientas que acompañan el trabajo cotidiano de tu empresa.';
+ const sectionTitle=isIndustry?'Procesos que importan en tu actividad':isResource?'Recursos para aprender y resolver tareas':isAbout?'Una propuesta construida alrededor de la gestión':isERP?'Las áreas principales de tu empresa, en un mismo entorno.':'Herramientas para organizar esta área de trabajo.';
+ const sectionLead=isIndustry?'Explorá los circuitos que NUBENTA busca acompañar en organizaciones de este sector.':isResource?'Estos son los temas que organizan el espacio de recursos. Los materiales se publicarán y actualizarán progresivamente.':isAbout?'Conocé los principios que orientan el desarrollo de NUBENTA.':isERP?'Activá y utilizá las soluciones que tu organización necesita, con una visión integral de los procesos.':'Conocé las capacidades previstas para acompañar este proceso de forma ordenada.';
+ document.getElementById('mainContent').innerHTML=
+ '<section class="shell content-page solution-page"><button class="back-home" id="backHome">← Volver al inicio</button>'+
+ '<div class="breadcrumbs">NUBENTA / '+escapeHtml(group)+' / '+escapeHtml(title)+'</div>'+
+ '<div class="solution-hero"><div class="solution-hero-copy"><div class="section-kicker">'+(isIndustry?'SOLUCIONES POR INDUSTRIA':isResource?'CENTRO DE RECURSOS':isAbout?'CONOCÉ NUBENTA':isERP?'GESTIÓN EMPRESARIAL INTEGRAL':escapeHtml(group.toUpperCase()))+'</div>'+
+ '<h1>'+escapeHtml(headline)+'</h1><p class="lead">'+escapeHtml(desc)+'</p><p class="solution-promise">'+promise+'</p>'+
+ '<div class="solution-actions"><a class="btn btn-primary" href="./app.html">'+(isResource?'Explorar NUBENTA →':'Comenzar 15 días gratis →')+'</a><a class="btn btn-outline" href="#solution-modules">'+(isResource?'Ver temas':'Conocer funcionalidades')+'</a></div>'+
+ '<div class="solution-trust"><span>✓ Prueba gratuita de 15 días</span><span>✓ Sin tarjeta ni pago inicial</span><span>✓ Diseñada para empresas argentinas</span></div></div>'+
+ '<div class="solution-visual"><div class="solution-visual-top"><span class="solution-live-dot"></span><strong>'+(isIndustry?'Gestión adaptada a tu actividad':isResource?'Aprendizaje y orientación':isAbout?'El propósito de NUBENTA':'Visión general de la operación')+'</strong><small>NUBENTA</small></div>'+
+ '<div class="solution-visual-main"><div class="solution-visual-label">'+(isResource?'CONOCIMIENTO PARA EL TRABAJO DIARIO':isAbout?'TECNOLOGÍA CON FOCO EN LA GESTIÓN':'UN ENTORNO DE TRABAJO CONECTADO')+'</div><div class="solution-hub">NUBENTA</div><div class="solution-orbit">'+orbit+'</div></div>'+
+ '<div class="solution-visual-bottom"><span>Procesos relacionados</span><b>'+(isResource?'Información clara':'De la operación al análisis')+'</b></div><small class="solution-disclaimer">Representación conceptual de la propuesta y las áreas de NUBENTA.</small></div></div>'+
+ '<section class="solution-benefits"><div class="section-kicker">'+(isIndustry?'PARA TU ACTIVIDAD':isResource?'APRENDER CON CLARIDAD':isAbout?'NUESTRO ENFOQUE':'EL VALOR PARA TU EMPRESA')+'</div><h2>'+(isIndustry?'Una gestión que acompaña el ritmo de tu sector.':isResource?'Encontrá orientación para aprovechar mejor las herramientas.':isAbout?'Tus números claros. Tu negocio en control.':'Más control sobre el trabajo. Más claridad para decidir.')+'</h2><p class="solution-section-lead">'+(isIndustry?'La operación, los costos y las prioridades cambian según la actividad. Por eso la gestión debe poder adaptarse a cada organización.':isResource?'El objetivo es que cada persona pueda encontrar explicaciones útiles y aplicar los pasos con confianza.':isAbout?'Diseñamos NUBENTA con foco en la claridad, la utilidad y las necesidades cotidianas de la gestión empresarial.':'NUBENTA reúne información y procesos para que tu equipo pueda dedicar menos tiempo a buscar datos y más tiempo a gestionar.')+'</p><div class="solution-benefit-grid">'+cards+'</div></section>'+
+ '<section class="solution-modules" id="solution-modules"><div class="section-kicker">'+(isResource?'TEMAS Y MATERIALES':isAbout?'LO QUE NOS GUÍA':'QUÉ PODÉS GESTIONAR')+'</div><h2>'+sectionTitle+'</h2><p class="solution-section-lead">'+sectionLead+'</p><div class="solution-module-grid">'+moduleCards+'</div></section>'+
+ '<section class="solution-workflow"><div><div class="section-kicker">'+(isResource?'APRENDIZAJE CONTINUO':isAbout?'NUESTRO COMPROMISO':isIndustry?'GESTIÓN CONECTADA':'UNA FORMA DE TRABAJAR MÁS CONECTADA')+'</div><h2>'+(isResource?'Aprendé, aplicá y consultá cuando lo necesites.':isAbout?'Tecnología útil, con expectativas claras.':isIndustry?'De la operación diaria a una visión más completa.':'La información no debería quedar aislada en cada área.')+'</h2><p>'+(isResource?'Vamos a organizar los contenidos por módulo y tema, con instrucciones claras y referencias cuando se trate de información contable o fiscal.':isAbout?'Preferimos explicar con claridad qué ofrece cada herramienta, qué está disponible y qué requiere configuración, sin prometer automatizaciones que todavía no estén habilitadas.':isIndustry?'Una operación bien organizada permite relacionar compras, ventas, inventarios, costos y finanzas para seguir mejor el funcionamiento del negocio.':'Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.')+'</p><a class="btn btn-outline" href="./app.html">Explorar NUBENTA →</a></div>'+
+ '<div class="solution-steps"><div><b>01</b><span><strong>'+(isResource?'Encontrá':'Organizá')+'</strong><small>'+(isResource?'Elegí el tema o módulo que necesitás.':'Centralizá operaciones y documentación.')+'</small></span></div><div><b>02</b><span><strong>'+(isResource?'Aprendé':'Conectá')+'</strong><small>'+(isResource?'Seguí instrucciones y revisá los pasos.':'Relacioná procesos entre las áreas.')+'</small></span></div><div><b>03</b><span><strong>'+(isResource?'Aplicá':'Analizá')+'</strong><small>'+(isResource?'Llevá lo aprendido a tu trabajo.':'Consultá reportes y seguí resultados.')+'</small></span></div></div></section>'+
+ '<section class="solution-final-cta"><div><div class="section-kicker">EMPEZÁ CON NUBENTA</div><h2>'+(isResource?'Conocé la plataforma y aprendé a utilizarla.':isAbout?'Conocé una nueva forma de organizar tu gestión.':'Tu empresa puede trabajar con más orden y control.')+'</h2><p>Probá NUBENTA durante 15 días y conocé cómo se adapta a tu forma de gestionar.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></section>'+
+ '<p class="solution-note">Las funcionalidades e integraciones se habilitan de acuerdo con el estado de implementación, el plan y la configuración de cada organización. Los contenidos contables y fiscales deben verificarse según su fuente y vigencia. NUBENTA no reemplaza el asesoramiento profesional ni las presentaciones ante organismos.</p></section>';
+ document.getElementById('backHome').onclick=()=>{location.hash='';renderHome();window.scrollTo(0,0)};
+}
+function routeFromHash(){const key=decodeURIComponent(location.hash.slice(1));if(!key||key==='soluciones-destacadas'||key==='planes'){renderHome();return}let found=null,group='NUBENTA';for(const [g,items] of Object.entries(menuData)){const item=items.find(x=>slug(x[0])===key);if(item){found=item[0];group={soluciones:'Soluciones',industrias:'Industrias',recursos:'Recursos',nosotros:'Nosotros'}[g];break}}if(found)renderPage(found,group);else renderHome()}
+function closeMenus(){document.querySelectorAll('.nav-group').forEach(g=>{g.classList.remove('open');g.querySelector('.nav-trigger').setAttribute('aria-expanded','false')})}
+
+const landingThemeButton=document.getElementById('landingThemeBtn');
+function applyLandingTheme(theme,persist=true){
+ const light=theme==='light';
+ document.body.classList.toggle('light',light);
+ if(landingThemeButton){
+  landingThemeButton.textContent=light?'☾ Tema oscuro':'☀ Tema claro';
+  landingThemeButton.setAttribute('aria-label',light?'Cambiar a tema oscuro':'Cambiar a tema claro');
+  landingThemeButton.setAttribute('aria-pressed',String(light));
+ }
+ if(persist){try{localStorage.setItem('nubenta_landing_theme',light?'light':'dark');localStorage.setItem('nubenta_theme',light?'light':'dark')}catch(e){}}
+}
+let landingSavedTheme='dark';
+try{landingSavedTheme=localStorage.getItem('nubenta_landing_theme')||localStorage.getItem('nubenta_theme')||'dark'}catch(e){}
+applyLandingTheme(landingSavedTheme,false);
+landingThemeButton?.addEventListener('click',()=>applyLandingTheme(document.body.classList.contains('light')?'dark':'light'));
+
+buildMenus();renderHome();document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.nav-trigger').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const group=btn.closest('.nav-group'),wasOpen=group.classList.contains('open');closeMenus();if(!wasOpen){group.classList.add('open');btn.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();const key=btn.dataset.page;closeMenus();document.getElementById('mainNav').classList.remove('mobile-open');document.getElementById('mobileToggle').setAttribute('aria-expanded','false');location.hash=key;routeFromHash();window.scrollTo({top:0,behavior:'smooth'})}));
+document.getElementById('mobileToggle').addEventListener('click',()=>{const nav=document.getElementById('mainNav'),isOpen=nav.classList.toggle('mobile-open');document.getElementById('mobileToggle').setAttribute('aria-expanded',String(isOpen));document.getElementById('mobileToggle').textContent=isOpen?'✕':'☰'});window.addEventListener('hashchange',routeFromHash);routeFromHash();
+</script>
+</body>
+</html>
+,'Facturación y cobranzas','Seguí comprobantes, cuentas por cobrar y pagos.'],
+ 'Cartera multiempresa':['▥','Cartera multiempresa','Organizá clientes y empresas desde un entorno de trabajo.'],
+ 'Agenda de vencimientos':['◷','Agenda de vencimientos','Visualizá fechas y tareas importantes de cada cliente.'],
+ 'Contabilidad e impuestos':['%','Contabilidad e impuestos','Centralizá información contable y controles fiscales.'],
+ 'Informes y documentación':['▤','Informes y documentación','Mantené informes y archivos de trabajo organizados.'],
+ 'Gestión por empresa':['▦','Gestión por empresa','Separá y organizá la información de cada organización.'],
+ 'Roles y permisos':['♙','Roles y permisos','Administrá accesos según las responsabilidades del equipo.'],
+ 'Procesos entre áreas':['⇄','Procesos entre áreas','Relacioná circuitos operativos y administrativos.'],
+ 'Indicadores y reportes':['▥','Indicadores y reportes','Consultá datos clave para evaluar el funcionamiento del negocio.'],
+ 'Matrículas y cuotas':['▤','Matrículas y cuotas','Organizá información administrativa de alumnos y cuotas.'],
+ 'Presupuestos por área':['▧','Presupuestos por área','Distribuí y seguí presupuestos por sector o unidad.'],
+ 'Inventarios y activos':['◫','Inventarios y activos','Controlá bienes, recursos e inventarios institucionales.']
+ };
+ const modules=isERP?[['∑','Finanzas y contabilidad','Asientos, conciliación, balances y flujo de fondos.'],['⇄','Compras y ventas','Proveedores, clientes, pedidos, facturación y cobranzas.'],['▤','Inventarios y logística','Existencias, depósitos, movimientos y trazabilidad.'],['⚙','Producción','Materiales, órdenes, consumos y costos.'],['♙','Recursos Humanos','Legajos, novedades, turnos y gestión laboral.'],['%','Impuestos argentinos','Controles fiscales, IVA, Ingresos Brutos y vencimientos.'],['◫','Activos y presupuestos','Bienes, depreciaciones, presupuestos y desvíos.'],['✧','Excel Inteligente y Drive','Importación, validación y gestión documental conectada.']]:features.map(f=>featureCopy[f]||['✦',f,'Organizá esta información y consultá su seguimiento desde un espacio de gestión centralizado.']);
  const cards=proof.map(x=>'<article class="solution-benefit"><span>'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></article>').join('');
- const moduleCards=modules.map(x=>'<article class="solution-module"><span class="solution-module-icon">'+x[0]+'</span><h3>'+escapeHtml(x[1])+'</h3><p>'+escapeHtml(x[2])+'</p></article>').join('');
+ const moduleCards=modules.map((x,i)=>'<article class="solution-module"><span class="solution-module-icon icon-tone-'+(i%4)+'">'+x[0]+'</span><h3>'+escapeHtml(x[1])+'</h3><p>'+escapeHtml(x[2])+'</p><span class="module-card-link">Conocé esta solución <b>↗</b></span></article>').join('');
  const orbit=(isIndustry?['Operación','Compras','Ventas','Stock','Costos','Finanzas']:isResource?['Guías','Tutoriales','Ayuda','Capacitación','Consultas','Fuentes']:isAbout?['Simple','Modular','Argentina','Empresas','Equipos','Control']:['Finanzas','Compras','Ventas','Inventario','Personas','Impuestos']).map(x=>'<span>'+x+'</span>').join('');
  const promise=isIndustry?'Cada actividad tiene circuitos y prioridades diferentes. NUBENTA busca ayudarte a organizar las operaciones, relacionar la información y tener una visión más clara de la gestión.':isResource?'Queremos que puedas aprender haciendo: materiales concretos, lenguaje claro y referencias identificables para acompañar el uso de la plataforma.':isAbout?'Nuestro propósito es acercar herramientas de gestión modernas, útiles y accesibles a quienes administran empresas y trabajan con sus números.':isERP?'Dejá de trabajar con información dispersa. Con NUBENTA podés organizar las áreas de tu empresa, conectar procesos y tener una visión más clara de la operación.':'Organizá este proceso con información centralizada, seguimiento y herramientas que acompañan el trabajo cotidiano de tu empresa.';
  const sectionTitle=isIndustry?'Procesos que importan en tu actividad':isResource?'Recursos para aprender y resolver tareas':isAbout?'Una propuesta construida alrededor de la gestión':isERP?'Las áreas principales de tu empresa, en un mismo entorno.':'Herramientas para organizar esta área de trabajo.';
