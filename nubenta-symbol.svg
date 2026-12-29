@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Isotipo tecnológico NUBENTA">
+<defs>
+ <linearGradient id="ribbon" x1="22" y1="16" x2="142" y2="108" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#4df4f5"/>
+  <stop offset=".28" stop-color="#20d5f3"/>
+  <stop offset=".62" stop-color="#1689f0"/>
+  <stop offset="1" stop-color="#1247c4"/>
+ </linearGradient>
+ <linearGradient id="side" x1="24" y1="18" x2="138" y2="105" gradientUnits="userSpaceOnUse">
+  <stop offset="0" stop-color="#9cffff" stop-opacity=".9"/>
+  <stop offset=".5" stop-color="#5ce6ff" stop-opacity=".3"/>
+  <stop offset="1" stop-color="#062a86" stop-opacity=".35"/>
+ </linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+  <feOffset dy="4" result="offset"/>
+  <feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.12 0 0 0 0 0.34 0 0 0 .3 0" result="shadow"/>
+  <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+</defs>
+<!-- Banda continua con silueta de N -->
+<path d="M27 99 V29 C27 15 43 9 54 20 L108 91 C119 105 136 98 136 80 V20"
+      fill="none" stroke="#07388f" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" opacity=".42" transform="translate(0 4)"/>
+<path d="M27 99 V29 C27 15 43 9 54 20 L108 91 C119 105 136 98 136 80 V20"
+      fill="none" stroke="url(#ribbon)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)"/>
+<path d="M29 92 V30 C29 21 40 16 48 24 L105 95 C118 110 139 100 139 80 V24"
+      fill="none" stroke="url(#side)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+<path d="M29 28 C29 17 42 12 51 20" fill="none" stroke="#d5ffff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+</svg>
