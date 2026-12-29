@@ -636,6 +636,15 @@ body:not(.light) .brand-symbol{background:radial-gradient(circle at 35% 35%,rgba
 body:not(.light) .excel-drop-zone{background:#111e2c;border-color:#31506a;color:#edf5ff}body:not(.light) .excel-summary-grid>div{background:#111e2c}body:not(.light) .drive-connection-card{background:#111e2c}body:not(.light) .drive-security-note{background:#172636;color:#b4c5d5}
 @media(max-width:620px){.excel-summary-grid{grid-template-columns:1fr}.excel-step-head{align-items:flex-start;flex-direction:column}.excel-drop-zone{padding:18px}}
 
+
+.home-executive-summary{margin:0 0 12px;padding:12px 14px;border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;background:#eef8fc;color:#25445d;font-size:13px;line-height:1.55}
+.home-recommendations{display:grid;gap:7px;margin:10px 0 14px}
+.home-recommendation{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.home-recommendation:last-child{border-bottom:0}
+.home-recommendation>span{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#dff3fa;color:#167c9b;font-size:11px;font-weight:800}
+.home-recommendation p{margin:2px 0 0;color:var(--muted);font-size:12px}
+body:not(.light) .home-executive-summary{background:#102b40;color:#c5e2ef}
+body:not(.light) .home-recommendation>span{background:#153e55;color:#8be5f5}
 </style></head>
 <body class="light">
 <section class="auth-gate" id="authGate" aria-label="Acceso a NUBENTA">
@@ -862,6 +871,22 @@ function homeDashboard(){
  stockRows.slice(-2).forEach(r=>activity.push({date:'',title:r.name||r.code||'Producto',detail:'Producto registrado'}));
  activity.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  const marginText=margin===null?'—':fmt(margin)+'%';
+ const executiveSummary=!latest
+  ? 'Todavía no hay un diagnóstico financiero guardado. Cargá los datos del período para obtener una lectura de rentabilidad, liquidez y endeudamiento.'
+  : !hasKpis
+   ? 'Hay un informe guardado, pero faltan indicadores consolidados para resumir el resultado. Revisá los datos del diagnóstico.'
+   : profit<0
+    ? 'El resultado del período es negativo. Revisá costos, gastos y precios; verificá que los importes correspondan al mismo período.'
+    : margin!==null&&margin<10
+     ? 'El resultado es positivo, aunque el margen neto informado es inferior al 10%. Conviene revisar la estructura de costos y gastos y comparar con períodos anteriores.'
+     : 'El último diagnóstico muestra un resultado no negativo. Seguí comparando ingresos, gastos y margen entre períodos.';
+ const recommendations=[];
+ if(pendingBank)recommendations.push(pendingBank+' movimiento(s) bancario(s) pendiente(s) de conciliación.');
+ if(lowStock)recommendations.push(lowStock+' producto(s) con stock cero o negativo: revisá existencias.');
+ if(!journalRows.length)recommendations.push('Registrá las operaciones del período en el Libro Diario.');
+ if(!accountsRows.length)recommendations.push('Configurá el catálogo de cuentas antes de ampliar la carga contable.');
+ if(!recommendations.length)recommendations.push('No se detectan pendientes operativos en los registros básicos disponibles.');
+
  return `${trialBanner()}
  <section class="home-hero home-hero-premium"><div class="home-hero-copy"><div class="eyebrow">CENTRO DE OPERACIONES · ARGENTINA</div><h2>${hello}${name?', '+esc(name):''}.</h2><p>Tu actividad empresarial, organizada en un solo lugar. Consultá los indicadores, revisá pendientes y accedé a tus herramientas.</p>${company?`<span class="home-company-chip">Empresa activa · ${esc(company)}</span>`:''}</div><div class="home-hero-actions"><button class="btn" type="button" data-home-open="2">＋ Nuevo asiento</button><button class="btn secondary" type="button" data-home-open="0">Ver diagnóstico</button></div></section>
  <div class="home-kpis home-kpis-premium">
@@ -876,7 +901,7 @@ function homeDashboard(){
  </div>
  <div class="home-section-title"><h2>Accesos directos</h2><span>Herramientas de uso frecuente</span></div>
  <div class="home-quick-grid home-quick-grid-premium">${quick.map(q=>`<button class="home-quick" type="button" data-home-open="${q[0]}"><span class="home-quick-icon">${q[1]}</span><span><strong>${q[2]}</strong><small>${q[3]}</small></span></button>`).join('')}</div>
- <div class="home-bottom-grid"><section class="home-panel"><div class="home-panel-head"><div><h3>Actividad reciente</h3><p class="home-panel-sub">Últimos registros disponibles en esta empresa.</p></div></div>${activity.length?activity.slice(0,5).map(a=>`<div class="home-activity-row"><span class="home-activity-date">${esc(a.date||'—')}</span><span class="home-activity-title">${esc(a.title)}</span><span class="muted">${esc(a.detail)}</span></div>`).join(''):'<div class="home-empty">Cuando registres operaciones, vas a ver acá la actividad reciente.</div>'}</section><section class="home-panel"><div class="home-panel-head"><div><h3>Estado de tu espacio</h3><p class="home-panel-sub">Resumen de información registrada.</p></div></div><div class="home-state-row"><span>Movimientos bancarios</span><strong>${bankRows.length}</strong></div><div class="home-state-row"><span>Productos en inventario</span><strong>${stockRows.length}</strong></div><div class="home-state-row"><span>Empleados registrados</span><strong>${employees.length}</strong></div><div class="home-state-row"><span>Cuentas contables</span><strong>${accountsRows.length}</strong></div><div class="home-state-note">Los valores corresponden a la empresa seleccionada.</div></section></div>
+  <div class="home-bottom-grid"><section class="home-panel"><div class="home-panel-head"><div><h3>Actividad reciente</h3><p class="home-panel-sub">Últimos registros disponibles en esta empresa.</p></div></div>${activity.length?activity.slice(0,5).map(a=>`<div class="home-activity-row"><span class="home-activity-date">${esc(a.date||'—')}</span><span class="home-activity-title">${esc(a.title)}</span><span class="muted">${esc(a.detail)}</span></div>`).join(''):'<div class="home-empty">Cuando registres operaciones, vas a ver acá la actividad reciente.</div>'}</section><section class="home-panel"><div class="home-panel-head"><div><h3>Lectura ejecutiva</h3><p class="home-panel-sub">Interpretación y próximos pasos según tus registros.</p></div></div><p class="home-executive-summary">${esc(executiveSummary)}</p><div class="home-recommendations">${recommendations.slice(0,4).map((item,i)=>`<div class="home-recommendation"><span>${i+1}</span><p>${esc(item)}</p></div>`).join('')}</div><div class="home-state-row"><span>Movimientos bancarios</span><strong>${bankRows.length}</strong></div><div class="home-state-row"><span>Productos registrados</span><strong>${stockRows.length}</strong></div><div class="home-state-row"><span>Empleados registrados</span><strong>${employees.length}</strong></div><div class="home-state-row"><span>Cuentas contables</span><strong>${accountsRows.length}</strong></div><div class="home-state-note">Análisis basado en datos guardados de la empresa activa; no completa importes faltantes.</div></section></div>
  <p class="home-data-note">El panel utiliza únicamente datos guardados en la empresa activa. Si no hay información suficiente, muestra un estado vacío en lugar de estimar o inventar importes.</p>`;
 }
 
