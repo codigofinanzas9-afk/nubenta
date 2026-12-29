@@ -45,6 +45,45 @@ body.light .btn-outline{border-color:#9dbdc9;color:#16485a}
 body.light .mobile-toggle{background:#fff;color:#123f50;border-color:#cbdde5}
 .theme-toggle{white-space:nowrap}
 @media(max-width:520px){.theme-toggle{font-size:10px;padding:8px 9px}}
+
+/* Páginas comerciales de soluciones */
+.solution-page{max-width:1180px}
+.solution-hero{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:34px 0 58px}
+.solution-hero h1{font-size:clamp(38px,5vw,58px);line-height:1.06;letter-spacing:-1.8px;max-width:690px;margin:14px 0 18px}
+.solution-promise{color:var(--muted);font-size:15px;line-height:1.8;max-width:670px;margin:18px 0}
+.solution-actions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 18px}
+.solution-trust{display:flex;gap:10px 18px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.solution-visual{border:1px solid #294466;border-radius:22px;padding:18px;background:linear-gradient(145deg,#10243e,#09172b);box-shadow:0 24px 70px #020b1b55;min-height:390px;display:flex;flex-direction:column}
+.solution-visual-top,.solution-visual-bottom{display:flex;align-items:center;gap:9px;color:#d9e8f5;font-size:12px}.solution-visual-top small{margin-left:auto;color:#7fdef2;letter-spacing:1.4px}
+.solution-live-dot{width:8px;height:8px;border-radius:50%;background:#4bd3ad;box-shadow:0 0 0 5px #4bd3ad20}
+.solution-visual-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:270px;background:radial-gradient(circle at center,#1a5270 0,#10243e 38%,transparent 72%)}
+.solution-visual-label{font-size:9px;letter-spacing:1.8px;color:#8faec9}
+.solution-hub{margin:17px auto;padding:20px 34px;border-radius:16px;background:linear-gradient(120deg,#087f9c,#14506c);color:white;font-size:22px;font-weight:900;letter-spacing:3px;box-shadow:0 12px 36px #087f9c55}
+.solution-orbit{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;max-width:360px}
+.solution-orbit span{text-align:center;padding:10px 5px;border:1px solid #315879;background:#142e49;border-radius:9px;color:#d5e7f4;font-size:11px}
+.solution-visual-bottom{justify-content:space-between;border-top:1px solid #294466;padding-top:14px;color:#91aeca}.solution-visual-bottom b{color:#66d1e8}.solution-disclaimer{color:#7792ae;font-size:9px;margin-top:12px}
+.solution-benefits,.solution-modules{padding:48px 0 56px;border-top:1px solid var(--line)}
+.solution-benefits h2,.solution-modules h2,.solution-workflow h2,.solution-final-cta h2{font-size:clamp(27px,3.5vw,39px);line-height:1.15;letter-spacing:-.8px;max-width:760px;margin:10px 0}
+.solution-section-lead{color:var(--muted);max-width:720px;line-height:1.7;font-size:14px}
+.solution-benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.solution-benefit,.solution-module{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:22px}
+.solution-benefit>span{color:#42c4df;font-size:12px;font-weight:900;letter-spacing:1.4px}
+.solution-benefit h3,.solution-module h3{font-size:17px;margin:13px 0 8px;color:var(--text)}
+.solution-benefit p,.solution-module p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.solution-module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:25px}
+.solution-module-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:11px;background:#0d789522;color:#59cde5;font-size:19px}
+.solution-workflow{display:grid;grid-template-columns:1fr .85fr;gap:40px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+.solution-workflow p{color:var(--muted);font-size:14px;line-height:1.8;max-width:640px}
+.solution-steps{display:grid;gap:10px}.solution-steps>div{display:flex;gap:16px;align-items:center;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}.solution-steps b{font-size:20px;color:#48c5df}.solution-steps span{display:grid;gap:4px}.solution-steps strong{color:var(--text);font-size:14px}.solution-steps small{color:var(--muted);font-size:12px}
+.solution-final-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;border:1px solid #237c9b;border-radius:19px;background:linear-gradient(115deg,#10314b,#0d5269)}
+.solution-final-cta h2{color:#fff;font-size:clamp(25px,3vw,34px)}.solution-final-cta p{color:#c1d8e6;max-width:650px;font-size:13px;line-height:1.7}
+.solution-note{font-size:10px;color:var(--muted);line-height:1.6;margin:17px 0 0}
+body.light .solution-visual{background:linear-gradient(145deg,#eaf4f7,#dcecf2);border-color:#bdd5df;box-shadow:0 24px 70px #16485b12}
+body.light .solution-visual-top,body.light .solution-visual-bottom{color:#244f60}body.light .solution-visual-top small{color:#087b98}body.light .solution-visual-main{background:radial-gradient(circle at center,#c7e7ef 0,#e6f2f6 48%,transparent 76%)}body.light .solution-visual-label{color:#416575}body.light .solution-orbit span{background:#fff;border-color:#c4dce5;color:#16485a}body.light .solution-visual-bottom{border-color:#c3dce5}body.light .solution-visual-bottom b{color:#087b98}
+body.light .solution-benefit,body.light .solution-module,body.light .solution-steps>div{background:#fff;border-color:#cbdde5}
+body.light .solution-final-cta{background:linear-gradient(115deg,#123f50,#17657b);border-color:#3c91a6}
+@media(max-width:850px){.solution-hero{grid-template-columns:1fr;gap:25px}.solution-visual{min-height:340px}.solution-module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.solution-hero{padding:20px 0 38px}.solution-benefit-grid{grid-template-columns:1fr}.solution-workflow{grid-template-columns:1fr;gap:20px}.solution-final-cta{align-items:flex-start;flex-direction:column;padding:23px}.solution-module-grid{grid-template-columns:1fr 1fr}.solution-trust{display:grid;gap:8px}.solution-visual{min-height:320px;padding:13px}}
 </style>
 </head>
 <body>
@@ -144,7 +183,57 @@ function renderHome(){document.getElementById('mainContent').innerHTML=`
 <section class="section" id="planes"><div class="shell"><div class="section-head"><div class="section-kicker">Planes y precios</div><h2>Probá NUBENTA durante 15 días.</h2><p>Acceso de prueba completo, sin tarjeta ni pago inicial. Después elegís libremente tu plan.</p></div><div class="pricing">${[['Esencial','$24.900','$253.980','Para emprendedores y pequeñas empresas',['1 empresa','1 usuario','Contabilidad y gestión básica']],['Pro','$44.900','$457.980','Para empresas en crecimiento',['Hasta 3 empresas','Hasta 3 usuarios','Finanzas, inventarios y gestión avanzada']],['Estudios','$79.900','$814.980','Para contadores y estudios contables',['Hasta 10 empresas cliente','Hasta 10 usuarios','Herramientas para estudios']]].map((p,i)=>`<article class="price-card ${i===1?'recommended':''}">${i===1?'<span class="recommended-label">RECOMENDADO</span>':''}<h3>${p[0]}</h3><div class="desc">${p[3]}</div><div class="price">${p[1]} <small>/ mes</small></div><div class="annual">Anual: ${p[2]} · 15% de descuento</div><ul>${p[4].map(f=>`<li>${f}</li>`).join('')}<li>15 días de prueba gratuita</li></ul><a class="btn ${i===1?'btn-primary':'btn-outline'}" href="./app.html">Elegir ${p[0]}</a></article>`).join('')}</div><p class="legal-note">Precios de lanzamiento propuestos en pesos argentinos. Importes y alcance sujetos a condiciones comerciales finales; impuestos según corresponda. La contratación y los cobros reales requieren que el medio de pago esté conectado.</p></div></section>
 <section class="section alt"><div class="shell"><div class="cta-band"><div><h2>Empezá a ordenar tu empresa.</h2><p>Conocé NUBENTA con 15 días de acceso completo.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></div></div></section>`;
 }
-function renderPage(title,group){const info=copyByTitle[title]||[`${title} para empresas argentinas.`,`Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.`,['Procesos organizados','Información centralizada','Reportes y seguimiento','Acceso desde la nube']];const [headline,desc,features]=info;document.getElementById('mainContent').innerHTML=`<section class="shell content-page"><button class="back-home" id="backHome">← Volver al inicio</button><div class="breadcrumbs">NUBENTA / ${escapeHtml(group)} / ${escapeHtml(title)}</div><div class="section-kicker">${escapeHtml(group)}</div><h1>${escapeHtml(headline)}</h1><p class="lead">${escapeHtml(desc)}</p><div class="content-columns"><div class="content-box"><h2>Qué podés gestionar</h2><div class="feature-list">${features.map(f=>`<div class="feature">${escapeHtml(f)}</div>`).join('')}</div><p style="color:var(--muted);font-size:12px">Las funcionalidades se habilitan de acuerdo con el módulo contratado y el estado de implementación de NUBENTA.</p><a class="btn btn-primary" href="./app.html">Probar NUBENTA 15 días →</a></div><aside class="content-box"><div class="section-kicker">Un sistema conectado</div><h2>Información en un solo lugar</h2><p style="color:var(--muted);font-size:13px">NUBENTA busca vincular la información de cada área para reducir la doble carga y facilitar el seguimiento de las operaciones.</p><div class="flow-list"><div class="flow-row"><span class="flow-number">✓</span><div><strong>Adaptado a tu organización</strong><p>Configuración según empresa y actividad.</p></div></div><div class="flow-row"><span class="flow-number">✓</span><div><strong>Acceso online</strong><p>Ingreso desde computadora o celular.</p></div></div><div class="flow-row"><span class="flow-number">✓</span><div><strong>Prueba sin tarjeta</strong><p>15 días para conocer el producto.</p></div></div></div></aside></div></section>`;document.getElementById('backHome').onclick=()=>{location.hash='';renderHome();window.scrollTo(0,0)}}
+function renderPage(title,group){
+ const info=copyByTitle[title]||[`${title} para empresas argentinas.`,`Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.`,['Procesos organizados','Información centralizada','Reportes y seguimiento','Acceso desde la nube']];
+ const [headline,desc,features]=info;
+ const isERP=title==='ERP integral';
+ const proofCards=isERP?[
+  ['01','Una sola operación','Conectá administración, ventas, compras, inventario y finanzas para reducir tareas repetidas y trabajar con información coherente.'],
+  ['02','Control de punta a punta','Seguí cada movimiento desde su origen hasta su impacto en caja, cuentas corrientes y reportes.'],
+  ['03','Información para decidir','Consultá indicadores, saldos y reportes para entender qué está pasando y actuar con mayor claridad.']
+ ]:[
+  ['01','Más orden en el día a día','Centralizá la información y los pasos habituales de este proceso.'],
+  ['02','Seguimiento y control','Consultá movimientos, pendientes y resultados con mayor trazabilidad.'],
+  ['03','Decisiones con información','Usá reportes y datos organizados para trabajar con más claridad.']
+ ];
+ const modules=isERP?[
+  ['∑','Finanzas y contabilidad','Asientos, conciliación, balances y flujo de fondos.'],
+  ['⇄','Compras y ventas','Proveedores, clientes, pedidos, facturación y cobranzas.'],
+  ['▤','Inventarios y logística','Existencias, depósitos, movimientos y trazabilidad.'],
+  ['⚙','Producción','Materiales, órdenes, consumos y costos.'],
+  ['♙','Recursos Humanos','Legajos, novedades, turnos y gestión laboral.'],
+  ['%','Impuestos argentinos','Controles fiscales, IVA, Ingresos Brutos y vencimientos.'],
+  ['◫','Activos y presupuestos','Bienes, depreciaciones, presupuestos y desvíos.'],
+  ['✧','Excel Inteligente y Drive','Importación, validación y gestión documental conectada.']
+ ]:features.map((f,i)=>['✓',f,'Herramientas integradas para organizar y dar seguimiento a esta tarea.']);
+ document.getElementById('mainContent').innerHTML=`
+ <section class="shell content-page solution-page">
+  <button class="back-home" id="backHome">← Volver al inicio</button>
+  <div class="breadcrumbs">NUBENTA / ${escapeHtml(group)} / ${escapeHtml(title)}</div>
+  <div class="solution-hero">
+   <div class="solution-hero-copy">
+    <div class="section-kicker">${isERP?'GESTIÓN EMPRESARIAL INTEGRAL':escapeHtml(group.toUpperCase())}</div>
+    <h1>${escapeHtml(headline)}</h1>
+    <p class="lead">${escapeHtml(desc)}</p>
+    <p class="solution-promise">${isERP?'Dejá de trabajar con información dispersa. Con NUBENTA podés organizar las áreas de tu empresa, conectar procesos y tener una visión más clara de la operación.':'Organizá este proceso con información centralizada, seguimiento y herramientas que acompañan el trabajo cotidiano de tu empresa.'}</p>
+    <div class="solution-actions"><a class="btn btn-primary" href="./app.html">Comenzar 15 días gratis →</a><a class="btn btn-outline" href="#solution-modules">Explorar funcionalidades</a></div>
+    <div class="solution-trust"><span>✓ Prueba gratuita de 15 días</span><span>✓ Sin tarjeta ni pago inicial</span><span>✓ Diseñada para empresas argentinas</span></div>
+   </div>
+   <div class="solution-visual">
+    <div class="solution-visual-top"><span class="solution-live-dot"></span><strong>Visión general de la operación</strong><small>NUBENTA</small></div>
+    <div class="solution-visual-main"><div class="solution-visual-label">UN ENTORNO DE TRABAJO CONECTADO</div><div class="solution-hub">NUBENTA</div><div class="solution-orbit"><span>Finanzas</span><span>Compras</span><span>Ventas</span><span>Inventario</span><span>Personas</span><span>Impuestos</span></div></div>
+    <div class="solution-visual-bottom"><span>Procesos relacionados</span><b>De la operación al análisis</b></div>
+    <small class="solution-disclaimer">Representación conceptual de áreas y procesos de la plataforma.</small>
+   </div>
+  </div>
+  <section class="solution-benefits"><div class="section-kicker">EL VALOR PARA TU EMPRESA</div><h2>Más control sobre el trabajo. Más claridad para decidir.</h2><p class="solution-section-lead">NUBENTA reúne información y procesos para que tu equipo pueda dedicar menos tiempo a buscar datos y más tiempo a gestionar.</p><div class="solution-benefit-grid">${proofCards.map(([n,t,d])=>`<article class="solution-benefit"><span>${n}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></section>
+  <section class="solution-modules" id="solution-modules"><div class="section-kicker">QUÉ PODÉS GESTIONAR</div><h2>${isERP?'Las áreas principales de tu empresa, en un mismo entorno.':'Herramientas para organizar esta área de trabajo.'}</h2><p class="solution-section-lead">${isERP?'Activá y utilizá las soluciones que tu organización necesita, con una visión integral de los procesos.':'Conocé las capacidades previstas para acompañar este proceso de forma ordenada.'}</p><div class="solution-module-grid">${modules.map(([ic,t,d])=>`<article class="solution-module"><span class="solution-module-icon">${ic}</span><h3>${escapeHtml(t)}</h3><p>${escapeHtml(d)}</p></article>`).join('')}</div></section>
+  <section class="solution-workflow"><div><div class="section-kicker">UNA FORMA DE TRABAJAR MÁS CONECTADA</div><h2>La información no debería quedar aislada en cada área.</h2><p>Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.</p><a class="btn btn-outline" href="./app.html">Conocer la plataforma →</a></div><div class="solution-steps"><div><b>01</b><span><strong>Registrá</strong><small>Centralizá operaciones y documentación.</small></span></div><div><b>02</b><span><strong>Conectá</strong><small>Relacioná procesos entre las áreas.</small></span></div><div><b>03</b><span><strong>Analizá</strong><small>Consultá reportes y seguí resultados.</small></span></div></div></section>
+  <section class="solution-final-cta"><div><div class="section-kicker">EMPEZÁ CON NUBENTA</div><h2>Tu empresa puede trabajar con más orden y control.</h2><p>Probá NUBENTA durante 15 días y conocé cómo se adapta a tu forma de gestionar.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></section>
+  <p class="solution-note">Las funcionalidades e integraciones se habilitan de acuerdo con el estado de implementación, el plan y la configuración de cada organización. NUBENTA no reemplaza el asesoramiento profesional ni las presentaciones ante organismos.</p>
+ </section>`;
+ document.getElementById('backHome').onclick=()=>{location.hash='';renderHome();window.scrollTo(0,0)};
+}
 function routeFromHash(){const key=decodeURIComponent(location.hash.slice(1));if(!key||key==='soluciones-destacadas'||key==='planes'){renderHome();return}let found=null,group='NUBENTA';for(const [g,items] of Object.entries(menuData)){const item=items.find(x=>slug(x[0])===key);if(item){found=item[0];group={soluciones:'Soluciones',industrias:'Industrias',recursos:'Recursos',nosotros:'Nosotros'}[g];break}}if(found)renderPage(found,group);else renderHome()}
 function closeMenus(){document.querySelectorAll('.nav-group').forEach(g=>{g.classList.remove('open');g.querySelector('.nav-trigger').setAttribute('aria-expanded','false')})}
 
