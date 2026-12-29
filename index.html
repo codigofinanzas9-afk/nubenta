@@ -535,10 +535,10 @@ function applyLandingTheme(theme,persist=true){
   landingThemeButton.setAttribute('aria-label',light?'Cambiar a tema oscuro':'Cambiar a tema claro');
   landingThemeButton.setAttribute('aria-pressed',String(light));
  }
- if(persist){try{localStorage.setItem('nubenta_landing_theme',light?'light':'dark');localStorage.setItem('nubenta_theme',light?'light':'dark')}catch(e){}}
+ if(persist){try{localStorage.setItem('nubenta_theme_v2',light?'light':'dark')}catch(e){}}
 }
-let landingSavedTheme='dark';
-try{landingSavedTheme=localStorage.getItem('nubenta_landing_theme')||localStorage.getItem('nubenta_theme')||'dark'}catch(e){}
+let landingSavedTheme='light';
+try{landingSavedTheme=localStorage.getItem('nubenta_theme_v2')||'light'}catch(e){}
 applyLandingTheme(landingSavedTheme,false);
 landingThemeButton?.addEventListener('click',()=>applyLandingTheme(document.body.classList.contains('light')?'dark':'light'));
 
