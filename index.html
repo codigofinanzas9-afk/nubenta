@@ -187,6 +187,21 @@ body.light .industry-drop-icon{color:#69c5d2!important}
 }
 .resource-drop-icon svg{stroke:#69c5d2!important;overflow:visible}
 body.light .resource-drop-icon{color:#69c5d2!important}
+/* Nosotros: iconos SVG con la misma presencia visual que Soluciones e Industrias */
+.about-drop-icon{
+ width:38px!important;height:38px!important;min-width:38px!important;
+ flex:0 0 38px!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#69c5d2!important;font-size:0!important;line-height:0!important;
+}
+.about-drop-icon .solution-svg{
+ display:block!important;width:32px!important;height:32px!important;
+ min-width:32px!important;flex:0 0 32px!important;margin:0!important;
+}
+.about-drop-icon svg{stroke:#69c5d2!important;overflow:visible}
+body.light .about-drop-icon{color:#69c5d2!important}
 </style>
 </head>
 <body>
@@ -354,7 +369,16 @@ function resourceIcon(title){
  };
  return solutionIcon(map[title]||'book').replace('width="28" height="28"','width="32" height="32"');
 }
-function featureIcon(label){
+function aboutIcon(title){
+  const map={
+   'Quiénes somos':'users',
+   'Por qué elegir NUBENTA':'sparkles',
+   'Empresas que eligen NUBENTA':'buildings',
+   'Contacto':'messages'
+  };
+  return solutionIcon(map[title]||'workflow').replace('width="28" height="28"','width="32" height="32"');
+ }
+ function featureIcon(label){
  const exact={
   'Clientes y contactos':'users',
   'Presupuestos comerciales':'document',
@@ -430,7 +454,7 @@ function featureIcon(label){
  return solutionIcon(key);
 }
 function card(title,desc,icon,group){return `<article class="card"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="#${slug(title)}" data-page="${slug(title)}">Conocer más →</a></article>`}
-function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':'drop-icon';return '<button class="drop-item" role="menuitem" data-page="'+slug(title)+'"><span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span></button>'}).join('')})}
+function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):group==='nosotros'?aboutIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':group==='nosotros'?'drop-icon about-drop-icon':'drop-icon';return '<button class="drop-item" role="menuitem" data-page="'+slug(title)+'"><span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span></button>'}).join('')})}
 function renderHome(){document.getElementById('mainContent').innerHTML=`
 <section class="shell hero"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ERP integral para empresas argentinas</div><h1>Tu empresa, <span class="gradient">conectada y bajo control.</span></h1><p class="hero-copy">Contabilidad, finanzas, compras, ventas, inventarios, producción, recursos humanos e impuestos en una sola plataforma de gestión, con Excel Inteligente y conexión opcional a Google Drive.</p><div class="hero-actions"><a class="btn btn-primary" href="./app.html">Comenzar 15 días gratis →</a><a class="btn btn-outline" href="#soluciones-destacadas">Conocer soluciones</a></div><p class="hero-note">Sin tarjeta ni pago inicial. Al finalizar la prueba, elegís libremente tu plan.</p></div><div class="preview"><div class="preview-head"><strong>Centro de operaciones</strong><span class="preview-label">VISTA ILUSTRATIVA</span></div><div class="preview-grid"><div class="preview-tile"><span>Finanzas</span><b>Ingresos y gastos</b></div><div class="preview-tile"><span>Contabilidad</span><b>Asientos y balances</b></div><div class="preview-tile"><span>Inventarios</span><b>Stock y almacenes</b></div><div class="preview-tile"><span>Gestión</span><b>Compras y ventas</b></div></div><div class="preview-bottom"><span style="font-size:11px;color:#9eb4cf">Procesos conectados</span><div class="preview-flow"><span class="flow-node">Compras</span><span class="flow-arrow">→</span><span class="flow-node">Inventario</span><span class="flow-arrow">→</span><span class="flow-node">Ventas</span><span class="flow-arrow">→</span><span class="flow-node">Finanzas</span></div></div><div class="preview-foot">Pantalla conceptual. Las funciones disponibles dependen de la versión y las integraciones habilitadas.</div></div></section>
 <section class="trust"><div class="shell trust-inner"><div class="trust-label">Pensada para distintos modelos de negocio</div><div class="trust-tags"><span>Pequeñas empresas</span><span>PyMEs</span><span>Estudios contables</span><span>Corporaciones</span></div></div></section>
