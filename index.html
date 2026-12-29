@@ -17,6 +17,34 @@
 .brand{gap:11px}.brand-symbol{width:48px;height:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:13px;background:radial-gradient(circle at 40% 38%,rgba(43,199,240,.16),transparent 72%)}.brand-symbol img{width:46px;height:40px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(20,132,220,.2))}.brand-name{letter-spacing:2.1px}.brand-name::after{content:''}
 @media(max-width:520px){.brand-symbol{width:40px;height:38px}.brand-symbol img{width:39px;height:35px}}
 
+
+/* Selector de tema claro/oscuro para la web pública */
+body.light{--bg:#f4f8fb;--surface:#fff;--surface2:#edf4f8;--line:#cbdde5;--text:#123f50;--muted:#416575;background:#f4f8fb;color:#123f50}
+body.light .header{background:#f8fbfdee;border-color:#cbdde5}
+body.light .brand-name,body.light .hero h1,body.light .section h2,body.light .card h3,body.light .price-card h3,body.light .cta-band h2,body.light .footer h4,body.light .content-page h1,body.light .content-box h2{color:#123f50}
+body.light .tagline,body.light .hero-copy,body.light .hero-note,body.light .section-head p,body.light .card p,body.light .industry,body.light .flow-row p,body.light .price-card .desc,body.light .price-card ul,body.light .content-page .lead,body.light .feature,body.light .footer,body.light .footer a{color:#285466}
+body.light .nav-trigger{color:#244f60}body.light .nav-trigger:hover,body.light .nav-group.open .nav-trigger{background:#e3eff4;color:#123f50}
+body.light .dropdown,body.light .preview,body.light .card,body.light .industry,body.light .flow-row,body.light .sector,body.light .price-card,body.light .content-box{background:#fff;border-color:#cbdde5;color:#123f50;box-shadow:0 12px 32px #16485b12}
+body.light .drop-item,body.light .drop-text small,body.light .drop-text strong{color:#244f60}
+body.light .drop-item:hover{background:#edf5f8}
+body.light .preview-tile,body.light .preview-bottom,body.light .feature{background:#f1f6f8;border-color:#d5e3e9;color:#123f50}
+body.light .preview-tile span,body.light .preview-bottom>span{color:#416575!important}
+body.light .preview-label,body.light .eyebrow{background:#e6f3f7;color:#126078;border-color:#bddde7}
+body.light .gradient{background:linear-gradient(95deg,#123f50 15%,#167f9a 80%);color:transparent;background-clip:text}
+body.light .trust{border-color:#d5e3e9}body.light .trust-label,body.light .trust-tags span{color:#285466}body.light .trust-tags span{border-color:#cbdde5}
+body.light .section.alt{background:#edf4f7;border-color:#d5e3e9}
+body.light .link-more,body.light .back-home,body.light .footer a:hover{color:#087b98}
+body.light .card-icon,body.light .flow-number,body.light .sector-icon{background:#e3f1f5;color:#126078}
+body.light .flow-node{background:#e3f1f5;color:#16485a;border-color:#c3dce5}
+body.light .price-card.recommended{background:#f2f9fb;border-color:#4a9eb2;box-shadow:0 0 0 4px #35bfe81a}
+body.light .recommended-label{background:#e1f3f7;color:#126078;border-color:#b8dce5}
+body.light .cta-band{background:#e5f2f6;border-color:#b9d8e2;color:#123f50}
+body.light .cta-band p{color:#285466}
+body.light .footer{border-color:#d5e3e9}body.light .footer h4{color:#123f50}body.light .footer a{color:#416575}
+body.light .btn-outline{border-color:#9dbdc9;color:#16485a}
+body.light .mobile-toggle{background:#fff;color:#123f50;border-color:#cbdde5}
+.theme-toggle{white-space:nowrap}
+@media(max-width:520px){.theme-toggle{font-size:10px;padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -30,7 +58,7 @@
       <div class="nav-group" data-group="recursos"><button class="nav-trigger" aria-expanded="false">Recursos <span class="caret">▾</span></button><div class="dropdown" role="menu" id="menu-recursos"></div></div>
       <div class="nav-group" data-group="nosotros"><button class="nav-trigger" aria-expanded="false">Nosotros <span class="caret">▾</span></button><div class="dropdown" role="menu" id="menu-nosotros"></div></div>
     </nav>
-    <div class="header-actions"><a class="btn btn-outline" href="./app.html">Ingresar</a><a class="btn btn-primary" href="./app.html">Probar gratis 15 días</a></div>
+    <div class="header-actions"><button class="btn btn-outline theme-toggle" id="landingThemeBtn" type="button" aria-label="Cambiar a tema claro">☀ Tema claro</button><a class="btn btn-outline" href="./app.html">Ingresar</a><a class="btn btn-primary" href="./app.html">Probar gratis 15 días</a></div>
   </div>
 </header>
 <main id="mainContent">
@@ -119,6 +147,23 @@ function renderHome(){document.getElementById('mainContent').innerHTML=`
 function renderPage(title,group){const info=copyByTitle[title]||[`${title} para empresas argentinas.`,`Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.`,['Procesos organizados','Información centralizada','Reportes y seguimiento','Acceso desde la nube']];const [headline,desc,features]=info;document.getElementById('mainContent').innerHTML=`<section class="shell content-page"><button class="back-home" id="backHome">← Volver al inicio</button><div class="breadcrumbs">NUBENTA / ${escapeHtml(group)} / ${escapeHtml(title)}</div><div class="section-kicker">${escapeHtml(group)}</div><h1>${escapeHtml(headline)}</h1><p class="lead">${escapeHtml(desc)}</p><div class="content-columns"><div class="content-box"><h2>Qué podés gestionar</h2><div class="feature-list">${features.map(f=>`<div class="feature">${escapeHtml(f)}</div>`).join('')}</div><p style="color:var(--muted);font-size:12px">Las funcionalidades se habilitan de acuerdo con el módulo contratado y el estado de implementación de NUBENTA.</p><a class="btn btn-primary" href="./app.html">Probar NUBENTA 15 días →</a></div><aside class="content-box"><div class="section-kicker">Un sistema conectado</div><h2>Información en un solo lugar</h2><p style="color:var(--muted);font-size:13px">NUBENTA busca vincular la información de cada área para reducir la doble carga y facilitar el seguimiento de las operaciones.</p><div class="flow-list"><div class="flow-row"><span class="flow-number">✓</span><div><strong>Adaptado a tu organización</strong><p>Configuración según empresa y actividad.</p></div></div><div class="flow-row"><span class="flow-number">✓</span><div><strong>Acceso online</strong><p>Ingreso desde computadora o celular.</p></div></div><div class="flow-row"><span class="flow-number">✓</span><div><strong>Prueba sin tarjeta</strong><p>15 días para conocer el producto.</p></div></div></div></aside></div></section>`;document.getElementById('backHome').onclick=()=>{location.hash='';renderHome();window.scrollTo(0,0)}}
 function routeFromHash(){const key=decodeURIComponent(location.hash.slice(1));if(!key||key==='soluciones-destacadas'||key==='planes'){renderHome();return}let found=null,group='NUBENTA';for(const [g,items] of Object.entries(menuData)){const item=items.find(x=>slug(x[0])===key);if(item){found=item[0];group={soluciones:'Soluciones',industrias:'Industrias',recursos:'Recursos',nosotros:'Nosotros'}[g];break}}if(found)renderPage(found,group);else renderHome()}
 function closeMenus(){document.querySelectorAll('.nav-group').forEach(g=>{g.classList.remove('open');g.querySelector('.nav-trigger').setAttribute('aria-expanded','false')})}
+
+const landingThemeButton=document.getElementById('landingThemeBtn');
+function applyLandingTheme(theme,persist=true){
+ const light=theme==='light';
+ document.body.classList.toggle('light',light);
+ if(landingThemeButton){
+  landingThemeButton.textContent=light?'☾ Tema oscuro':'☀ Tema claro';
+  landingThemeButton.setAttribute('aria-label',light?'Cambiar a tema oscuro':'Cambiar a tema claro');
+  landingThemeButton.setAttribute('aria-pressed',String(light));
+ }
+ if(persist){try{localStorage.setItem('nubenta_landing_theme',light?'light':'dark');localStorage.setItem('nubenta_theme',light?'light':'dark')}catch(e){}}
+}
+let landingSavedTheme='dark';
+try{landingSavedTheme=localStorage.getItem('nubenta_landing_theme')||localStorage.getItem('nubenta_theme')||'dark'}catch(e){}
+applyLandingTheme(landingSavedTheme,false);
+landingThemeButton?.addEventListener('click',()=>applyLandingTheme(document.body.classList.contains('light')?'dark':'light'));
+
 buildMenus();renderHome();document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.nav-trigger').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const group=btn.closest('.nav-group'),wasOpen=group.classList.contains('open');closeMenus();if(!wasOpen){group.classList.add('open');btn.setAttribute('aria-expanded','true')}}));
 document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeMenus()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
