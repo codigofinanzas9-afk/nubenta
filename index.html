@@ -126,6 +126,21 @@ body.light .industry-icon{color:#69c5d2!important}
  color:#69c5d2!important;
 }
 body.light .card-icon{color:#69c5d2!important}
+/* Alineación definitiva de iconos en las tarjetas de SOLUCIONES */
+#soluciones-destacadas .card-icon{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;
+ margin:0 0 12px!important;padding:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#69c5d2!important;line-height:0!important;
+}
+#soluciones-destacadas .card-icon .solution-svg{
+ display:block!important;width:29px!important;height:29px!important;min-width:29px!important;
+ flex:0 0 29px!important;margin:0!important;overflow:visible;
+}
+#soluciones-destacadas .card h3{margin:0 0 6px!important}
+#soluciones-destacadas .card-icon svg{stroke:#69c5d2}
+body.light #soluciones-destacadas .card-icon{color:#69c5d2!important}
 </style>
 </head>
 <body>
@@ -181,7 +196,19 @@ body.light .card-icon{color:#69c5d2!important}
 <script>
 const menuData={
  soluciones:[
-  ['ERP integral','Gestión conectada para la operación de tu empresa.','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h3a2 2 0 0 1 2 2v5M14 17h-3a2 2 0 0 1-2-2v-1"/></svg>'],['Finanzas y contabilidad','Asientos, balances, caja, bancos e indicadores.','∑'],['Compras y proveedores','Pedidos, recepciones y cuentas por pagar.','🛒'],['Ventas y CRM','Clientes, presupuestos, pedidos y cobranzas.','◎'],['Inventarios y logística','Stock, depósitos, movimientos y entregas.','▤'],['Producción','Planificación, materiales, órdenes y costos.','⚙'],['Recursos Humanos','Legajos, asistencias, licencias y gestión laboral.','♙'],['Impuestos ARCA','Herramientas de control fiscal para Argentina.','%'],['Activos fijos y presupuestos','Bienes, depreciación y control presupuestario.','◫'],['NUBENTA Estudios','Gestión multiempresa para estudios contables.','▥'],['NUBENTA IA','Asistencia contextual para analizar y organizar tareas.','✧'],['Excel Inteligente','Importá archivos .xlsx y .xls, revisá columnas y exportá información por módulo.','▤'],['Google Drive','Conectá tu Drive para seleccionar archivos y guardar informes con autorización.','◫']
+  ['ERP integral','Gestión conectada para la operación de tu empresa.','workflow'],
+  ['Finanzas y contabilidad','Asientos, balances, caja, bancos e indicadores.','chart'],
+  ['Compras y proveedores','Pedidos, recepciones y cuentas por pagar.','cart'],
+  ['Ventas y CRM','Clientes, presupuestos, pedidos y cobranzas.','users'],
+  ['Inventarios y logística','Stock, depósitos, movimientos y entregas.','boxes'],
+  ['Producción','Planificación, materiales, órdenes y costos.','factory'],
+  ['Recursos Humanos','Legajos, asistencias, licencias y gestión laboral.','people'],
+  ['Impuestos ARCA','Herramientas de control fiscal para Argentina.','receipt'],
+  ['Activos fijos y presupuestos','Bienes, depreciación y control presupuestario.','assets'],
+  ['NUBENTA Estudios','Gestión multiempresa para estudios contables.','buildings'],
+  ['NUBENTA IA','Asistencia contextual para analizar y organizar tareas.','sparkles'],
+  ['Excel Inteligente','Importá archivos .xlsx y .xls, revisá columnas y exportá información por módulo.','spreadsheet'],
+  ['Google Drive','Conectá tu Drive para seleccionar archivos y guardar informes con autorización.','cloud']
  ],
  industrias:[
   ['Comercio minorista','Ventas, compras, caja e inventarios para comercios.','▣'],['Manufactura e industria','Materiales, fabricación, costos y control.','⚙'],['Agroindustria','Gestión de operaciones, compras y costos del sector.','♧'],['Construcción y proyectos','Presupuestos, obras, materiales y seguimiento.','⌂'],['Distribuidores y mayoristas','Pedidos, depósitos, logística y cuentas comerciales.','⇄'],['Droguerías y laboratorios','Productos, lotes, vencimientos y trazabilidad.','✚'],['Hotelería y turismo','Operación, reservas, ingresos y gastos.','⌑'],['Empresas de servicios','Clientes, proyectos, horas y rentabilidad.','◇'],['Estudios contables','Clientes, obligaciones, cierres y reportes.','▥'],['Corporaciones y PyMEs','Procesos, áreas, permisos y datos consolidados.','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V6a2 2 0 0 1 2-2h7v17M14 10h3a2 2 0 0 1 2 2v9"/><path d="M8 8h2M8 12h2M8 16h2M16 14h1M16 17h1"/></svg>'],['Educación y formación','Compras, proveedores, matrículas, cuotas, inventarios y administración de instituciones educativas.','▣']
@@ -213,8 +240,26 @@ const copyByTitle={
 };
 function slug(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function card(title,desc,icon,group){return `<article class="card"><div class="card-icon">${icon}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="#${slug(title)}" data-page="${slug(title)}">Conocer más →</a></article>`}
-function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon])=>`<button class="drop-item" role="menuitem" data-page="${slug(title)}"><span class="drop-icon">${icon}</span><span class="drop-text"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(desc)}</small></span></button>`).join('')})}
+function solutionIcon(name){
+ const paths={
+  workflow:'<rect x="3" y="4" width="7" height="6" rx="1.4"/><rect x="14" y="4" width="7" height="6" rx="1.4"/><rect x="8.5" y="15" width="7" height="6" rx="1.4"/><path d="M6.5 10v2h11v-2M12 12v3"/>',
+  chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/><path d="M17 6h3v3"/>',
+  cart:'<path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>',
+  users:'<path d="M16 21v-1.8a3.2 3.2 0 0 0-3.2-3.2H6.2A3.2 3.2 0 0 0 3 19.2V21"/><circle cx="9.5" cy="8" r="3.5"/><path d="M17 4.8a3.5 3.5 0 0 1 0 6.8M21 21v-1.8a3.2 3.2 0 0 0-2.5-3.1"/>',
+  boxes:'<path d="m12 3 9 4.5v9L12 21l-9-4.5v-9z"/><path d="m3.5 7.7 8.5 4.4 8.5-4.4M12 12v9M7.5 5.2l9 4.5"/>',
+  factory:'<path d="M3 21V9l6 3V8l6 4V5h4v7l2-1v10z"/><path d="M7 17h2M13 17h2M18 17h1"/>',
+  people:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20z"/><path d="M16 4.5a3 3 0 0 1 0 5.8M18 14h.5a3.5 3.5 0 0 1 3.5 3.5V20h-3"/>',
+  receipt:'<path d="M6 3h12v18l-3-1.8-3 1.8-3-1.8L6 21z"/><path d="M9 8h6M9 12h2M14.5 11.5l-4 5M15 17h.01"/>',
+  assets:'<path d="m12 2 8 4.2v11.6L12 22l-8-4.2V6.2z"/><path d="M4.5 6.5 12 10.5l7.5-4M12 10.5V22M8 4.2l8 4.2"/>',
+  buildings:'<path d="M3 21h18M5 21V5l7-2v18M12 9h7v12"/><path d="M8 7v1M8 11v1M8 15v1M15 12v1M18 12v1M15 16v1M18 16v1"/>',
+  sparkles:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9zM5 3l.7 1.7L7.5 5.5l-1.8.8L5 8l-.7-1.7-1.8-.8 1.8-.8z"/>',
+  spreadsheet:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+  cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.2 4.2 0 0 0 7 18z"/><path d="M12 14v6M9.5 16.5 12 14l2.5 2.5"/>'
+ };
+ return '<svg class="solution-svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.workflow)+'</svg>';
+}
+function card(title,desc,icon,group){return `<article class="card"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="#${slug(title)}" data-page="${slug(title)}">Conocer más →</a></article>`}
+function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon])=>`<button class="drop-item" role="menuitem" data-page="${slug(title)}"><span class="drop-icon">${group==='soluciones'?solutionIcon(icon):icon}</span><span class="drop-text"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(desc)}</small></span></button>`).join('')})}
 function renderHome(){document.getElementById('mainContent').innerHTML=`
 <section class="shell hero"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ERP integral para empresas argentinas</div><h1>Tu empresa, <span class="gradient">conectada y bajo control.</span></h1><p class="hero-copy">Contabilidad, finanzas, compras, ventas, inventarios, producción, recursos humanos e impuestos en una sola plataforma de gestión, con Excel Inteligente y conexión opcional a Google Drive.</p><div class="hero-actions"><a class="btn btn-primary" href="./app.html">Comenzar 15 días gratis →</a><a class="btn btn-outline" href="#soluciones-destacadas">Conocer soluciones</a></div><p class="hero-note">Sin tarjeta ni pago inicial. Al finalizar la prueba, elegís libremente tu plan.</p></div><div class="preview"><div class="preview-head"><strong>Centro de operaciones</strong><span class="preview-label">VISTA ILUSTRATIVA</span></div><div class="preview-grid"><div class="preview-tile"><span>Finanzas</span><b>Ingresos y gastos</b></div><div class="preview-tile"><span>Contabilidad</span><b>Asientos y balances</b></div><div class="preview-tile"><span>Inventarios</span><b>Stock y almacenes</b></div><div class="preview-tile"><span>Gestión</span><b>Compras y ventas</b></div></div><div class="preview-bottom"><span style="font-size:11px;color:#9eb4cf">Procesos conectados</span><div class="preview-flow"><span class="flow-node">Compras</span><span class="flow-arrow">→</span><span class="flow-node">Inventario</span><span class="flow-arrow">→</span><span class="flow-node">Ventas</span><span class="flow-arrow">→</span><span class="flow-node">Finanzas</span></div></div><div class="preview-foot">Pantalla conceptual. Las funciones disponibles dependen de la versión y las integraciones habilitadas.</div></div></section>
 <section class="trust"><div class="shell trust-inner"><div class="trust-label">Pensada para distintos modelos de negocio</div><div class="trust-tags"><span>Pequeñas empresas</span><span>PyMEs</span><span>Estudios contables</span><span>Corporaciones</span></div></div></section>
