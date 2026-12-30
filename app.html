@@ -1032,8 +1032,10 @@ function table(headers,rows,empty='Todavía no hay registros.'){return `<div cla
 function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations,receivedInvoices];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(active===32)initReceivedInvoices();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
 function invoiceCompanyIdentity(){
  const activeCompany=window.NUBENTA_ACTIVE_COMPANY||{},profile=window.NUBENTA_PROFILE||{},saved=get('company_profile',{});
- const authoritativeCuit=activeCompany.tax_id||activeCompany.cuit||'';
- return {name:activeCompany.name||profile.company_name||'Empresa activa',cuit:authoritativeCuit||saved.cuit||profile.tax_id||profile.cuit||'',id:window.NUBENTA_ACTIVE_COMPANY_ID||activeCompany.id||null,role:window.NUBENTA_ACTIVE_COMPANY_ROLE||'owner'};
+ const companyId=window.NUBENTA_ACTIVE_COMPANY_ID||activeCompany.id||null;
+ const cloudCompany=!!(companyId&&window.NUBENTA_MULTI_TENANT_READY);
+ const authoritativeCuit=cloudCompany?(activeCompany.tax_id||activeCompany.cuit||''):(saved.cuit||profile.tax_id||profile.cuit||activeCompany.tax_id||activeCompany.cuit||'');
+ return {name:activeCompany.name||profile.company_name||'Empresa activa',cuit:authoritativeCuit,id:companyId,role:window.NUBENTA_ACTIVE_COMPANY_ROLE||'owner'};
 }
 async function saveInvoiceCompanyCuit(){
  const input=$('#invoiceCompanyCuit'),cuit=String(input?.value||'').replace(/[^0-9]/g,'');
@@ -1334,37 +1336,47 @@ function classifySupplierInvoice(invoice,sector){
 }
 async function saveInvoiceSector(){
  const value=$('#invoiceCompanySector')?.value||'',profile=get('company_profile',{}),identity=invoiceCompanyIdentity();
- const saved=set('company_profile',{...profile,businessSector:value,sectorUpdatedAt:new Date().toISOString()});
- if(!saved){toast('No se pudo guardar el rubro de la empresa.');return}
- if(window.NUBENTA_SB&&identity.id){
-  if(identity.role!=='owner'&&identity.role!=='admin'){toast('El rubro quedó guardado en tu espacio de trabajo. Solo el propietario o administrador puede actualizar la ficha de empresa.');renderModule();return}
+ if(!value){toast('Elegí un rubro para adaptar las sugerencias de gestión.');return}
+ if(window.NUBENTA_READ_ONLY||identity.role==='viewer'){toast('Tu acceso es de solo consulta. El propietario o administrador debe cambiar el rubro.');return}
+ const cloudCompany=!!(window.NUBENTA_SB&&window.NUBENTA_USER_ID&&identity.id&&window.NUBENTA_MULTI_TENANT_READY);
+ if(cloudCompany){
+  if(identity.role!=='owner'&&identity.role!=='admin'){toast('Solo el propietario o administrador puede actualizar el rubro de la empresa.');return}
   try{
-   const result=await window.NUBENTA_SB.from('companies').update({business_sector:value||null}).eq('id',identity.id).select('id').maybeSingle();
+   const result=await window.NUBENTA_SB.from('companies').update({business_sector:value}).eq('id',identity.id).select('id,business_sector').maybeSingle();
    if(result.error)throw result.error;
+   if(!result.data)throw new Error('No se confirmó el cambio en la empresa activa.');
    if(window.NUBENTA_ACTIVE_COMPANY)window.NUBENTA_ACTIVE_COMPANY.business_sector=value;
-  }catch(error){console.error('NUBENTA company sector:',error);toast('El rubro quedó guardado en el perfil de trabajo. Aplicá 04_facturas_recibidas_migration.sql para sincronizarlo con la empresa.');}
+  }catch(error){
+   console.error('NUBENTA company sector:',error);
+   toast('No se pudo guardar el rubro en la empresa. No se modificó la configuración local.');
+   return;
+  }
  }
+ const saved=set('company_profile',{...profile,businessSector:value,sectorUpdatedAt:new Date().toISOString()});
+ if(!saved){toast('El rubro se actualizó en la nube, pero no se pudo actualizar la copia local.');return}
  const rows=get('supplier_invoices',[]).map(function(invoice){
   if(invoice.classificationSource==='manual'||invoice.classificationSource==='file')return invoice;
   const result=classifySupplierInvoice(invoice,value);
   return {...invoice,suggestedCategory:result.category,managementCategory:result.category,classificationScore:result.score,classificationReason:result.reason,classificationSector:value,classificationSource:'sector_suggestion'};
  });
  set('supplier_invoices',rows);
-  let invoiceSyncFailed=false;
-  if(typeof window.NUBENTA_UPDATE_INVOICE==='function'){
-   for(const invoice of rows){
-    if(invoice._dbId&&invoice.classificationSource==='sector_suggestion'){
-     const sync=await window.NUBENTA_UPDATE_INVOICE(invoice,{managementCategory:invoice.managementCategory,classificationScore:invoice.classificationScore});
-     if(!sync.ok)invoiceSyncFailed=true;
-    }
+ let invoiceSyncFailed=false;
+ if(typeof window.NUBENTA_UPDATE_INVOICE==='function'){
+  for(const invoice of rows){
+   if(invoice._dbId&&invoice.classificationSource==='sector_suggestion'){
+    const sync=await window.NUBENTA_UPDATE_INVOICE(invoice,{managementCategory:invoice.managementCategory,classificationScore:invoice.classificationScore});
+    if(!sync.ok)invoiceSyncFailed=true;
    }
   }
- toast(invoiceSyncFailed?'Rubro actualizado, pero algunas categorías no pudieron sincronizarse con Supabase.':'Rubro guardado. Se actualizaron las sugerencias pendientes de clasificación.');
+ }
+ toast(invoiceSyncFailed?'Rubro actualizado; algunas categorías pendientes no pudieron sincronizarse.':'Rubro guardado. Se actualizaron las sugerencias pendientes de clasificación.');
  renderModule();
 }
 function initReceivedInvoices(){
  const select=$('#invoiceCompanySector');
  if(select)select.onchange=saveInvoiceSector;
+ const demoSelect=$('#invoiceDemoSector');
+ if(demoSelect)demoSelect.onchange=function(){window.NUBENTA_DEMO_INVOICE_SECTOR=demoSelect.value;renderModule()};
  const intake=$('#receivedInvoiceForm');
  if(intake)intake.onsubmit=saveReceivedInvoice;
  document.querySelectorAll('[data-invoice-classify]').forEach(function(control){
@@ -1413,8 +1425,27 @@ async function retryNubentaPendingInvoices(){
   renderModule();
  }
 }
+function renderInvoiceDemoPreview(){
+ const available=NUBENTA_INVOICE_SECTORS.some(x=>x.value===window.NUBENTA_DEMO_INVOICE_SECTOR);
+ const demoSector=available?window.NUBENTA_DEMO_INVOICE_SECTOR:(currentInvoiceSector()||'commerce_retail');
+ const sectorLabel=NUBENTA_INVOICE_SECTORS.find(x=>x.value===demoSector)?.label||'Otro rubro';
+ const rules=NUBENTA_SECTOR_RULES[demoSector]||[];
+ const sampleAmounts=[125000,78500,41200];
+ const sampleCurrencies=['ARS','ARS','USD'];
+ const supplierNames=['Proveedor ficticio Alfa','Servicios de ejemplo Beta','Distribuidora ficticia Gamma'];
+ const demoRows=(rules.length?rules.slice(0,3):[
+  ['Servicios y gastos generales',['servicios publicos','internet','telefonia']],
+  ['Movilidad y mantenimiento',['combustible','mantenimiento','repuestos']],
+  ['Administración y tecnología',['software','licencia','suscripcion']]
+ ]).map(function(rule,index){
+  const invoice={supplierName:supplierNames[index],lineDescription:rule[1].slice(0,2).join(' y ')};
+  const suggestion=classifySupplierInvoice(invoice,demoSector);
+  return {supplier:supplierNames[index],detail:rule[1].slice(0,2).join(' · '),amount:sampleAmounts[index],currency:sampleCurrencies[index],category:suggestion.category,score:suggestion.score};
+ });
+ return '<div class="panel" style="margin-top:16px;border:1px dashed var(--line)"><div class="panel-head"><h2>Vista de demostración · Clasificación por rubro</h2><span class="badge">Datos ficticios</span></div><div class="hint">Estos proveedores, conceptos e importes son ejemplos inventados para mostrar cómo se adapta NUBENTA. No se guardan, no modifican tu empresa y no se mezclan con las facturas reales ni con los indicadores.</div><div class="field"><label for="invoiceDemoSector">Probar la clasificación con este rubro</label><select id="invoiceDemoSector">'+NUBENTA_INVOICE_SECTORS.map(x=>'<option value="'+esc(x.value)+'" '+(demoSector===x.value?'selected':'')+'>'+esc(x.label)+'</option>').join('')+'</select></div><p class="muted small">Rubro usado solamente en esta vista: <strong>'+esc(sectorLabel)+'</strong>. Para aplicarlo a la empresa, elegilo en “Rubro principal” y guardalo.</p>'+table(['Proveedor ficticio','Concepto de ejemplo','Importe de muestra','Categoría sugerida'],demoRows.map(x=>'<tr><td>'+esc(x.supplier)+'</td><td>'+esc(x.detail)+'</td><td>'+esc(invoiceMoney(x.amount,x.currency))+'</td><td><strong>'+esc(x.category)+'</strong><small class="muted">'+(x.score?esc(String(x.score)+'% de coincidencia'):'Revisión manual')+'</small></td></tr>'),'No hay ejemplos disponibles para este rubro.')+'</div>';
+}
 function receivedInvoices(){
- const company=invoiceCompanyIdentity(),rows=get('supplier_invoices',[]),pending=rows.filter(x=>!['validated','rejected','voided'].includes(x.status)),reviewed=rows.filter(x=>x.status==='validated'),totalsByCurrency={},bySupplier=new Map(),byCategory=new Map();
+ const company=invoiceCompanyIdentity(),hasValidReceiverCuit=nubentaValidCuit(company.cuit),rows=get('supplier_invoices',[]),pending=rows.filter(x=>!['validated','rejected','voided'].includes(x.status)),reviewed=rows.filter(x=>x.status==='validated'),totalsByCurrency={},bySupplier=new Map(),byCategory=new Map();
  rows.forEach(x=>{
   const currency=invoiceCurrencyCode(x.currencyCode),amount=Number(x.totalAmount||0);
   totalsByCurrency[currency]=(totalsByCurrency[currency]||0)+amount;
@@ -1438,14 +1469,15 @@ function receivedInvoices(){
  </div>
  <div class="panel" style="margin-top:16px">
   <div class="panel-head"><h2>Identificación fiscal de la empresa</h2><span class="badge">${company.cuit?'CUIT configurado':'Configuración pendiente'}</span></div>
-  <div class="hint">Empresa activa: <strong>${esc(company.name)}</strong>. Este CUIT será el receptor al que se asociarán las facturas recibidas. Si la empresa activa cambia, también debe cambiar el CUIT utilizado.</div>
+  <div class="hint">Empresa activa: <strong>${esc(company.name)}</strong>. El CUIT se puede configurar más adelante. No necesitás tenerlo ahora para explorar la demostración ni elegir un rubro.</div>
   <div class="form-grid"><div class="field"><label for="invoiceCompanyCuit">CUIT receptor de la empresa (11 dígitos)</label><input id="invoiceCompanyCuit" type="text" inputmode="numeric" maxlength="13" placeholder="XX-XXXXXXXX-X" value="${esc(company.cuit)}"></div><div class="field"><label>Estado de validación</label><input value="${company.cuit&&nubentaValidCuit(company.cuit)?'CUIT con dígito verificador válido':'Pendiente de configurar / validar'}" disabled></div></div>
-  <div class="actions"><button class="btn secondary" type="button" onclick="saveInvoiceCompanyCuit()">Guardar CUIT de empresa</button><button class="btn" type="button" onclick="openInvoiceExcelImport()">Importar listado de facturas (.xlsx / .csv)</button></div>
+  <div class="actions"><button class="btn secondary" type="button" onclick="saveInvoiceCompanyCuit()">Guardar CUIT de empresa</button><button class="btn" type="button" onclick="openInvoiceExcelImport()" ${hasValidReceiverCuit?'':'disabled title="Disponible cuando se configure el CUIT receptor real."'}>Importar listado de facturas (.xlsx / .csv)</button></div>
  </div>
  <div class="panel" id="invoiceIntakePanel" style="margin-top:16px">
   <div class="panel-head"><h2>Registrar una factura recibida</h2><span class="badge">Ingreso controlado</span></div>
-  <div class="hint">Cargá los datos del comprobante. NUBENTA asigna el CUIT receptor de la empresa activa, detecta posibles duplicados y propone una categoría según el rubro. La factura queda pendiente de revisión; no se contabiliza ni genera crédito fiscal automáticamente.</div>
+  <div class="hint">${hasValidReceiverCuit?'Cargá los datos del comprobante. NUBENTA asigna el CUIT receptor de la empresa activa, detecta posibles duplicados y propone una categoría según el rubro. La factura queda pendiente de revisión; no se contabiliza ni genera crédito fiscal automáticamente.':'<strong>Modo demostración.</strong> La carga de facturas reales se habilitará cuando configures el CUIT receptor. Podés explorar el funcionamiento en la vista de ejemplos ficticios que aparece más abajo.'}</div>
   <form id="receivedInvoiceForm">
+   <fieldset ${hasValidReceiverCuit?'':'disabled'} style="border:0;padding:0;margin:0;min-width:0;${hasValidReceiverCuit?'':'opacity:.55'}">
    <div class="form-grid">
     <div class="field"><label for="invoiceIssuedAt">Fecha de emisión *</label><input id="invoiceIssuedAt" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>
     <div class="field"><label for="invoiceDueDate">Vencimiento de pago</label><input id="invoiceDueDate" type="date"></div>
@@ -1464,9 +1496,11 @@ function receivedInvoices(){
     <div class="field"><label for="invoiceCaeDueDate">Vencimiento CAE</label><input id="invoiceCaeDueDate" type="date"></div>
    </div>
    <div class="actions"><button class="btn" type="submit">Registrar y dejar pendiente de revisión</button><button class="btn ghost" type="reset">Limpiar formulario</button></div>
+   </fieldset>
   </form>
  </div>
  <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>Adaptación al rubro de la empresa</h2><span class="badge">Clasificación inteligente</span></div><div class="hint">Elegí la actividad principal. NUBENTA utiliza este contexto junto con la descripción y el proveedor para sugerir categorías de gestión. Podés corregir cada sugerencia; las correcciones manuales se conservan.</div><div class="field"><label for="invoiceCompanySector">Rubro principal</label><select id="invoiceCompanySector"><option value="">Seleccionar rubro de la empresa</option>${NUBENTA_INVOICE_SECTORS.map(x=>`<option value="${x.value}" ${currentInvoiceSector()===x.value?'selected':''}>${esc(x.label)}</option>`).join('')}</select></div><p class="muted small">El rubro no reemplaza la actividad declarada ante ARCA, el código NAES, el encuadre de convenio ni el criterio contable del profesional.</p></div>
+ ${renderInvoiceDemoPreview()}
  <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>Lectura de gestión por categoría</h2><span class="muted small">${fmt(byCategory.size)} categoría(s)</span></div><div class="hint">Los importes se agrupan según la categoría sugerida para el rubro de esta empresa. Usalos para revisar dónde se concentran las compras; no son saldos contables ni determinaciones fiscales.</div>${table(['Categoría','Facturas','Pendientes de revisión','Importe total'],[...byCategory.entries()].sort((a,b)=>b[1].count-a[1].count).map(([category,data])=>`<tr><td>${esc(category)}</td><td>${fmt(data.count)}</td><td>${fmt(data.pending)}</td><td><strong>${esc(invoiceCurrencyTotalsLabel(data.totalsByCurrency))}</strong></td></tr>`),'Todavía no hay importes agrupados por categoría.')}</div>
  <div class="panel" style="margin-top:16px">
   <div class="panel-head"><h2>Recepción automática desde ARCA</h2><span class="badge" style="background:#4b3921;color:#ffd78c">Pendiente de integración y pruebas</span></div>
