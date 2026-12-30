@@ -773,6 +773,44 @@ body:not(.light) .erp-sidebar .nav-trigger{font-size:11px!important;letter-spaci
  body.light .erp-sidebar{background:#fbfdff!important;box-shadow:12px 0 34px rgba(31,61,91,.12)!important}
 }
 
+
+/* NUBENTA · navegación lateral completa: scroll propio y pie siempre visible */
+.erp-sidebar{
+  height:calc(100vh - 82px)!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.erp-sidebar>.primary-nav{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#91aec2 transparent;
+  padding:2px 5px 12px 0!important;
+  align-content:start;
+}
+.erp-sidebar>.primary-nav::-webkit-scrollbar{width:6px}
+.erp-sidebar>.primary-nav::-webkit-scrollbar-track{background:transparent}
+.erp-sidebar>.primary-nav::-webkit-scrollbar-thumb{background:#a8bfce;border-radius:20px}
+.erp-sidebar>.primary-nav::-webkit-scrollbar-thumb:hover{background:#6f9bb5}
+.erp-sidebar .nav-group{flex:0 0 auto!important}
+.erp-sidebar .nav-trigger{min-height:39px!important;padding-top:8px!important;padding-bottom:8px!important}
+.erp-sidebar .nav-dropdown{padding-bottom:5px!important}
+.erp-sidebar .nav-option{min-height:33px!important;padding-top:7px!important;padding-bottom:7px!important}
+.erp-sidebar>.sidebar-bottom,.erp-sidebar>.sidebar-status{flex:0 0 auto!important}
+.erp-sidebar>.sidebar-bottom{margin-top:9px!important}
+.erp-sidebar>.sidebar-status{padding-top:10px!important}
+.erp-sidebar.is-collapsed>.primary-nav{padding-right:0!important}
+body.light .erp-sidebar>.primary-nav{scrollbar-color:#b6c9d7 transparent}
+body:not(.light) .erp-sidebar>.primary-nav{scrollbar-color:#405b70 transparent}
+body:not(.light) .erp-sidebar>.primary-nav::-webkit-scrollbar-thumb{background:#405b70}
+@media(max-width:900px){
+ .erp-sidebar{height:calc(100dvh - 74px)!important;min-height:0!important;overflow:hidden!important}
+ .erp-sidebar>.primary-nav{min-height:0!important}
+}
+
 </style><link rel="stylesheet" href="./nubenta-migration-experience.css?v=20261230"><script defer src="./nubenta-migration-experience.js?v=20261230"></script>
 </head>
 <body class="light">
