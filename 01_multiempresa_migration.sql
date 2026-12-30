@@ -180,6 +180,58 @@ revoke all on function public.nubenta_has_company_role(uuid, text[]) from public
 grant execute on function public.nubenta_is_company_member(uuid) to authenticated;
 grant execute on function public.nubenta_has_company_role(uuid, text[]) to authenticated;
 
+-- El vencimiento de la prueba y el estado de suscripción se validan en el servidor.
+-- La interfaz también aplica modo de solo lectura, pero RLS no depende de ella.
+create or replace function public.nubenta_user_can_write()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1
+    from public.profiles p
+    where p.id = auth.uid()
+      and (
+        p.subscription_status = 'active'
+        or (p.subscription_status = 'trial' and p.trial_ends_at >= now())
+      )
+  );
+$;
+
+create or replace function public.nubenta_company_can_write(p_company_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select public.nubenta_user_can_write()
+    and public.nubenta_has_company_role(
+      p_company_id,
+      array['owner','admin','accountant','operator']
+    );
+$;
+
+create or replace function public.nubenta_company_admin_can_write(p_company_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select public.nubenta_user_can_write()
+    and public.nubenta_has_company_role(p_company_id, array['owner','admin']);
+$;
+
+revoke all on function public.nubenta_user_can_write() from public;
+revoke all on function public.nubenta_company_can_write(uuid) from public;
+revoke all on function public.nubenta_company_admin_can_write(uuid) from public;
+grant execute on function public.nubenta_user_can_write() to authenticated;
+grant execute on function public.nubenta_company_can_write(uuid) to authenticated;
+grant execute on function public.nubenta_company_admin_can_write(uuid) to authenticated;
+
 -- Permitir al propietario/administrador agregar a una persona que YA tenga cuenta.
 -- El envío de invitaciones por correo a usuarios nuevos se incorpora en otra fase.
 create or replace function public.nubenta_add_existing_member(
@@ -195,8 +247,8 @@ as $$
 declare
   v_user_id uuid;
 begin
-  if not public.nubenta_has_company_role(p_company_id, array['owner','admin']) then
-    raise exception 'No tenés permisos para administrar usuarios de esta empresa.';
+  if not public.nubenta_company_admin_can_write(p_company_id) then
+    raise exception 'No tenés permisos vigentes para administrar usuarios de esta empresa.';
   end if;
 
   if p_role not in ('admin','accountant','operator','viewer') then
@@ -262,14 +314,14 @@ drop policy if exists "NUBENTA users create own companies" on public.companies;
 create policy "NUBENTA users create own companies"
 on public.companies for insert
 to authenticated
-with check (created_by = auth.uid());
+with check (created_by = auth.uid() and public.nubenta_user_can_write());
 
 drop policy if exists "NUBENTA company admins update companies" on public.companies;
 create policy "NUBENTA company admins update companies"
 on public.companies for update
 to authenticated
-using (public.nubenta_has_company_role(id, array['owner','admin']))
-with check (public.nubenta_has_company_role(id, array['owner','admin']));
+using (public.nubenta_company_admin_can_write(id))
+with check (public.nubenta_company_admin_can_write(id));
 
 drop policy if exists "NUBENTA company members read memberships" on public.company_members;
 create policy "NUBENTA company members read memberships"
@@ -293,7 +345,7 @@ create policy "NUBENTA operators write company workspace"
 on public.company_workspace_data for insert
 to authenticated
 with check (
-  public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
+  public.nubenta_company_can_write(company_id)
   and created_by = auth.uid()
   and updated_by = auth.uid()
 );
@@ -302,9 +354,9 @@ drop policy if exists "NUBENTA operators update company workspace" on public.com
 create policy "NUBENTA operators update company workspace"
 on public.company_workspace_data for update
 to authenticated
-using (public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator']))
+using (public.nubenta_company_can_write(company_id))
 with check (
-  public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
+  public.nubenta_company_can_write(company_id)
   and updated_by = auth.uid()
 );
 
@@ -312,7 +364,7 @@ drop policy if exists "NUBENTA admins delete company workspace" on public.compan
 create policy "NUBENTA admins delete company workspace"
 on public.company_workspace_data for delete
 to authenticated
-using (public.nubenta_has_company_role(company_id, array['owner','admin']));
+using (public.nubenta_company_admin_can_write(company_id));
 
 commit;
 
