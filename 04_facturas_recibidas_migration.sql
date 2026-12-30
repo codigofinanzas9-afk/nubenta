@@ -132,7 +132,22 @@ create index if not exists supplier_invoices_issuer_idx
 
 alter table public.supplier_invoices enable row level security;
 
-grant select, insert, update on public.supplier_invoices to authenticated;
+grant select, insert on public.supplier_invoices to authenticated;
+-- El navegador solo puede modificar campos de revisión/gestión. La empresa,
+-- el CUIT receptor, el emisor y la identidad del comprobante quedan inmutables.
+revoke update on public.supplier_invoices from authenticated;
+grant update (
+  status,
+  classification,
+  management_category,
+  classification_score,
+  accounting_period,
+  payment_status,
+  line_description,
+  reviewed_at,
+  reviewed_by,
+  updated_at
+) on public.supplier_invoices to authenticated;
 
 drop policy if exists "NUBENTA invoice members read" on public.supplier_invoices;
 create policy "NUBENTA invoice members read"
@@ -163,12 +178,14 @@ using (
 )
 with check (
   public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
-  and exists (
-    select 1 from public.companies c
-    where c.id = company_id
-      and c.tax_id = receiver_cuit
-  )
+  and (reviewed_by is null or reviewed_by = auth.uid())
 );
+
+-- El CUIT receptor queda como dato histórico del comprobante. Si la empresa
+-- cambia su CUIT, las facturas anteriores siguen siendo revisables. Los campos
+-- de pertenencia no pueden modificarse con los permisos de navegador otorgados.
+comment on column public.supplier_invoices.receiver_cuit is
+  'CUIT receptor histórico del comprobante; no cambia cuando la empresa actualiza su CUIT.';
 
 -- 3) Bucket privado para los PDF/XML originales. El archivo no debe quedar público.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
