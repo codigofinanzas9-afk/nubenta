@@ -71,6 +71,34 @@ body.light .mobile-toggle{background:#fff;color:#123f50;border-color:#cbdde5}
 .solution-benefit h3,.solution-module h3{font-size:17px;margin:13px 0 8px;color:var(--text)}
 .solution-benefit p,.solution-module p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
 .solution-module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:25px}
+.academy-video-library{padding:48px 0 54px;border-top:1px solid var(--line)}
+.academy-video-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:24px}
+.academy-video-heading h2{font-size:clamp(27px,3.5vw,39px);line-height:1.15;letter-spacing:-.8px;max-width:760px;margin:10px 0}
+.academy-video-count{white-space:nowrap;border:1px solid #36b8d433;border-radius:999px;padding:9px 13px;color:#66cfe0;font-size:10px;font-weight:800;letter-spacing:1px}
+.academy-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.academy-video-card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--surface);transition:transform .18s ease,border-color .18s ease}
+.academy-video-card:hover{transform:translateY(-3px);border-color:#45bed3}
+.academy-video-cover{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/8.7;overflow:hidden;background:radial-gradient(circle at 78% 22%,#1a7891 0,transparent 34%),linear-gradient(135deg,#071b31 0%,#103a57 58%,#0c687a 100%)}
+.academy-video-cover:before,.academy-video-cover:after{content:"";position:absolute;border:1px solid #73d4e72a;border-radius:50%;width:245px;height:245px}
+.academy-video-cover:after{width:170px;height:170px}
+.academy-video-state{position:absolute;top:14px;left:14px;z-index:2;padding:6px 9px;border-radius:999px;background:#071b31c9;color:#9be5ef;font-size:9px;font-weight:900;letter-spacing:1px}
+.academy-video-play{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border:1px solid #8be0ed99;border-radius:50%;background:#eafaff17;color:#eafaff}
+.academy-video-play svg{width:25px;height:25px;margin-left:3px}
+.academy-video-cover small{position:absolute;bottom:13px;left:15px;z-index:1;color:#b8e1e9;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.academy-video-copy{padding:18px 19px 20px}
+.academy-video-number{color:#55bfd2;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.academy-video-copy h3{margin:8px 0;color:var(--text);font-size:17px;line-height:1.3}
+.academy-video-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.academy-video-caption{display:inline-block;margin-top:13px;color:var(--muted);font-size:10px}
+.academy-video-voice{display:flex;align-items:flex-start;gap:14px;margin-top:20px;padding:18px 20px;border:1px solid #48bfd333;border-radius:15px;background:#0e78920b}
+.academy-voice-icon{flex:0 0 38px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#69c5d2}
+.academy-voice-icon svg{width:29px;height:29px}
+.academy-video-voice strong{display:block;color:var(--text);font-size:13px;margin:2px 0 5px}
+.academy-video-voice p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+body.light .academy-video-card{background:#fff;border-color:#cbdde5}
+body.light .academy-video-voice{background:#eaf6f8;border-color:#c4e1e8}
+@media(max-width:760px){.academy-video-heading{align-items:flex-start;flex-direction:column}.academy-video-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.academy-video-library{padding:36px 0}.academy-video-cover{aspect-ratio:16/9}.academy-video-copy{padding:16px}}
 .solution-module-icon{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:11px;background:#0d789522;color:#59cde5;font-size:19px}
 .solution-workflow{display:grid;grid-template-columns:1fr .85fr;gap:40px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
 .solution-workflow p{color:var(--muted);font-size:14px;line-height:1.8;max-width:640px}
@@ -559,6 +587,38 @@ function renderPage(title,group){
   'Actualidad empresarial':'Mantenete al día y gestioná con más contexto.',
   'Preguntas frecuentes':'Probá NUBENTA con toda la información a tu alcance.'
  };
+ const resourceVideoLibrary={
+  'Tutoriales de uso':{
+   kicker:'BIBLIOTECA DE VIDEOS',
+   title:'Aprendé a usar NUBENTA, paso a paso.',
+   lead:'Tutoriales prácticos para conocer la plataforma y resolver tareas reales de gestión.',
+   items:[
+    {tag:'RECORRIDO INICIAL',title:'Conocé NUBENTA desde adentro',desc:'Un recorrido por la pantalla principal, los módulos y la navegación para ubicarte desde el primer ingreso.'},
+    {tag:'CONFIGURACIÓN',title:'Creá tu empresa y prepará tu espacio',desc:'Conocé qué datos completar y cómo organizar la información inicial de tu empresa.'},
+    {tag:'EXCEL INTELIGENTE',title:'Importá una planilla y revisá los datos',desc:'Mirá cómo seleccionar un archivo, relacionar columnas, detectar observaciones y revisar antes de confirmar.'},
+    {tag:'REPORTES',title:'Consultá información y exportá resultados',desc:'Aprendé a localizar reportes, revisar indicadores y preparar una exportación.'}
+   ]
+  },
+  'Capacitación':{
+   kicker:'NUBENTA ACADEMY · VIDEOCAPACITACIÓN',
+   title:'Formación profesional para todo tu equipo.',
+   lead:'Clases guiadas por módulo y perfil, con presentadora virtual, demostraciones de pantalla y ejemplos aplicados a la gestión.',
+   items:[
+    {tag:'ADMINISTRACIÓN',title:'Organizá el trabajo administrativo',desc:'Conocé los circuitos de compras, ventas, documentación y seguimiento de tareas.'},
+    {tag:'FINANZAS Y CONTABILIDAD',title:'Comprendé los movimientos y resultados',desc:'Recorré conceptos de registración, conciliación, saldos y lectura de información financiera.'},
+    {tag:'IMPUESTOS ARGENTINOS',title:'Ubicá la información fiscal de tu empresa',desc:'Una introducción a la organización de comprobantes, IVA e Ingresos Brutos, con fuentes y períodos identificados.'},
+    {tag:'GESTIÓN Y ANÁLISIS',title:'Leé indicadores para tomar decisiones',desc:'Aprendé a interpretar reportes, comparar resultados y reconocer desvíos para conversar con tu equipo.'}
+   ]
+  }
+ };
+ const resourceVideoVoice='Todos los videos de NUBENTA se producirán en español argentino, con acento cordobés de Córdoba Capital: natural, cálido y fácil de entender, con buena dicción, ritmo tranquilo y sin exagerar modismos.';
+ const resourceVideoSectionHtml=()=>{
+  const data=resourceVideoLibrary[title];
+  if(!isResource||!data)return '';
+  const cards=data.items.map((v,n)=>'<article class="academy-video-card"><div class="academy-video-cover"><span class="academy-video-state">EN PRODUCCIÓN</span><span class="academy-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 10 6-10 6z"/></svg></span><small>'+escapeHtml(v.tag)+'</small></div><div class="academy-video-copy"><span class="academy-video-number">VIDEO '+String(n+1).padStart(2,'0')+'</span><h3>'+escapeHtml(v.title)+'</h3><p>'+escapeHtml(v.desc)+'</p><span class="academy-video-caption">Narración en español argentino · Córdoba Capital</span></div></article>').join('');
+  const voiceTitle=title==='Capacitación'?'Presentadora virtual con IA, explicaciones claras y demostraciones de pantalla.':'Narración clara en español argentino, con demostraciones de pantalla y pasos fáciles de seguir.';
+  return '<section class="academy-video-library"><div class="academy-video-heading"><div><div class="section-kicker">'+data.kicker+'</div><h2>'+data.title+'</h2><p class="solution-section-lead">'+data.lead+'</p></div><div class="academy-video-count">'+data.items.length+' VIDEOS PLANIFICADOS</div></div><div class="academy-video-grid">'+cards+'</div><div class="academy-video-voice"><span class="academy-voice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4m-4 0h8"/></svg></span><div><strong>'+voiceTitle+'</strong><p>'+resourceVideoVoice+'</p></div></div></section>';
+ };
  const aboutData={
  'Quiénes somos':['Tecnología para que la gestión empresarial sea más clara.','NUBENTA nace con una idea: reunir en un entorno simple las herramientas que empresas, equipos administrativos y estudios contables necesitan para organizar su trabajo y comprender mejor sus números.',['Enfoque en la gestión argentina','Herramientas para el trabajo cotidiano','Información clara y organizada','Evolución a partir de necesidades reales']],
  'Por qué elegir NUBENTA':['Una plataforma modular que acompaña la forma de trabajar de cada organización.','Buscamos simplificar tareas, conectar información y ofrecer una experiencia clara para empresas y profesionales que necesitan gestionar con más control.',['Módulos relacionados entre sí','Experiencia simple y moderna','Pensada para empresas argentinas','Prueba inicial de 15 días']],
@@ -627,7 +687,7 @@ function renderPage(title,group){
  '<div class="solution-visual-bottom"><span>Procesos relacionados</span><b>'+(isResource?'Información clara':'De la operación al análisis')+'</b></div><small class="solution-disclaimer">Representación conceptual de la propuesta y las áreas de NUBENTA.</small></div></div>'+
  '<section class="solution-benefits"><div class="section-kicker">'+(isIndustry?'PARA TU ACTIVIDAD':isResource?'APRENDER CON CLARIDAD':isAbout?'NUESTRO ENFOQUE':'EL VALOR PARA TU EMPRESA')+'</div><h2>'+(isIndustry?'Una gestión que acompaña el ritmo de tu sector.':isResource?'Aprendé con claridad. Aplicá con confianza.':isAbout?'Tus números claros. Tu negocio en control.':'Más control sobre el trabajo. Más claridad para decidir.')+'</h2><p class="solution-section-lead">'+(isIndustry?'La operación, los costos y las prioridades cambian según la actividad. Por eso la gestión debe poder adaptarse a cada organización.':isResource?'El objetivo es que cada persona pueda encontrar explicaciones útiles y aplicar los pasos con confianza.':isAbout?'Diseñamos NUBENTA con foco en la claridad, la utilidad y las necesidades cotidianas de la gestión empresarial.':'NUBENTA reúne información y procesos para que tu equipo pueda dedicar menos tiempo a buscar datos y más tiempo a gestionar.')+'</p><div class="solution-benefit-grid">'+cards+'</div></section>'+
  '<section class="solution-modules" id="solution-modules"><div class="section-kicker">'+(isResource?'TEMAS Y MATERIALES':isAbout?'LO QUE NOS GUÍA':'QUÉ PODÉS GESTIONAR')+'</div><h2>'+sectionTitle+'</h2><p class="solution-section-lead">'+sectionLead+'</p><div class="solution-module-grid">'+moduleCards+'</div></section>'+
- '<section class="solution-workflow"><div><div class="section-kicker">'+(isResource?'APRENDIZAJE CONTINUO':isAbout?'NUESTRO COMPROMISO':isIndustry?'GESTIÓN CONECTADA':'UNA FORMA DE TRABAJAR MÁS CONECTADA')+'</div><h2>'+(isResource?(resourceWorkflowTitle[title]||'Aprendé, aplicá y consultá cuando lo necesites.'):isAbout?'Tecnología útil, con expectativas claras.':isIndustry?'De la operación diaria a una visión más completa.':'La información no debería quedar aislada en cada área.')+'</h2><p>'+(isResource?(resourceWorkflowText[title]||'Encontrá explicaciones claras para aprender y llevar cada paso a la práctica.'):isAbout?'Preferimos explicar con claridad qué ofrece cada herramienta, qué está disponible y qué requiere configuración, sin prometer automatizaciones que todavía no estén habilitadas.':isIndustry?'Una operación bien organizada permite relacionar compras, ventas, inventarios, costos y finanzas para seguir mejor el funcionamiento del negocio.':'Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.')+'</p><a class="btn btn-outline" href="./app.html">Explorar NUBENTA →</a></div>'+
+ resourceVideoSectionHtml()+'<section class="solution-workflow"><div><div class="section-kicker">'+(isResource?'APRENDIZAJE CONTINUO':isAbout?'NUESTRO COMPROMISO':isIndustry?'GESTIÓN CONECTADA':'UNA FORMA DE TRABAJAR MÁS CONECTADA')+'</div><h2>'+(isResource?(resourceWorkflowTitle[title]||'Aprendé, aplicá y consultá cuando lo necesites.'):isAbout?'Tecnología útil, con expectativas claras.':isIndustry?'De la operación diaria a una visión más completa.':'La información no debería quedar aislada en cada área.')+'</h2><p>'+(isResource?(resourceWorkflowText[title]||'Encontrá explicaciones claras para aprender y llevar cada paso a la práctica.'):isAbout?'Preferimos explicar con claridad qué ofrece cada herramienta, qué está disponible y qué requiere configuración, sin prometer automatizaciones que todavía no estén habilitadas.':isIndustry?'Una operación bien organizada permite relacionar compras, ventas, inventarios, costos y finanzas para seguir mejor el funcionamiento del negocio.':'Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.')+'</p><a class="btn btn-outline" href="./app.html">Explorar NUBENTA →</a></div>'+
  '<div class="solution-steps"><div><b>01</b><span><strong>'+(isResource?'Encontrá':'Organizá')+'</strong><small>'+(isResource?'Elegí el tema o módulo que necesitás.':'Centralizá operaciones y documentación.')+'</small></span></div><div><b>02</b><span><strong>'+(isResource?'Aprendé':'Conectá')+'</strong><small>'+(isResource?'Seguí instrucciones y revisá los pasos.':'Relacioná procesos entre las áreas.')+'</small></span></div><div><b>03</b><span><strong>'+(isResource?'Aplicá':'Analizá')+'</strong><small>'+(isResource?'Llevá lo aprendido a tu trabajo.':'Consultá reportes y seguí resultados.')+'</small></span></div></div></section>'+
  '<section class="solution-final-cta"><div><div class="section-kicker">EMPEZÁ CON NUBENTA</div><h2>'+(isResource?(resourceFinalTitle[title]||'Conocé la plataforma y aprendé a utilizarla.'):isAbout?'Conocé una nueva forma de organizar tu gestión.':'Tu empresa puede trabajar con más orden y control.')+'</h2><p>Probá NUBENTA durante 15 días y conocé cómo se adapta a tu forma de gestionar.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></section>'+
  '<p class="solution-note">'+(isResource?'Los materiales de ayuda, tutoriales, capacitación y novedades se habilitarán progresivamente. Las guías contables y fiscales deben consultarse según su fuente, jurisdicción, período y vigencia; no reemplazan el asesoramiento profesional ni las presentaciones ante organismos.':'Las funcionalidades e integraciones se habilitan de acuerdo con el estado de implementación, el plan y la configuración de cada organización. Los contenidos contables y fiscales deben verificarse según su fuente y vigencia. NUBENTA no reemplaza el asesoramiento profesional ni las presentaciones ante organismos.')+'</p></section>';
