@@ -41,11 +41,11 @@
   };
   const candidates=Object.entries(NUBENTA_EXCEL_TARGETS).map(function(entry){
    const key=entry[0],target=entry[1],required=target.fields.filter(function(f){return !!f[2]});
-   let matched=0,requiredMatched=0,matchedLabels=[];
+   let matched=0,requiredMatched=0,matchedLabels=[];const usedHeaders=new Set();
    target.fields.forEach(function(field){
     const aliases=[norm(field[0]),norm(field[1])].concat((field[3]||[]).map(norm)).filter(Boolean);
-    const found=normalized.findIndex(function(h){return aliases.some(function(a){if(!a)return false;if(h===a)return true;return a.length>=6&&h.length>=6&&(h.indexOf(a)>=0||a.indexOf(h)>=0)})});
-    if(found>=0){matched++;matchedLabels.push(field[1]);if(field[2])requiredMatched++}
+    const found=normalized.findIndex(function(h,index){return !usedHeaders.has(index)&&aliases.some(function(a){if(!a)return false;if(h===a)return true;return a.length>=6&&h.length>=6&&(h.indexOf(a)>=0||a.indexOf(h)>=0)})});
+    if(found>=0){usedHeaders.add(found);matched++;matchedLabels.push(field[1]);if(field[2])requiredMatched++}
    });
    const requiredRatio=required.length?requiredMatched/required.length:0,coverage=target.fields.length?matched/target.fields.length:0;
    const signals=signatures[key]||[],signalHits=signals.filter(function(signal){const n=norm(signal);return n&&joined.indexOf(n)>=0}).length;
@@ -95,7 +95,7 @@
   }else{
    state.target="";state.mapping={};if(targetSelect)targetSelect.value="";
    const alternatives=(result.candidates||[]).map(function(c){return c.target.label}).join(", ");
-   const reason=result.ambiguous?"Hay más de un destino posible ("+alternatives+").":"Todavía no hay suficientes encabezados reconocibles.";
+   const sheetSuggestion=result.sheetKey&&NUBENTA_EXCEL_TARGETS[result.sheetKey]?"El nombre de la hoja sugiere "+NUBENTA_EXCEL_TARGETS[result.sheetKey].label+", pero las columnas todavía no aportan evidencia suficiente para asignarla con seguridad.":"";const reason=result.ambiguous?"Hay más de un destino posible ("+alternatives+").":(sheetSuggestion||"Todavía no hay suficientes encabezados reconocibles.");
    showMatch("<strong>Necesitamos una indicación tuya</strong>"+reason+" Elegí el módulo de destino. Después NUBENTA relacionará las columnas y te mostrará una vista previa.","warning",["No se importó ningún dato"]);
    const mapping=document.getElementById("excelMapping");if(mapping)mapping.innerHTML="";
   }
