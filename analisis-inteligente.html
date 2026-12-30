@@ -119,7 +119,7 @@ function renderSupplierInsights(name){
   if(isCr){
    const stable=clean.filter(r=>/sin\\s*var/i.test(String(difference?r[difference]:''))).length;
    const numericRows=clean.filter(r=>parseNum(r[pct])!==null);
-   const missingBase=clean.filter(r=>priceCols.length>1&&parseNum(r[priceCols[0]])===null&&parseNum(r[priceCols[1]])!==null).length;
+   const missingBase=clean.filter(r=>parseNum(r[priceCols[0]])===null&&headers[2]&&parseNum(r[headers[2]])!==null).length;
    cards.push(supplierCard('Sin variación declarada',String(stable),'Texto del archivo; no convertido a 0%'));
    cards.push(supplierCard('Sin precio anterior comparable',String(missingBase),'No permite calcular aumento histórico'));
    notes.push(supplierNote('Qué significa','El promedio de 22,4% se calcula solo sobre 7 variaciones porcentuales numéricas. El archivo también informa productos “sin variación dentro del semestre”; esos textos no se convierten en cero ni entran en el promedio.','info'));
@@ -139,7 +139,7 @@ function renderSupplierInsights(name){
   const evResult=Object.keys(evol[0]||{}).find(h=>norm(h)==='resultado')||'Resultado';
   const evPrice0=Object.keys(evol[0]||{}).find(h=>norm(h)==='precioinicial')||'Precio inicial';
   const evPrice1=Object.keys(evol[0]||{}).find(h=>norm(h)==='precioposterior')||'Precio posterior';
-  const up=evol.filter(r=>/aumento/.test(norm(r[evResult]))),down=evol.filter(r=>/disminuy/.test(norm(r[evResult]))),same=evol.filter(r=>/sin cambio/.test(norm(r[evResult])));
+  const up=evol.filter(r=>/aumento/.test(norm(r[evResult]))),down=evol.filter(r=>/disminuy/.test(norm(r[evResult]))),same=evol.filter(r=>/sincambio/.test(norm(r[evResult])));
   cards.push(supplierCard('Evolución con mismo descuento',String(evol.length),'Filas de la sección específica del archivo'));
   cards.push(supplierCard('Aumentó / bajó / igual',up.length+' / '+down.length+' / '+same.length,'Según resultado declarado en la hoja'));
   notes.push(supplierNote('Qué significa','El primer bloque combina descuentos de 20%, 15% y 0%; el promedio se calcula sobre los porcentajes numéricos, no sobre textos como “Descuento aplicado”.','info'));
