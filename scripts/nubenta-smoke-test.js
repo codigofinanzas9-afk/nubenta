@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+
+const root = path.resolve(__dirname, "..");
+const appPath = path.join(root, "app.html");
+const app = fs.readFileSync(appPath, "utf8");
+
+function check(name, fn) {
+  try {
+    fn();
+    process.stdout.write("PASS  " + name + "\n");
+  } catch (error) {
+    process.stderr.write("FAIL  " + name + "\n" + (error.stack || error) + "\n");
+    process.exitCode = 1;
+  }
+}
+
+check("app.html contiene un bloque JavaScript inline sintácticamente válido", () => {
+  const blocks = [...app.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((match) => match[1])
+    .filter((source) => source.trim());
+  assert.ok(blocks.length > 0, "No se encontró ningún script inline.");
+  for (const source of blocks) new Function(source);
+});
+
+const sectorsStart = app.indexOf("const NUBENTA_INVOICE_SECTORS=");
+const classifierStart = app.indexOf("function classifySupplierInvoice(", sectorsStart);
+const sectorSaveStart = app.indexOf("async function saveInvoiceSector(", classifierStart);
+const demoStart = app.indexOf("function renderInvoiceDemoPreview(", sectorSaveStart);
+const receivedStart = app.indexOf("function receivedInvoices(", demoStart);
+
+check("la lógica de clasificación y demostración está presente", () => {
+  assert.ok(sectorsStart >= 0 && classifierStart > sectorsStart);
+  assert.ok(sectorSaveStart > classifierStart);
+  assert.ok(demoStart > sectorSaveStart && receivedStart > demoStart);
+});
+
+let sandbox;
+if ([sectorsStart, classifierStart, sectorSaveStart, demoStart, receivedStart].every((x) => x >= 0)) {
+  sandbox = {
+    window: { NUBENTA_DEMO_INVOICE_SECTOR: "commerce_retail" },
+    console,
+    esc: (value) => String(value ?? "").replace(/[&<>"]/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+    }[char])),
+    invoiceMoney: (amount, currency) => currency + " " + amount,
+    table: (_headers, rows) => "<table>" + rows.join("") + "</table>",
+    currentInvoiceSector: () => ""
+  };
+  vm.createContext(sandbox);
+
+  check("la clasificación inteligente cubre los 17 rubros", () => {
+    const setup = app.slice(sectorsStart, classifierStart) +
+      app.slice(classifierStart, sectorSaveStart);
+    vm.runInContext(setup, sandbox, { timeout: 1000 });
+    const sectors = vm.runInContext("NUBENTA_INVOICE_SECTORS", sandbox);
+    assert.equal(sectors.length, 17, "La lista debe mantener los 17 rubros.");
+
+    const failures = [];
+    for (const sector of sectors) {
+      vm.runInContext("window.NUBENTA_DEMO_INVOICE_SECTOR = " +
+        JSON.stringify(sector.value) + ";", sandbox);
+      const html = vm.runInContext(app.slice(demoStart, receivedStart) +
+        "\nrenderInvoiceDemoPreview();", sandbox, { timeout: 1000 });
+      if (!html.includes("Datos ficticios")) failures.push(sector.value);
+      if (html.includes("<strong>A clasificar</strong>")) failures.push(sector.value + " (sin sugerencia)");
+    }
+    assert.deepEqual(failures, [], "Rubros sin ejemplo clasificado: " + failures.join(", "));
+  });
+
+  check("la demostración no ejecuta escrituras ni persistencia", () => {
+    const demoSource = app.slice(demoStart, receivedStart);
+    assert.doesNotMatch(demoSource, /localStorage|\.from\s*\(|\.insert\s*\(|\.update\s*\(|set\s*\(\s*['"]supplier_invoices/);
+    assert.match(demoSource, /Proveedor ficticio Alfa/);
+    assert.match(demoSource, /No se guardan/);
+  });
+}
+
+check("sin CUIT válido, el alta real permanece deshabilitada", () => {
+  assert.match(app, /<fieldset \$\{hasValidReceiverCuit\?'':'disabled'\}/);
+  assert.match(app, /Disponible cuando se configure el CUIT receptor real/);
+  assert.match(app, /const company=invoiceCompanyIdentity\(\),hasValidReceiverCuit=nubentaValidCuit\(company\.cuit\)/);
+});
+
+check("el guardado real valida el CUIT receptor antes de persistir", () => {
+  const start = app.indexOf("async function saveReceivedInvoice()");
+  const end = app.indexOf("\nfunction ", start + 20);
+  assert.ok(start >= 0 && end > start);
+  const source = app.slice(start, end);
+  assert.match(source, /nubentaValidCuit\(receiverCuit\)/);
+  assert.ok(source.indexOf("nubentaValidCuit(receiverCuit)") < source.indexOf("NUBENTA_PERSIST_INVOICE"));
+});
+
+check("la vista distingue la bandeja real del modo de demostración", () => {
+  assert.match(app, /Modo demostración/);
+  assert.match(app, /Datos ficticios/);
+  assert.match(app, /Recepción automática desde ARCA/);
+  assert.match(app, /Pendiente de integración y pruebas/);
+});
+
+process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
