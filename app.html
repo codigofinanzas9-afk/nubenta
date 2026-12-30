@@ -1199,7 +1199,7 @@ const NUBENTA_SECTOR_RULES={
 };
 function currentInvoiceSector(){
  const company=window.NUBENTA_ACTIVE_COMPANY||{},profile=get('company_profile',{});
- return profile.businessSector||company.business_subcategory||company.business_category||'';
+ return company.business_sector||profile.businessSector||company.business_subcategory||company.business_category||'';
 }
 function classifySupplierInvoice(invoice,sector){
  const text=String([invoice.lineDescription,invoice.description,invoice.supplierName,invoice.managementCategory].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -1227,10 +1227,18 @@ function classifySupplierInvoice(invoice,sector){
  for(const rule of generic){const hits=rule[1].filter(k=>text.includes(k));if(hits.length)return {category:rule[0],score:Math.min(78,58+hits.length*10),reason:'Coincidencia por descripción del comprobante: '+hits.slice(0,3).join(', ')}}
  return {category:'A clasificar',score:0,reason:'El detalle disponible no alcanza para proponer una categoría fiable.'};
 }
-function saveInvoiceSector(){
- const value=$('#invoiceCompanySector')?.value||'',profile=get('company_profile',{});
+async function saveInvoiceSector(){
+ const value=$('#invoiceCompanySector')?.value||'',profile=get('company_profile',{}),identity=invoiceCompanyIdentity();
  const saved=set('company_profile',{...profile,businessSector:value,sectorUpdatedAt:new Date().toISOString()});
  if(!saved){toast('No se pudo guardar el rubro de la empresa.');return}
+ if(window.NUBENTA_SB&&identity.id){
+  if(identity.role!=='owner'&&identity.role!=='admin'){toast('El rubro quedó guardado en tu espacio de trabajo. Solo el propietario o administrador puede actualizar la ficha de empresa.');renderModule();return}
+  try{
+   const result=await window.NUBENTA_SB.from('companies').update({business_sector:value||null}).eq('id',identity.id).select('id').maybeSingle();
+   if(result.error)throw result.error;
+   if(window.NUBENTA_ACTIVE_COMPANY)window.NUBENTA_ACTIVE_COMPANY.business_sector=value;
+  }catch(error){console.error('NUBENTA company sector:',error);toast('El rubro quedó guardado en el perfil de trabajo. Aplicá 04_facturas_recibidas_migration.sql para sincronizarlo con la empresa.');}
+ }
  const rows=get('supplier_invoices',[]).map(function(invoice){
   if(invoice.classificationSource==='manual'||invoice.classificationSource==='file')return invoice;
   const result=classifySupplierInvoice(invoice,value);
