@@ -1093,7 +1093,7 @@ async function saveReceivedInvoice(event){
  const otherTaxes=Number(value('invoiceOtherTaxes')||0),totalAmount=Number(value('invoiceTotalAmount')||0);
  const currencyCode=value('invoiceCurrency')||'ARS',cae=invoiceDigits(value('invoiceCae')),caeDueDate=value('invoiceCaeDueDate');
  const errors=[];
- if(!issuedAt||!/^\\d{4}-\\d{2}-\\d{2}$/.test(issuedAt))errors.push('Fecha de emisión inválida');
+ if(!issuedAt||!/^\d{4}-\d{2}-\d{2}$/.test(issuedAt))errors.push('Fecha de emisión inválida');
  if(!invoiceType)errors.push('Seleccioná el tipo de comprobante');
  if(!Number.isInteger(pointOfSale)||pointOfSale<1||pointOfSale>99999)errors.push('El punto de venta debe ser un entero entre 1 y 99.999');
  if(!invoiceNumber||Number(invoiceNumber)<=0)errors.push('Ingresá el número de comprobante');
