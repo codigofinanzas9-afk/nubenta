@@ -14,6 +14,7 @@ En el proyecto Supabase correcto, abrí **SQL Editor** y ejecutá los archivos e
 4. `03_database_security_hardening.sql` — permisos por rol y control de prueba/suscripción.
 5. `04_facturas_recibidas_migration.sql` — CUIT receptor, rubro, bandeja de facturas, políticas de acceso y bucket privado para adjuntos.
 6. `05_private_authorization_helpers.sql` — helpers de autorización en esquema interno no expuesto.
+7. `06_private_provisioning_triggers.sql` — traslada los tres disparadores de alta de usuario y empresa al esquema interno `private` sin modificar registros.
 
 Ejecutá cada archivo completo y revisá el resultado antes de pasar al siguiente. No uses la clave \`service_role\` en el navegador.
 
@@ -33,7 +34,7 @@ La aplicación ahora utiliza \`auth-gate.js\` para inicializar Supabase y gestio
 En **Authentication → URL Configuration**:
 
 - Definí **Site URL** con la URL pública real cuando el dominio esté publicado y comprobado. No cargues como productiva una dirección que todavía no esté validada.
-- En **Redirect URLs**, permití la ruta exacta de la aplicación: `https://nubenta.com.ar/app.html`, únicamente cuando el dominio esté operativo. Sumá la URL exacta del entorno de desarrollo que uses.
+- En **Redirect URLs**, permití `https://nubenta.com.ar/app.html` y `https://nubenta.com.ar/auth-confirm.html`, únicamente cuando el dominio esté operativo. Sumá las rutas equivalentes exactas del entorno de desarrollo que uses.
 - La aplicación limpia los parámetros temporales de la URL y vuelve a `/app.html` después de confirmación, OAuth o recuperación. No agregues comodines amplios en producción.
 
 En **Authentication → Providers**, habilitá Email. Para Google, el proceso es:
@@ -43,7 +44,25 @@ En **Authentication → Providers**, habilitá Email. Para Google, el proceso es
 3. En **Authorized redirect URIs**, copiá literalmente la URL de callback que aparece en la pantalla **Google provider** de Supabase. Esta dirección pertenece a Supabase; no es `/app.html`.
 4. Guardá el **Client ID** y el **Client Secret** de Google y cargalos en **Supabase → Authentication → Providers → Google**. No los pegues en `app.html`, `auth-gate.js` ni `supabase-config.js`.
 
-El código de NUBENTA ya está preparado para PKCE y para recibir el evento `PASSWORD_RECOVERY`; al volver del enlace, muestra un formulario para establecer y confirmar la contraseña. La activación real de Google sigue pendiente hasta completar las credenciales y probar el circuito en el navegador.
+El código de NUBENTA ya está preparado para PKCE. Para que confirmación y recuperación funcionen también cuando el enlace se abre desde otro dispositivo, configurá los siguientes templates en **Authentication → Email Templates**:
+
+**Confirm signup**
+```html
+<h2>Confirmá tu correo</h2>
+<p>Para activar tu cuenta de NUBENTA, abrí este enlace:</p>
+<p><a href="{{ .SiteURL }}/auth-confirm.html?token_hash={{ .TokenHash }}&type=email">Confirmar mi correo</a></p>
+```
+
+**Reset password**
+```html
+<h2>Restablecé tu contraseña</h2>
+<p>Recibimos una solicitud para cambiar tu contraseña de NUBENTA.</p>
+<p><a href="{{ .SiteURL }}/auth-confirm.html?token_hash={{ .TokenHash }}&type=recovery">Elegir una nueva contraseña</a></p>
+```
+
+El callback verifica el token con `verifyOtp`, guarda la sesión y vuelve a `app.html`. En recuperación, abre el formulario para establecer y confirmar la nueva contraseña. No publiques los tokens ni los pegues en mensajes.
+
+La activación real de Google sigue pendiente hasta completar las credenciales de Google Cloud y probar el circuito en un navegador real.
 
 ## 3. Protección de contraseñas pendiente
 
