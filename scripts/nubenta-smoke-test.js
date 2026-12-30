@@ -42,10 +42,10 @@ check("el cliente de autenticación utiliza PKCE", () => {
   assert.match(auth, /detectSessionInUrl:\s*true/);
 });
 
-check("los retornos de correo y Google usan una URL de aplicación limpia", () => {
-  assert.match(auth, /function authRedirectUrl\(\)/);
-  assert.ok((auth.match(/authRedirectUrl\(\)/g) || []).length >= 4,
-    "Se debe reutilizar en confirmación, Google y recuperación.");
+check("Google vuelve a la app y los correos usan el callback PKCE dedicado", () => {
+  assert.match(auth, /options: \{ redirectTo: authRedirectUrl\(\) \}/);
+  assert.match(auth, /emailRedirectTo: authEmailRedirectUrl\(\)/);
+  assert.match(auth, /redirectTo: authEmailRedirectUrl\(\)/);
   assert.doesNotMatch(auth, /redirectTo:\s*window\.location\.origin\s*\+/);
 });
 
