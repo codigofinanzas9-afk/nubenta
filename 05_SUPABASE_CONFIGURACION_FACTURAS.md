@@ -34,7 +34,13 @@ En **Authentication → URL Configuration**, configurá la URL del sitio y las U
 
 En **Authentication → Providers**, habilitá Email. Para Google, habilitá el proveedor y cargá las credenciales OAuth generadas en Google Cloud. Usá exactamente la URL de callback que informa Supabase en la pantalla del proveedor; no inventes una distinta.
 
-## 3. Configuración pública
+## 3. Protección de contraseñas pendiente
+
+El análisis de seguridad de Supabase ya no detecta funciones privilegiadas expuestas en el esquema público. Queda un aviso: **Leaked Password Protection** está desactivado.
+
+Para activarlo, abrí **Authentication → Settings / Password Security** en el proyecto y habilitá la opción de protección contra contraseñas filtradas. Supabase informa que esta función requiere el plan Pro o superior. Si el proyecto no tiene ese plan, mantené políticas de contraseñas robustas y no presentes esta protección como habilitada.
+
+## 4. Configuración pública
 
 \`supabase-config.js\` debe contener:
 
@@ -43,7 +49,7 @@ En **Authentication → Providers**, habilitá Email. Para Google, habilitá el 
 
 La clave pública es visible para el navegador y está protegida por las políticas RLS. Nunca pegues en este archivo la clave \`service_role\`, una Secret key ni la contraseña de PostgreSQL.
 
-## 4. Cómo se guarda una factura
+## 5. Cómo se guarda una factura
 
 La aplicación toma el CUIT receptor de la empresa activa. La inserción se realiza en \`public.supplier_invoices\` y queda protegida por políticas RLS que controlan:
 
@@ -58,7 +64,7 @@ La importación de Excel consulta los comprobantes ya existentes en la base ante
 
 Los importes en ARS y USD se muestran por separado. La categoría de gestión no crea un asiento contable ni determina por sí sola el tratamiento fiscal.
 
-## 5. Verificación posterior
+## 6. Verificación posterior
 
 Después de ejecutar las migraciones, verificá el esquema y los registros:
 
@@ -78,7 +84,7 @@ from public.supplier_invoices
 order by received_at desc;
 \`\`\`
 
-## 6. Prueba funcional recomendada
+## 7. Prueba funcional recomendada
 
 1. Crear una cuenta de prueba con un correo controlado.
 2. Confirmar el correo si Supabase tiene activada la confirmación.
@@ -91,6 +97,6 @@ order by received_at desc;
 9. Intentar registrar el mismo comprobante nuevamente y verificar que se detecte el duplicado.
 10. Ingresar con otro usuario y comprobar que no pueda leer las facturas de la primera empresa.
 
-## 7. Funciones que siguen pendientes
+## 8. Funciones que siguen pendientes
 
 La recepción automática desde ARCA, la lectura OCR de PDF, la conexión automática de correo y la generación de asientos contables continúan deshabilitadas hasta que exista una implementación específica y pruebas de homologación. La pantalla no debe mostrar esas integraciones como activas antes de validarlas.
