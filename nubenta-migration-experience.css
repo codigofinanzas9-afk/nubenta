@@ -1,0 +1,50 @@
+/* NUBENTA · migración sencilla para el trabajo diario */
+.migration-welcome{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:22px;align-items:center;margin:0 0 18px;padding:23px 25px;border:1px solid #cfe3ed;border-radius:17px;background:radial-gradient(circle at 90% 4%,#d9f2fa 0,transparent 35%),linear-gradient(115deg,#f1f9fd,#fff 72%);box-shadow:0 8px 24px rgba(25,73,102,.05)}
+.migration-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#1884a9;font-size:9px;font-weight:850;letter-spacing:1.15px;text-transform:uppercase}
+.migration-eyebrow i{width:7px;height:7px;border-radius:50%;background:#20af88;box-shadow:0 0 0 4px #20af881c}
+.migration-welcome h2{margin:8px 0 8px;color:#1b3c58;font-size:clamp(21px,2.4vw,29px);line-height:1.15;letter-spacing:-.55px}
+.migration-welcome p{max-width:700px;margin:0;color:#627b92;font-size:12px;line-height:1.65}
+.migration-benefits{display:grid;gap:9px;padding:14px 16px;border:1px solid #d8e9f0;border-radius:13px;background:rgba(255,255,255,.78)}
+.migration-benefit{display:flex;align-items:flex-start;gap:9px;color:#45647d;font-size:10px;line-height:1.45}
+.migration-benefit b{color:#1c6f91;font-size:11px}
+.migration-benefit i{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:#e6f5fa;color:#1888ac;font-style:normal;font-weight:850}
+.migration-source{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;align-items:end;margin:0 0 14px;padding:14px 16px;border:1px solid #dce7f0;border-radius:13px;background:#fff}
+.migration-source .field{margin:0}
+.migration-source-note{padding:9px 11px;border-radius:9px;background:#f4f8fb;color:#71869b;font-size:10px;line-height:1.5}
+.migration-source-note strong{color:#3d607d}
+.migration-match{margin:14px 0;padding:13px 15px;border:1px solid #cfe5ed;border-radius:12px;background:#f1f9fc;color:#45647d;font-size:11px;line-height:1.5}
+.migration-match strong{display:block;margin-bottom:4px;color:#176f91;font-size:13px}
+.migration-match .migration-match-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.migration-match .migration-match-meta span{padding:5px 8px;border:1px solid #d5e9ef;border-radius:999px;background:#fff;color:#547189;font-size:9px}
+.migration-match.is-warning{border-color:#eddfbf;background:#fffaf0;color:#76623b}
+.migration-match.is-warning strong{color:#946b23}
+.migration-match.is-manual{border-color:#dce7f0;background:#f7fafc}
+.migration-confidence{height:5px;margin-top:10px;border-radius:99px;background:#dcebf0;overflow:hidden}
+.migration-confidence span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1da883,#42bdd9)}
+#excelTarget{border-color:#8bc7d9}
+#excelDropZone{transition:border-color .16s,background .16s,transform .16s}
+#excelDropZone.is-dragging{border-color:#20a6c7;background:#eef9fc;transform:translateY(-2px);box-shadow:0 0 0 4px #20a6c71a}
+.migration-privacy{margin:11px 0 0;color:#8497a9;font-size:9px;line-height:1.5}
+.migration-step-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 15px}
+.migration-step{display:flex;align-items:center;gap:8px;min-width:0;padding:10px;border:1px solid #e0e9f1;border-radius:10px;background:#fff;color:#6a8097;font-size:9px;font-weight:700}
+.migration-step span{display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border-radius:8px;background:#eaf5fa;color:#187fa4;font-size:10px}
+body:not(.light) .migration-welcome{background:radial-gradient(circle at 90% 4%,#18394c 0,transparent 35%),linear-gradient(115deg,#121e2a,#111820 72%);border-color:#2b4353}
+body:not(.light) .migration-welcome h2{color:#edf4fa}
+body:not(.light) .migration-welcome p{color:#a8b9c8}
+body:not(.light) .migration-benefits,body:not(.light) .migration-source,body:not(.light) .migration-step{background:#111923;border-color:#2b3948}
+body:not(.light) .migration-benefit{color:#b6c7d7}
+body:not(.light) .migration-benefit b,body:not(.light) .migration-eyebrow{color:#78d8ef}
+body:not(.light) .migration-benefit i,body:not(.light) .migration-step span{background:#172e3d;color:#78d8ef}
+body:not(.light) .migration-source-note{background:#0c151e;color:#9babb9}
+body:not(.light) .migration-source-note strong{color:#a6e5f2}
+body:not(.light) .migration-match{background:#122833;border-color:#2a5968;color:#c1d5df}
+body:not(.light) .migration-match strong{color:#8fe4f1}
+body:not(.light) .migration-match .migration-match-meta span{background:#101c26;border-color:#304858;color:#b6c8d7}
+body:not(.light) .migration-match.is-warning{background:#302719;border-color:#735d32;color:#f0dca9}
+body:not(.light) .migration-match.is-warning strong{color:#f0d18a}
+body:not(.light) .migration-match.is-manual{background:#111923;border-color:#303b49;color:#b2c0ce}
+body:not(.light) .migration-confidence{background:#273b49}
+body:not(.light) #excelDropZone.is-dragging{background:#142b37;border-color:#42c8ed}
+body:not(.light) .migration-step{color:#aebdcb}
+@media(max-width:780px){.migration-welcome{grid-template-columns:1fr;padding:18px}.migration-source{grid-template-columns:1fr}.migration-step-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.migration-welcome{padding:15px}.migration-step-strip{grid-template-columns:1fr 1fr}.migration-step{font-size:8px;padding:8px}}
