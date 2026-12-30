@@ -125,7 +125,8 @@
     const matrix=window.XLSX.utils.sheet_to_json(state.workbook.Sheets[name],{header:1,defval:"",raw:true});
     const header=findHeaderRow(matrix,name),headers=header.headers;
     if(headers.length){
-     state.headers=headers;state.rows=matrix.slice(header.index+1).filter(function(row){return row.some(function(v){return String(v??"").trim()!==""})});
+     const dataRows=matrix.slice(header.index+1).map(function(row,index){return {row:row,rowNumber:header.index+index+2}}).filter(function(entry){return entry.row.some(function(v){return String(v??"").trim()!==""})});
+     state.headers=headers;state.rows=dataRows.map(function(entry){return entry.row});state.sourceRowNumbers=dataRows.map(function(entry){return entry.rowNumber});
      state.sheetName=name;state.headerRowIndex=header.index+1;state.mapping={};
      const label=document.getElementById("excelFileLabel");
      if(label)label.textContent=state.fileName+" · "+name+" · encabezados en fila "+(header.index+1)+" · "+state.rows.length+" filas";
