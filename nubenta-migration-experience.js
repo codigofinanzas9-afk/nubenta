@@ -12,13 +12,17 @@
  function norm(s){return excelNormalize(s)}
  function semanticSheetTarget(sheetName){
   const n=norm(sheetName||"");
-  if(/reinteg|reembols|rendicion|viatico/.test(n))return "reimbursements";
-  if(/mantenim|reparacion|reparaciones|serviciotecnico|taller/.test(n))return "maintenance_records";
-  if(/consfinal|consumofinal|consumos|consumo|egreso|gasto/.test(n))return "operating_expenses";
+  if(/reinteg|reembols|rendicion|viatico|gastosviaje/.test(n))return "reimbursements";
+  if(/mantenim|reparac|serviciotecnico|taller|servicepreventivo/.test(n))return "maintenance_records";
+  if(/consfinal|consumofinal|consumo|egreso|gasto/.test(n))return "operating_expenses";
   return "";
  }
  function detectTarget(headers,sheetName){
-  const normalized=headers.map(norm),joined=normalized.join(" "),rawSheetKey=semanticSheetTarget(sheetName),hasCustomerContext=/(^| )(cliente|clientes|consumidor|comprador|cuitcliente|nombrecliente|facturaventa)( |$)/.test(joined),sheetKey=rawSheetKey==="operating_expenses"&&hasCustomerContext?"":rawSheetKey;
+  const normalized=headers.map(norm),joined=" "+normalized.join(" ")+" ";
+  const sheetNorm=norm(sheetName||""),sheetKey=semanticSheetTarget(sheetName);
+  const hrSheetName=/(emplead|legajo|personal|rrhh|recursoshumanos|nomina)/.test(sheetNorm);
+  const hrSignals=["legajo","cuil","fechaingreso","remuneracion","sueldo","liquidacion","puesto","cargo","contrato"];
+  const hrStrongHits=hrSignals.filter(function(signal){return normalized.some(function(h){return h===signal||h.indexOf(signal)>=0})}).length;
   const signatures={
    suppliers:["proveedor","proveedores","razonsocialproveedor","codigoproveedor","cuitproveedor","cuentacorrienteproveedor"],
    customers:["cliente","clientes","codigocliente","cuitcliente","cuentacorrientecliente","limitecredito"],
@@ -39,29 +43,43 @@
    maintenance_records:["mantenimiento","reparacion","service","taller","ordenservicio","equipo"],
    reimbursements:["reintegro","reintegros","reembolso","rendicion","viatico","solicitante","comprobante"]
   };
-  const candidates=Object.entries(NUBENTA_EXCEL_TARGETS).map(function(entry){
+  const ranked=Object.entries(NUBENTA_EXCEL_TARGETS).map(function(entry){
    const key=entry[0],target=entry[1],required=target.fields.filter(function(f){return !!f[2]});
    let matched=0,requiredMatched=0,matchedLabels=[];const usedHeaders=new Set();
    target.fields.forEach(function(field){
     const aliases=[norm(field[0]),norm(field[1])].concat((field[3]||[]).map(norm)).filter(Boolean);
-    const found=normalized.findIndex(function(h,index){return !usedHeaders.has(index)&&aliases.some(function(a){if(!a)return false;if(h===a)return true;return a.length>=6&&h.length>=6&&(h.indexOf(a)>=0||a.indexOf(h)>=0)})});
+    const found=normalized.findIndex(function(h,index){
+     return !usedHeaders.has(index)&&aliases.some(function(alias){
+      if(!alias)return false;
+      if(h===alias)return true;
+      return alias.length>=6&&h.length>=6&&(h.indexOf(alias)>=0||alias.indexOf(h)>=0);
+     });
+    });
     if(found>=0){usedHeaders.add(found);matched++;matchedLabels.push(field[1]);if(field[2])requiredMatched++}
    });
-   const requiredRatio=required.length?requiredMatched/required.length:0,coverage=target.fields.length?matched/target.fields.length:0;
-   const signals=signatures[key]||[],signalHits=signals.filter(function(signal){const n=norm(signal);return n&&joined.indexOf(n)>=0}).length;
+   const requiredRatio=required.length?requiredMatched/required.length:0;
+   const coverage=target.fields.length?matched/target.fields.length:0;
+   const signals=signatures[key]||[];
+   const signalHits=signals.filter(function(signal){return normalized.some(function(h){return h===norm(signal)||h.indexOf(norm(signal))>=0})}).length;
    const signalScore=signals.length?Math.min(1,signalHits/Math.min(3,signals.length)):0;
    const sheetHit=sheetKey===key?1:0;
    const score=requiredRatio*.38+coverage*.17+signalScore*.21+sheetHit*.24;
    return {key:key,target:target,score:score,matched:matched,requiredMatched:requiredMatched,requiredTotal:required.length,labels:matchedLabels,signalHits:signalHits,sheetHit:sheetHit};
-  }).filter(function(c){
-   if(c.matched<2||c.requiredMatched<1||c.score<.60)return false;
-   if(c.key==="hr_employees")return c.signalHits>=2&&c.requiredMatched>=2;
-   if(c.key==="fixed_assets")return c.signalHits>=1&&c.requiredMatched>=2;
-   return true;
   }).sort(function(a,b){return b.score-a.score});
-  if(!candidates.length)return {key:null,candidates:[],sheetKey:sheetKey};
+  const candidates=ranked.filter(function(c){
+   if(sheetKey&&c.key!==sheetKey)return false;
+   if(c.matched<2||c.requiredMatched<Math.min(2,c.requiredTotal))return false;
+   if(c.score<(sheetKey===c.key ? .47 : .62))return false;
+   if(c.key==="hr_employees"){
+    const hrEvidence=hrSheetName||(hrStrongHits>=3&&c.signalHits>=2);
+    if(!hrEvidence||c.signalHits<2||c.requiredMatched<2)return false;
+   }
+   if(c.key==="fixed_assets"&&(c.signalHits<1||c.requiredMatched<2))return false;
+   return true;
+  });
+  if(!candidates.length)return {key:null,candidates:[],best:null,sheetKey:sheetKey};
   const best=candidates[0],second=candidates[1];
-  if(second&&second.score>=best.score-.045&&second.sheetHit===best.sheetHit)return {key:null,ambiguous:true,candidates:candidates.slice(0,3),sheetKey:sheetKey};
+  if(second&&second.score>=best.score-.045&&second.sheetHit===best.sheetHit)return {key:null,ambiguous:true,candidates:candidates.slice(0,3),best:null,sheetKey:sheetKey};
   return {key:best.key,candidates:candidates.slice(0,3),best:best,sheetKey:sheetKey};
  }
  function findHeaderRow(matrix,sheetName){
