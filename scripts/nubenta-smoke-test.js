@@ -11,6 +11,9 @@ const appPath = path.join(root, "app.html");
 const app = fs.readFileSync(appPath, "utf8");
 const authPath = path.join(root, "auth-gate.js");
 const auth = fs.readFileSync(authPath, "utf8");
+const authConfirmPath = path.join(root, "auth-confirm.html");
+const authConfirm = fs.readFileSync(authConfirmPath, "utf8");
+const provisioningMigration = fs.readFileSync(path.join(root, "06_private_provisioning_triggers.sql"), "utf8");
 
 function check(name, fn) {
   try {
@@ -52,6 +55,36 @@ check("la recuperación de contraseña valida y guarda la nueva contraseña", ()
   assert.match(auth, /password !== confirmPassword/);
   assert.match(auth, /auth\.updateUser\(\{ password: password \}\)/);
   assert.match(auth, /minlength="8"/);
+});
+
+check("el callback de correo compila y verifica tokens de confirmación/recuperación", () => {
+  const scripts = [...authConfirm.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((match) => match[1]).filter((source) => source.trim());
+  assert.ok(scripts.length > 0, "No se encontró JavaScript en auth-confirm.html.");
+  for (const source of scripts) new Function(source);
+  assert.match(authConfirm, /auth\.verifyOtp\(\{ token_hash: tokenHash, type: type \}\)/);
+  assert.match(authConfirm, /type !== "email" && type !== "recovery"/);
+  assert.match(authConfirm, /replaceState/);
+  assert.match(authConfirm, /nubenta_auth_recovery_pending_v1/);
+});
+
+check("el alta y la recuperación por correo redirigen al callback PKCE", () => {
+  assert.match(auth, /function authEmailRedirectUrl\(\)/);
+  assert.match(auth, /emailRedirectTo: authEmailRedirectUrl\(\)/);
+  assert.match(auth, /redirectTo: authEmailRedirectUrl\(\)/);
+  assert.match(auth, /nubenta_auth_recovery_pending_v1/);
+});
+
+check("los disparadores de aprovisionamiento quedan en el esquema privado", () => {
+  for (const name of [
+    "nubenta_create_profile",
+    "nubenta_provision_default_company",
+    "nubenta_add_company_creator_as_owner"
+  ]) {
+    assert.match(provisioningMigration, new RegExp("alter function public\\." + name + "\\\\(\\\\) set schema private", "i"));
+    assert.match(provisioningMigration, new RegExp("revoke all on function private\\." + name + "\\\\(\\\\)", "i"));
+  }
+  assert.match(provisioningMigration, /set search_path = pg_catalog/);
 });
 
 const sectorsStart = app.indexOf("const NUBENTA_INVOICE_SECTORS=");
