@@ -216,7 +216,7 @@ check("la guía de controles operativos ofrece tres controles para los 17 rubros
   assert.match(renderer, /CONTROLES DE GESTIÓN SUGERIDOS/);
   assert.match(renderer, /Rutina de control sugerida/);
   assert.match(renderer, /no registra operaciones ni determina obligaciones contables o fiscales/);
-  assert.doesNotMatch(renderer, /\\bset\\s*\\(|persistInvoice|persistBatch/);
+  assert.doesNotMatch(renderer, /\bset\s*\(|persistInvoice|persistBatch/);
 });
 
 check("la vista distingue la bandeja real del modo de demostración", () => {
