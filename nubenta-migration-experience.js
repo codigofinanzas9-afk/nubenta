@@ -147,7 +147,7 @@
   });
   let summary=document.getElementById("excelMultiSheetSummary");
   if(!summary){summary=document.createElement("section");summary.id="excelMultiSheetSummary";summary.className="migration-match";area.insertBefore(summary,area.firstChild)}
-  summary.innerHTML="<strong>Análisis del libro completo</strong><p>NUBENTA revisó "+rows.length+" hoja(s). Esta es la organización sugerida para cada una; seleccioná las hojas y revisá su vista previa antes de importar.</p><div class='migration-match-meta'>"+rows.map(function(row){return "<span>"+esc(row.name)+": "+esc(row.label)+" · "+row.count+" filas"+(row.score?" · "+row.score+"% estimado":"")+"</span>"}).join("")+"</div>";
+  summary.innerHTML="<strong>Análisis del libro completo</strong><p>NUBENTA revisó "+rows.length+" hoja(s). Esta es la organización sugerida para cada una; seleccioná las hojas y revisá su vista previa antes de importar.</p><div class='migration-match-meta'>"+rows.map(function(row){return "<span>"+esc(row.name)+": "+esc(row.label)+" · "+row.count+" filas · encabezados en fila "+row.headerRow+(row.score?" · "+row.score+"% estimado":"")+"</span>"}).join("")+"</div>";
  }
  if(nativeExcelReadFile){
   window.excelReadFile=async function(file){
