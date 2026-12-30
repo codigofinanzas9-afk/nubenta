@@ -1434,9 +1434,9 @@ function renderInvoiceDemoPreview(){
  const sampleCurrencies=['ARS','ARS','USD'];
  const supplierNames=['Proveedor ficticio Alfa','Servicios de ejemplo Beta','Distribuidora ficticia Gamma'];
  const demoRows=(rules.length?rules.slice(0,3):[
-  ['Servicios y gastos generales',['servicios publicos','internet','telefonia']],
-  ['Movilidad y mantenimiento',['combustible','mantenimiento','repuestos']],
-  ['Administración y tecnología',['software','licencia','suscripcion']]
+  ['Servicios públicos',['internet','telefonia']],
+  ['Combustibles y movilidad',['combustible','nafta']],
+  ['Mantenimiento y repuestos',['reparacion','repuesto']]
  ]).map(function(rule,index){
   const invoice={supplierName:supplierNames[index],lineDescription:rule[1].slice(0,2).join(' y ')};
   const suggestion=classifySupplierInvoice(invoice,demoSector);
