@@ -71,7 +71,7 @@
    const row=matrix[i]||[],headers=row.map(function(v,j){return String(v??"").trim()||"Columna "+(j+1)}),nonEmpty=row.filter(function(v){return String(v??"").trim()!==""});
    if(nonEmpty.length<2)continue;
    const detection=detectTarget(headers,sheetName);
-   const textCount=nonEmpty.filter(function(v){return typeof v==="string"&&!/^[-+]?\\d+(?:[.,]\\d+)?$/.test(v.trim())}).length;
+   const textCount=nonEmpty.filter(function(v){return typeof v==="string"&&!/^[-+ ]?\d+(?:[.,]\d+)?$/.test(v.trim())}).length;
    const textRatio=textCount/nonEmpty.length,unique=new Set(headers.map(norm).filter(Boolean)).size;
    const quality=(detection.best?detection.best.score*100:0)+Math.min(nonEmpty.length,10)*1.2+textRatio*3+Math.min(unique,10)*.35;
    if(!best||quality>best.quality)best={index:i,headers:headers,detection:detection,quality:quality};
