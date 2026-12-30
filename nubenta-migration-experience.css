@@ -48,3 +48,51 @@ body:not(.light) #excelDropZone.is-dragging{background:#142b37;border-color:#42c
 body:not(.light) .migration-step{color:#aebdcb}
 @media(max-width:780px){.migration-welcome{grid-template-columns:1fr;padding:18px}.migration-source{grid-template-columns:1fr}.migration-step-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.migration-welcome{padding:15px}.migration-step-strip{grid-template-columns:1fr 1fr}.migration-step{font-size:8px;padding:8px}}
+
+
+/* NUBENTA · bienvenida guiada para clientes nuevos */
+.first-use-guide{margin:0 0 21px;padding:23px 24px;border:1px solid #dce7ef;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f9fcfe 100%);box-shadow:0 8px 24px rgba(26,58,88,.045)}
+.first-use-header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);gap:24px;align-items:center;margin-bottom:19px}
+.first-use-eyebrow{display:flex;align-items:center;gap:8px;color:#1884a8;font-size:9px;font-weight:850;letter-spacing:1.1px}
+.first-use-eyebrow span{width:7px;height:7px;border-radius:50%;background:#1caf87;box-shadow:0 0 0 4px rgba(28,175,135,.12)}
+.first-use-header h2{margin:8px 0 7px;color:#1c3955;font-size:clamp(22px,2.4vw,29px);line-height:1.14;letter-spacing:-.55px}
+.first-use-header p{max-width:680px;margin:0;color:#647b91;font-size:12px;line-height:1.65}
+.first-use-progress{padding:14px 15px;border:1px solid #dce8ef;border-radius:12px;background:#f5f9fc}
+.first-use-progress strong{display:block;color:#35546e;font-size:10px}
+.first-use-progress>div{height:6px;margin:10px 0 7px;border-radius:99px;background:#e1eaf1;overflow:hidden}
+.first-use-progress>div span{display:block;width:8%;height:100%;border-radius:99px;background:linear-gradient(90deg,#1ba984,#39b6d4)}
+.first-use-progress small{color:#8497a9;font-size:9px;line-height:1.4}
+.first-use-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.first-use-step{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:195px;padding:15px 15px 13px;border:1px solid #e0e8ef;border-radius:13px;background:#fff;color:#2c4964;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.first-use-step:hover{transform:translateY(-2px);border-color:#9bcfdf;box-shadow:0 9px 22px rgba(29,107,139,.09)}
+.first-use-step-primary{border-color:#b9dce8;background:linear-gradient(160deg,#f0f9fc,#fff 78%)}
+.first-use-step-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.first-use-step-top i{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#e7f3f8;color:#167fa3;font-size:10px;font-style:normal;font-weight:850}
+.first-use-step-top b{color:#8b9dae;font-size:8px;letter-spacing:.7px}
+.first-use-step-icon{display:grid;place-items:center;width:36px;height:36px;margin:13px 0 10px;border-radius:10px;background:#eaf5f9;color:#1684a8;font-size:20px;font-weight:750}
+.first-use-step strong{color:#274661;font-size:12px;line-height:1.35}
+.first-use-step small{margin-top:6px;color:#71869a;font-size:9.5px;line-height:1.55}
+.first-use-step-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:13px;color:#167e9f;font-size:9px;font-weight:800}
+.first-use-step-link b{font-size:14px}
+.first-use-footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid #edf1f5}
+.first-use-footer>span{color:#7b8fa2;font-size:10px}
+.first-use-footer button{padding:0;border:0;background:none;color:#167e9f;font-size:10px;font-weight:800;cursor:pointer}
+.first-use-footer small{margin-left:auto;color:#91a0af;font-size:9px}
+body:not(.light) .first-use-guide{background:linear-gradient(145deg,#121b25,#101720);border-color:#2a3b4c;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+body:not(.light) .first-use-header h2{color:#eef4fa}
+body:not(.light) .first-use-header p{color:#a8b8c8}
+body:not(.light) .first-use-progress{background:#0f1923;border-color:#2b3b4a}
+body:not(.light) .first-use-progress strong{color:#d9e4ee}
+body:not(.light) .first-use-progress>div{background:#263340}
+body:not(.light) .first-use-progress small{color:#9baaba}
+body:not(.light) .first-use-step{background:#141e29;color:#dbe5ee;border-color:#2d3d4d}
+body:not(.light) .first-use-step-primary{background:linear-gradient(160deg,#142c3a,#131d27 78%);border-color:#31566a}
+body:not(.light) .first-use-step strong{color:#e4edf5}
+body:not(.light) .first-use-step small{color:#a2b1bf}
+body:not(.light) .first-use-step-top b{color:#95a6b5}
+body:not(.light) .first-use-step-icon,body:not(.light) .first-use-step-top i{background:#1b3545;color:#8ce0f0}
+body:not(.light) .first-use-step-link,body:not(.light) .first-use-footer button{color:#81d9ec}
+body:not(.light) .first-use-footer{border-color:#2a3744}
+body:not(.light) .first-use-footer>span,body:not(.light) .first-use-footer small{color:#9baaba}
+@media(max-width:1000px){.first-use-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.first-use-header{grid-template-columns:1fr}}
+@media(max-width:560px){.first-use-guide{padding:17px}.first-use-steps{grid-template-columns:1fr}.first-use-step{min-height:160px}.first-use-footer small{width:100%;margin-left:0}}
