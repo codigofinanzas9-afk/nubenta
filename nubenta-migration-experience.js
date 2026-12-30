@@ -85,9 +85,21 @@
   };
  }
  if(nativeHomeDashboard){
-  window.homeDashboard=function(){let html=nativeHomeDashboard();
-   html=html.replace('Tu actividad empresarial, organizada en un solo lugar. Consultá los indicadores, revisá pendientes y accedé a tus herramientas.','Tu gestión diaria en un solo lugar. También podés traer la información de tu sistema actual y empezar con tus propios datos.');
-   html=html.replace('<div class="home-hero-actions">','<div class="home-hero-actions"><button class="btn" type="button" data-home-open="30">↥ Traer mis datos a NUBENTA</button>');return html;
+  window.homeDashboard=function(){
+   let html=nativeHomeDashboard();
+   html=html.replace('Tu actividad empresarial, organizada en un solo lugar. Consultá los indicadores, revisá pendientes y accedé a tus herramientas.','Tu gestión diaria en un solo lugar. Traé tus datos, organizá tu empresa y empezá a trabajar con una guía clara.');
+   html=html.replace('<div class="home-hero-actions">','<div class="home-hero-actions"><button class="btn" type="button" data-home-open="30">Traer mis datos</button><button class="btn secondary" type="button" data-home-open="29">Ver guía de uso</button>');
+   const stores=["journal","bank","stock","suppliers","purchase_orders","customers","sales_orders","production_orders","hr_employees","fixed_assets"];
+   const hasOperationalData=stores.some(function(key){const rows=get(key,[]);return Array.isArray(rows)&&rows.length>0})||!!get("financial_diagnostic_last",null);
+   if(!hasOperationalData){
+    const start='<section class="first-use-guide"><div class="first-use-header"><div><div class="first-use-eyebrow"><span></span> TU PRIMER DÍA EN NUBENTA</div><h2>Empecemos por lo importante.</h2><p>No necesitás conocer todos los módulos. Seguí esta guía para traer tu información, preparar tu espacio y obtener tu primera lectura del negocio.</p></div><div class="first-use-progress"><strong>Tu espacio está listo para configurarse</strong><div><span></span></div><small>Estos pasos se completan con tus propios datos.</small></div></div><div class="first-use-steps"><button class="first-use-step first-use-step-primary" type="button" data-home-open="30"><span class="first-use-step-top"><i>01</i><b>PRIMER PASO</b></span><span class="first-use-step-icon">↥</span><strong>Traé tus archivos Excel</strong><small>Importá tus planillas actuales. NUBENTA te ayuda a reconocer columnas y ubicarlas en cada módulo.</small><span class="first-use-step-link">Abrir Excel Inteligente <b>→</b></span></button><button class="first-use-step" type="button" data-home-open="31"><span class="first-use-step-top"><i>02</i><b>OPCIONAL</b></span><span class="first-use-step-icon">↗</span><strong>Conectá Google Drive</strong><small>Autorizá tu cuenta para elegir archivos desde Drive y guardar tus informes.</small><span class="first-use-step-link">Configurar conexión <b>→</b></span></button><button class="first-use-step" type="button" data-home-open="10"><span class="first-use-step-top"><i>03</i><b>CONFIGURACIÓN</b></span><span class="first-use-step-icon">≡</span><strong>Prepará tus cuentas</strong><small>Revisá el catálogo contable y adaptalo a la actividad de tu empresa.</small><span class="first-use-step-link">Abrir plan de cuentas <b>→</b></span></button><button class="first-use-step" type="button" data-home-open="0"><span class="first-use-step-top"><i>04</i><b>ANÁLISIS</b></span><span class="first-use-step-icon">⌁</span><strong>Conocé tus números</strong><small>Generá un diagnóstico con ingresos, gastos, liquidez y rentabilidad.</small><span class="first-use-step-link">Crear diagnóstico <b>→</b></span></button></div><div class="first-use-footer"><span>¿Preferís aprender primero?</span><button type="button" data-home-open="29">Abrí las guías de NUBENTA Academy <b>→</b></button><small>Podés volver a esta guía desde el Panel principal.</small></div></section>';
+    html=html.replace('<div class="home-kpis home-kpis-premium">',start+'<div class="home-kpis home-kpis-premium hidden">');
+    html=html.replace('<div class="home-dashboard-grid">','<div class="home-dashboard-grid hidden">');
+    html=html.replace('<div class="home-section-title"><h2>Accesos directos</h2>','<div class="home-section-title hidden"><h2>Accesos directos</h2>');
+    html=html.replace('<div class="home-quick-grid home-quick-grid-premium">','<div class="home-quick-grid home-quick-grid-premium hidden">');
+    html=html.replace('<div class="home-bottom-grid">','<div class="home-bottom-grid hidden">');
+   }
+   return html;
   };
  }
  function enhanceExcelUI(){
