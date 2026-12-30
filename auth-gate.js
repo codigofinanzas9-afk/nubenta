@@ -112,6 +112,10 @@
   }
 
   function enterPasswordRecovery(session) {
+    if (recoveryMode && recoveryForm && !recoveryForm.hidden) {
+      if (session) recoverySession = session;
+      return;
+    }
     if (!session || !session.user) {
       showMessage("El enlace de recuperación venció o ya fue utilizado. Solicitá uno nuevo desde «Olvidé mi contraseña».", "error");
       setAuthMode("login");
