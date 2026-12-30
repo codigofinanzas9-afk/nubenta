@@ -1539,6 +1539,45 @@ function bindHomeTrend(){
  if(!select||!target)return;
  select.onchange=()=>{target.innerHTML=renderHomeTrendChart(select.value)};
 }
+const NUBENTA_SECTOR_MODULES={
+ commerce_retail:[19,8,32],commerce_wholesale:[19,8,22],ecommerce:[20,19,30],
+ gastronomy:[19,8,21],manufacturing:[21,8,22],construction:[19,22,23],
+ transport_logistics:[22,25,1],agriculture:[21,8,22],health:[19,12,23],
+ education:[19,12,28],hospitality_tourism:[19,8,22],professional_services:[19,20,28],
+ technology_software:[20,19,30],real_estate:[19,20,23],financial_services:[19,20,0],
+ personal_services:[19,20,12],other:[0,1,10]
+};
+function renderSectorRecommendations(){
+ const sector=currentInvoiceSector();
+ if(!sector)return '';
+ const definition=NUBENTA_INVOICE_SECTORS.find(item=>item.value===sector);
+ const selected=NUBENTA_SECTOR_MODULES[sector]||NUBENTA_SECTOR_MODULES.other;
+ const reasons={
+  commerce_retail:['Seguimiento de compras y proveedores','Control de existencias y reposición','Orden de facturas de proveedores'],
+  commerce_wholesale:['Gestión de compras y proveedores','Stock, depósitos y movimientos','Distribución y logística'],
+  ecommerce:['Gestión de clientes y ventas','Compras y abastecimiento','Importación y organización de archivos'],
+  gastronomy:['Compras e insumos del negocio','Control de inventario','Planificación de producción'],
+  manufacturing:['Órdenes y costos de producción','Control de materias primas','Depósitos y movimientos'],
+  construction:['Compras y materiales de obra','Seguimiento de logística','Control de activos y equipos'],
+  transport_logistics:['Operaciones de almacén y logística','Seguimiento de entregas','Conciliación de movimientos bancarios'],
+  agriculture:['Producción y costos','Control de existencias e insumos','Logística y distribución'],
+  health:['Gestión de compras y proveedores','Administración del equipo','Control de activos y equipamiento'],
+  education:['Gestión de compras y proveedores','Administración del equipo','Capacitación y procedimientos'],
+  hospitality_tourism:['Gestión de compras y proveedores','Control de inventario','Logística y distribución'],
+  professional_services:['Gestión de clientes y ventas','Seguimiento de compras y gastos','Portal y capacitación para clientes'],
+  technology_software:['Gestión comercial y clientes','Compras y proveedores','Intercambio de archivos'],
+  real_estate:['Gestión comercial y clientes','Seguimiento de compras y gastos','Control de activos'],
+  financial_services:['Gestión comercial y clientes','Seguimiento de compras y gastos','Diagnóstico financiero'],
+  personal_services:['Gestión comercial y clientes','Seguimiento de compras y gastos','Administración del equipo'],
+  other:['Diagnóstico financiero','Conciliación bancaria','Catálogo de cuentas']
+ };
+ const labels=reasons[sector]||reasons.other;
+ return `<section class="home-panel" style="margin:0 0 18px;padding:20px;border:1px solid var(--line,#dce5ee)">
+  <div class="home-panel-head"><div><span class="eyebrow">CONFIGURACIÓN POR ACTIVIDAD</span><h3>Herramientas recomendadas para ${esc(definition?.label||'tu actividad')}</h3><p class="home-panel-sub">Una guía inicial basada en tu rubro. Podés usar cualquier módulo de NUBENTA; estas sugerencias no activan procesos ni realizan registros.</p></div></div>
+  <div class="home-onboarding-steps">${selected.slice(0,3).map((moduleIndex,i)=>{const item=modules[moduleIndex];return item?`<div class="home-task"><span class="home-task-mark">${i+1}</span><div><strong>${esc(item[0])}</strong><p>${esc(labels[i]||item[2])}</p></div><button class="btn secondary" type="button" data-module="${moduleIndex}">Abrir módulo</button></div>`:''}).join('')}</div>
+  <p class="muted small" style="margin:12px 0 0">Recomendaciones orientativas. La configuración contable, impositiva y operativa debe validarse con los datos y responsables de la empresa.</p>
+ </section>`;
+}
 function renderOnboardingGuide(){
  const sector=!!currentInvoiceSector(),accounts=get('accounts',[]),journal=get('journal',[]),bank=get('bank',[]),stock=get('stock',[]);
  const catalog=accounts.length>0,activity=journal.length+bank.length+stock.length>0;
@@ -1596,6 +1635,7 @@ function homeDashboard(){
  return `${trialBanner()}
  <section class="home-hero home-hero-premium"><div class="home-hero-copy"><div class="eyebrow">CENTRO DE OPERACIONES · ARGENTINA</div><h2>${hello}${name?', '+esc(name):''}.</h2><p>Tu actividad empresarial, organizada en un solo lugar. Consultá los indicadores, revisá pendientes y accedé a tus herramientas.</p>${company?`<span class="home-company-chip">Empresa activa · ${esc(company)}</span>`:''}</div><div class="home-hero-actions"><button class="btn" type="button" data-home-open="30">↑ Subir Excel</button><button class="btn secondary" type="button" onclick="excelExportFinancialReport()">Descargar informe financiero</button><button class="btn ghost" type="button" data-home-open="0">Ver diagnóstico</button></div></section>
  ${renderOnboardingGuide()}
+ ${renderSectorRecommendations()}
  <div class="home-kpis home-kpis-premium">
   <div class="home-kpi"><div class="home-kpi-top"><span>Ingresos del período</span><span class="home-kpi-icon tone-blue">↗</span></div><div class="home-kpi-value">${hasKpis?money(income):'—'}</div><div class="home-kpi-foot">${hasKpis?'Según el último diagnóstico guardado':'Se completa al guardar un diagnóstico'}</div></div>
   <div class="home-kpi"><div class="home-kpi-top"><span>Gastos del período</span><span class="home-kpi-icon tone-green">↘</span></div><div class="home-kpi-value">${hasKpis?money(expense):'—'}</div><div class="home-kpi-foot">${hasKpis?'Costos y gastos informados':'Se completa al guardar un diagnóstico'}</div></div>
