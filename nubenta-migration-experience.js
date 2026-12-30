@@ -11,7 +11,24 @@
  function currentState(){return NUBENTA_EXCEL_STATE}
  function norm(s){return excelNormalize(s)}
  function detectTarget(headers){
-  const normalized=headers.map(norm);
+  const normalized=headers.map(norm),joined=normalized.join(" ");
+  const signatures={
+   suppliers:["proveedor","proveedores","razonsocialproveedor","codigoproveedor","cuitproveedor","condicioniva","cuentacorrienteproveedor"],
+   customers:["cliente","clientes","codigocliente","cuitcliente","cuentacorrientecliente","limitecredito"],
+   journal:["asiento","numeroasiento","debe","haber","cuentacontable","comprobante","debit","credit"],
+   adjustments:["ajuste","asientoajuste","debe","haber","cuentacontable","reexpresion"],
+   bank:["extractobancario","banco","fechaoperacion","fechavalor","saldo","debitobancario","creditobancario","conciliado"],
+   purchase_orders:["ordencompra","pedido compra","proveedor","recepcion","costounitario","fechaentrega"],
+   sales_orders:["pedido venta","ordenventa","cliente","preciounitario","estadocobro","factura"],
+   stock:["sku","existencia","stock","inventario","deposito","codigoproducto"],
+   hr_employees:["empleado","legajo","fechaingreso","remuneracion","cuil","puesto"],
+   fixed_assets:["activofijo","bienuso","amortizacion","depreciacion","valororigen","vidautil"],
+   budgets:["presupuesto","desvio","previsto","centrodecosto","proyeccion"],
+   production_orders:["ordenproduccion","materiaprima","consumounitario","producto terminado","manoobra"],
+   shipments:["despacho","remito","transportista","tracking","destinatario"],
+   warehouses:["deposito","almacen","ubicaciondeposito","capacidad"],
+   foreign_trade:["aduana","despachoimportacion","exportacion","importacion","tipocambio","paisdestino"]
+  };
   const candidates=Object.entries(NUBENTA_EXCEL_TARGETS).map(function(entry){
    const key=entry[0],target=entry[1],required=target.fields.filter(function(f){return !!f[2]});
    let matched=0,requiredMatched=0,matchedLabels=[];
@@ -20,12 +37,17 @@
     const found=normalized.findIndex(function(h){return aliases.some(function(a){return a&&(h===a||(a.length>=4&&h.indexOf(a)>=0)||(h.length>=5&&a.indexOf(h)>=0))})});
     if(found>=0){matched++;matchedLabels.push(field[1]);if(field[2])requiredMatched++}
    });
-   const requiredRatio=required.length?requiredMatched/required.length:0,coverage=target.fields.length?matched/target.fields.length:0,score=requiredRatio*.68+coverage*.32;
-   return {key:key,target:target,score:score,matched:matched,requiredMatched:requiredMatched,requiredTotal:required.length,labels:matchedLabels};
-  }).filter(function(c){return c.matched>=2&&c.requiredMatched>=1&&c.score>=.48}).sort(function(a,b){return b.score-a.score});
+   const requiredRatio=required.length?requiredMatched/required.length:0,coverage=target.fields.length?matched/target.fields.length:0;
+   const signals=signatures[key]||[],signalHits=signals.filter(function(signal){const n=norm(signal);return n&&joined.indexOf(n)>=0}).length;
+   const signalScore=signals.length?Math.min(1,signalHits/Math.min(3,signals.length)):0;
+   const score=requiredRatio*.43+coverage*.17+signalScore*.40;
+   return {key:key,target:target,score:score,matched:matched,requiredMatched:requiredMatched,requiredTotal:required.length,labels:matchedLabels,signalHits:signalHits};
+  }).filter(function(c){return c.matched>=2&&c.requiredMatched>=1&&c.score>=.46}).sort(function(a,b){return b.score-a.score});
   if(!candidates.length)return {key:null,candidates:[]};
-  if(candidates[1]&&candidates[1].score>=candidates[0].score-.085)return {key:null,ambiguous:true,candidates:candidates.slice(0,3)};
-  return {key:candidates[0].key,candidates:candidates.slice(0,3),best:candidates[0]};
+  const best=candidates[0],second=candidates[1];
+  if(!best.signalHits&&second&&second.score>=best.score-.12)return {key:null,ambiguous:true,candidates:candidates.slice(0,3)};
+  if(second&&second.signalHits>0&&second.score>=best.score-.055)return {key:null,ambiguous:true,candidates:candidates.slice(0,3)};
+  return {key:best.key,candidates:candidates.slice(0,3),best:best};
  }
  function showMatch(message,kind,meta,score){
   const box=document.getElementById("excelSmartMatch");if(!box)return;
@@ -39,7 +61,7 @@
   if(result.key){
    const best=result.best,target=best.target;state.target=result.key;state.mapping=excelSuggestMapping(state.headers,target.fields);
    if(targetSelect)targetSelect.value=result.key;excelRenderMapping();
-   showMatch("<strong>Destino recomendado: "+target.label+"</strong>NUBENTA reconoció "+best.matched+" de "+target.fields.length+" campos y propone organizar esta hoja en el módulo correspondiente. Revisá las columnas antes de continuar.","good",["Reconocimiento estimado: "+Math.round(best.score*100)+"%",""+best.requiredMatched+" campos obligatorios identificados"],Math.round(best.score*100));
+   showMatch("<strong>Destino recomendado: "+target.label+"</strong>NUBENTA reconoció "+best.matched+" de "+target.fields.length+" campos y detectó señales propias de este tipo de registro. Preparó el destino y el mapeo; revisá los datos antes de confirmar.","good",["Reconocimiento estimado: "+Math.round(best.score*100)+"%",""+best.requiredMatched+" campos obligatorios identificados"],Math.round(best.score*100));
   }else{
    state.target="";state.mapping={};if(targetSelect)targetSelect.value="";
    const alternatives=(result.candidates||[]).map(function(c){return c.target.label}).join(", ");
