@@ -9,6 +9,8 @@ const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
 const appPath = path.join(root, "app.html");
 const app = fs.readFileSync(appPath, "utf8");
+const authPath = path.join(root, "auth-gate.js");
+const auth = fs.readFileSync(authPath, "utf8");
 
 function check(name, fn) {
   try {
@@ -26,6 +28,30 @@ check("app.html contiene un bloque JavaScript inline sintácticamente válido", 
     .filter((source) => source.trim());
   assert.ok(blocks.length > 0, "No se encontró ningún script inline.");
   for (const source of blocks) new Function(source);
+});
+
+check("auth-gate.js contiene JavaScript sintácticamente válido", () => {
+  new Function(auth);
+});
+
+check("el cliente de autenticación utiliza PKCE", () => {
+  assert.match(auth, /flowType:\s*["']pkce["']/);
+  assert.match(auth, /detectSessionInUrl:\s*true/);
+});
+
+check("los retornos de correo y Google usan una URL de aplicación limpia", () => {
+  assert.match(auth, /function authRedirectUrl\(\)/);
+  assert.ok((auth.match(/authRedirectUrl\(\)/g) || []).length >= 4,
+    "Se debe reutilizar en confirmación, Google y recuperación.");
+  assert.doesNotMatch(auth, /redirectTo:\s*window\.location\.origin\s*\+/);
+});
+
+check("la recuperación de contraseña valida y guarda la nueva contraseña", () => {
+  assert.match(auth, /PASSWORD_RECOVERY/);
+  assert.match(auth, /authRecoveryForm/);
+  assert.match(auth, /password !== confirmPassword/);
+  assert.match(auth, /auth\.updateUser\(\{ password: password \}\)/);
+  assert.match(auth, /minlength="8"/);
 });
 
 const sectorsStart = app.indexOf("const NUBENTA_INVOICE_SECTORS=");
