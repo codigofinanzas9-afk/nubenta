@@ -13,6 +13,7 @@ En el proyecto Supabase correcto, abrí **SQL Editor** y ejecutá los archivos e
 3. \`02_default_company_function.sql\` — función para elegir la empresa activa.
 4. `03_database_security_hardening.sql` — permisos por rol y control de prueba/suscripción.
 5. `04_facturas_recibidas_migration.sql` — CUIT receptor, rubro, bandeja de facturas, políticas de acceso y bucket privado para adjuntos.
+6. `05_private_authorization_helpers.sql` — helpers de autorización en esquema interno no expuesto.
 
 Ejecutá cada archivo completo y revisá el resultado antes de pasar al siguiente. No uses la clave \`service_role\` en el navegador.
 
