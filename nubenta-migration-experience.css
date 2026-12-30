@@ -96,3 +96,48 @@ body:not(.light) .first-use-footer{border-color:#2a3744}
 body:not(.light) .first-use-footer>span,body:not(.light) .first-use-footer small{color:#9baaba}
 @media(max-width:1000px){.first-use-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.first-use-header{grid-template-columns:1fr}}
 @media(max-width:560px){.first-use-guide{padding:17px}.first-use-steps{grid-template-columns:1fr}.first-use-step{min-height:160px}.first-use-footer small{width:100%;margin-left:0}}
+
+/* Informe financiero unificado: vista en plataforma y jerarquía de lectura. */
+.nubenta-financial-report{margin:18px 0 22px;padding:22px;border:1px solid var(--line,#d6e0eb);border-radius:20px;background:var(--panel,#fff);color:var(--text,#17324b);box-shadow:0 12px 34px rgba(20,48,75,.07)}
+.nubenta-report-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line,#d6e0eb)}
+.nubenta-report-kicker{font-size:10px;letter-spacing:.13em;font-weight:800;color:#1685a3}
+.nubenta-report-heading h2{font-size:clamp(20px,2.3vw,27px);margin:7px 0 5px;letter-spacing:-.025em}
+.nubenta-report-heading p,.nubenta-report-section-title p{margin:0;color:var(--muted,#6b7d91);font-size:12px}
+.nubenta-report-section{padding:19px 0;border-bottom:1px solid var(--line,#e1e8ef)}
+.nubenta-report-section:last-of-type{border-bottom:0}
+.nubenta-report-section-title{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.nubenta-report-section-title>span{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#e7f5fa;color:#087f9e;font-size:11px;font-weight:850}
+.nubenta-report-section-title h3{margin:1px 0 4px;font-size:16px}
+.nubenta-report-chart{padding:15px;border:1px solid var(--line,#e1e8ef);border-radius:14px;background:var(--surface,#f8fbfd)}
+.nubenta-report-legend{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:13px}
+.nubenta-report-legend span{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted,#63758a)}
+.nubenta-report-legend i{width:8px;height:8px;border-radius:3px}
+.nubenta-report-legend .income,.nubenta-report-bars i.income{background:#2385cf}.nubenta-report-legend .expense,.nubenta-report-bars i.expense{background:#19a879}.nubenta-report-legend .net,.nubenta-report-bars i.net{background:#8861c8}
+.nubenta-report-bars-wrap{display:flex;align-items:flex-end;gap:12px;min-height:145px;overflow-x:auto;padding:8px 2px 0}
+.nubenta-report-bar-group{display:flex;flex:1 0 48px;min-width:48px;max-width:100px;flex-direction:column;align-items:center;gap:8px;height:130px}
+.nubenta-report-bars{height:108px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid var(--line,#cbd7e3)}
+.nubenta-report-bars i{display:block;width:18%;min-height:3px;border-radius:4px 4px 0 0}
+.nubenta-report-bar-group small{font-size:9px;color:var(--muted,#687b90);white-space:nowrap}
+.nubenta-report-empty{font-size:12px;color:var(--muted,#687b90);padding:22px}
+.nubenta-report-executive{padding:15px 17px;border-left:3px solid #1a9db8;border-radius:0 10px 10px 0;background:var(--surface,#f5f9fc)}
+.nubenta-report-executive p{font-size:13px;line-height:1.7;margin:0 0 9px}.nubenta-report-executive p:last-child{margin-bottom:0}
+.nubenta-report-note{color:#9a6819!important;font-size:11px!important}
+.nubenta-report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.nubenta-report-kpis>div{padding:12px;border:1px solid var(--line,#e0e7ee);border-radius:11px;background:var(--surface,#f8fbfd);min-width:0}
+.nubenta-report-kpis span{display:block;color:var(--muted,#687b90);font-size:10px;margin-bottom:7px}
+.nubenta-report-kpis strong{font-size:14px;overflow-wrap:anywhere}
+.nubenta-report-table-wrap{overflow-x:auto}
+.nubenta-report-table{width:100%;border-collapse:collapse;font-size:11px;min-width:480px}
+.nubenta-report-table th{text-align:left;background:var(--surface,#f4f8fb);color:var(--muted,#61758a);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.nubenta-report-table th,.nubenta-report-table td{padding:10px 12px;border-bottom:1px solid var(--line,#e2e9f0)}
+.nubenta-report-alerts{display:grid;gap:8px}
+.nubenta-report-alerts>div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line,#e0e7ee);border-radius:10px}
+.nubenta-report-alerts b{color:#1685a3}.nubenta-report-alerts p,.nubenta-report-alerts>p{margin:0;font-size:12px;line-height:1.55}
+.nubenta-report-disclaimer{margin:10px 0 0;padding-top:13px;border-top:1px solid var(--line,#e2e9f0);font-size:10px;line-height:1.55;color:var(--muted,#738398)}
+body:not(.light) .nubenta-financial-report{background:#101d2d;color:#edf5fb;border-color:#293d53}
+body:not(.light) .nubenta-report-chart,body:not(.light) .nubenta-report-executive,body:not(.light) .nubenta-report-kpis>div,body:not(.light) .nubenta-report-table th{background:#14263a}
+body:not(.light) .nubenta-report-section{border-color:#293d53}
+body:not(.light) .nubenta-report-section-title>span{background:#12384a;color:#83e3f3}
+body:not(.light) .nubenta-report-table th,body:not(.light) .nubenta-report-table td,body:not(.light) .nubenta-report-alerts>div{border-color:#293d53}
+@media(max-width:760px){.nubenta-financial-report{padding:15px}.nubenta-report-heading{align-items:flex-start;flex-direction:column}.nubenta-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.nubenta-report-kpis{grid-template-columns:1fr}.nubenta-report-bars-wrap{gap:7px}}
