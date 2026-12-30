@@ -1029,7 +1029,7 @@ function openModule(i){active=i;openNavGroup=null;renderMenus();$('#pageTitle').
 function field(label,id,placeholder='',type='number',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==='number'?'min="0" step="any"':''}></div>`}
 function panel(title,body,extra=''){return `<section class="panel"><div class="panel-head"><h2>${title}</h2>${extra}</div>${body}</section>`}
 function table(headers,rows,empty='Todavía no hay registros.'){return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">${empty}</td></tr>`}</tbody></table></div>`}
-function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations,receivedInvoices];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
+function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations,receivedInvoices];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(active===32)initReceivedInvoices();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
 function invoiceCompanyIdentity(){
  const activeCompany=window.NUBENTA_ACTIVE_COMPANY||{},profile=window.NUBENTA_PROFILE||{},saved=get('company_profile',{});
  return {name:activeCompany.name||profile.company_name||'Empresa activa',cuit:saved.cuit||activeCompany.tax_id||activeCompany.cuit||profile.tax_id||profile.cuit||'',id:window.NUBENTA_ACTIVE_COMPANY_ID||activeCompany.id||null,role:window.NUBENTA_ACTIVE_COMPANY_ROLE||'owner'};
@@ -1059,11 +1059,203 @@ function openInvoiceExcelImport(){
  setTimeout(function(){const select=$('#excelTarget');if(select){select.value='supplier_invoices';select.dispatchEvent(new Event('change',{bubbles:true}))}},0);
 }
 function invoiceDate(value){if(!value)return '—';const date=new Date(String(value).slice(0,10)+'T12:00:00');return isNaN(date)?esc(value):date.toLocaleDateString('es-AR')}
+
+const NUBENTA_INVOICE_SECTORS=[
+ {value:'commerce_retail',label:'Comercio minorista'},
+ {value:'commerce_wholesale',label:'Comercio mayorista'},
+ {value:'ecommerce',label:'Comercio electrónico'},
+ {value:'gastronomy',label:'Gastronomía y alimentos'},
+ {value:'manufacturing',label:'Industria y manufactura'},
+ {value:'construction',label:'Construcción y reformas'},
+ {value:'transport_logistics',label:'Transporte y logística'},
+ {value:'agriculture',label:'Agro y producción rural'},
+ {value:'health',label:'Salud y servicios médicos'},
+ {value:'education',label:'Educación y capacitación'},
+ {value:'hospitality_tourism',label:'Hotelería y turismo'},
+ {value:'professional_services',label:'Servicios profesionales'},
+ {value:'technology_software',label:'Tecnología y software'},
+ {value:'real_estate',label:'Inmobiliarias y administración de propiedades'},
+ {value:'financial_services',label:'Servicios financieros y seguros'},
+ {value:'personal_services',label:'Servicios personales y oficios'},
+ {value:'other',label:'Otro rubro'}
+];
+const NUBENTA_INVOICE_CATEGORIES=[
+ 'Mercadería para reventa','Insumos y materias primas','Alimentos y bebidas','Envases y packaging',
+ 'Combustibles y movilidad','Mantenimiento y repuestos','Servicios profesionales','Software y suscripciones',
+ 'Alquileres y expensas','Servicios públicos','Logística y fletes','Marketing y publicidad',
+ 'Equipamiento y bienes de uso','Herramientas y maquinaria','Limpieza e higiene','Gastos administrativos',
+ 'Subcontrataciones y servicios externos','Impuestos, tasas y seguros','A clasificar'
+];
+const NUBENTA_SECTOR_RULES={
+ commerce_retail:[
+  ['Mercadería para reventa',['mercaderia','articulos para venta','productos para reventa','stock comercial','compra de productos']],
+  ['Envases y packaging',['bolsas','cajas','packaging','envases','etiquetas']],
+  ['Logística y fletes',['flete','transporte de mercaderia','envio','distribucion']],
+  ['Marketing y publicidad',['publicidad','marketing','campana','redes sociales']]
+ ],
+ commerce_wholesale:[
+  ['Mercadería para reventa',['mercaderia','productos para reventa','stock','compra mayorista']],
+  ['Logística y fletes',['flete','carga','descarga','transporte','distribucion']],
+  ['Envases y packaging',['embalaje','pallet','film','cajas','envases']],
+  ['Combustibles y movilidad',['combustible','gasoil','nafta','peaje']]
+ ],
+ ecommerce:[
+  ['Mercadería para reventa',['mercaderia','productos para reventa','stock','inventario comercial']],
+  ['Logística y fletes',['correo','paqueteria','envio','flete','ultima milla','distribucion']],
+  ['Software y suscripciones',['plataforma','hosting','dominio','software','suscripcion','marketplace']],
+  ['Marketing y publicidad',['publicidad','marketing','anuncios','campana']]
+ ],
+ gastronomy:[
+  ['Alimentos y bebidas',['alimentos','bebidas','carnes','verduras','frutas','harina','lacteos','panificados','insumos gastronomicos']],
+  ['Envases y packaging',['envases descartables','packaging','bandejas','vasos','servilletas','bolsas']],
+  ['Limpieza e higiene',['detergente','lavandina','desinfectante','limpieza','higiene']],
+  ['Mantenimiento y repuestos',['reparacion cocina','heladera','horno','camara frigorifica','repuesto gastronómico','mantenimiento']],
+  ['Servicios públicos',['gas natural','electricidad','energia','agua']]
+ ],
+ manufacturing:[
+  ['Insumos y materias primas',['materia prima','insumo industrial','acero','chapa','resina','madera','quimicos','componentes']],
+  ['Mantenimiento y repuestos',['repuesto industrial','mantenimiento de maquina','reparacion de equipo','service industrial']],
+  ['Herramientas y maquinaria',['maquinaria','torno','herramienta industrial','equipo de produccion']],
+  ['Servicios públicos',['energia electrica','gas industrial','electricidad','agua industrial']],
+  ['Logística y fletes',['flete','transporte de carga','logistica']]
+ ],
+ construction:[
+  ['Insumos y materias primas',['cemento','arena','ladrillo','hierro','acero','pintura','ceramica','materiales de obra']],
+  ['Herramientas y maquinaria',['herramientas','maquinaria de obra','andamio','taladro','equipo de construccion']],
+  ['Subcontrataciones y servicios externos',['subcontrato','contratista','mano de obra tercerizada','instalacion']],
+  ['Logística y fletes',['flete','volquete','transporte de materiales','maquinaria alquilada']],
+  ['Mantenimiento y repuestos',['reparacion de equipo','mantenimiento de maquinaria']]
+ ],
+ transport_logistics:[
+  ['Combustibles y movilidad',['combustible','gasoil','diesel','nafta','lubricante','aceite motor']],
+  ['Mantenimiento y repuestos',['neumaticos','cubiertas','repuestos','taller mecanico','service','reparacion vehicular']],
+  ['Impuestos, tasas y seguros',['seguro automotor','seguro de carga','patente','peaje','tasa vial']],
+  ['Logística y fletes',['flete tercerizado','distribucion','deposito','operador logistico']],
+  ['Equipamiento y bienes de uso',['camion','utilitario','acoplado','auto elevador']]
+ ],
+ agriculture:[
+  ['Insumos y materias primas',['semillas','fertilizante','agroquimico','fitosanitario','herbicida','fungicida']],
+  ['Combustibles y movilidad',['gasoil','combustible','lubricante']],
+  ['Mantenimiento y repuestos',['repuesto tractor','maquinaria agricola','reparacion cosechadora','taller rural']],
+  ['Herramientas y maquinaria',['tractor','cosechadora','sembradora','implemento agricola']],
+  ['Logística y fletes',['flete de granos','transporte de cosecha','acopio']]
+ ],
+ health:[
+  ['Insumos y materias primas',['insumos medicos','descartables','material quirurgico','reactivos','guantes','barbijos']],
+  ['Equipamiento y bienes de uso',['equipo medico','ecografo','instrumental','equipamiento medico']],
+  ['Servicios profesionales',['honorarios profesionales','servicio medico','laboratorio tercerizado']],
+  ['Limpieza e higiene',['limpieza hospitalaria','desinfeccion','higiene']],
+  ['Servicios públicos',['electricidad','agua','gas']]
+ ],
+ education:[
+  ['Insumos y materias primas',['material didactico','libros','cuadernos','papeleria','utiles escolares']],
+  ['Software y suscripciones',['plataforma educativa','licencia software','campus virtual','hosting']],
+  ['Equipamiento y bienes de uso',['computadora','proyector','mobiliario','equipamiento informatico']],
+  ['Mantenimiento y repuestos',['mantenimiento edificio','reparacion aula','service informatico']],
+  ['Servicios profesionales',['capacitacion','honorarios docentes','consultoria']]
+ ],
+ hospitality_tourism:[
+  ['Alimentos y bebidas',['alimentos','bebidas','catering','desayuno','gastronomia']],
+  ['Limpieza e higiene',['lavanderia','blanqueria','amenities','limpieza','higiene']],
+  ['Software y suscripciones',['sistema reservas','booking','plataforma reservas','software hotelero']],
+  ['Mantenimiento y repuestos',['mantenimiento edificio','reparacion ascensor','climatizacion','piscina']],
+  ['Servicios públicos',['electricidad','gas','agua']]
+ ],
+ professional_services:[
+  ['Servicios profesionales',['honorarios','asesoria','consultoria','servicio legal','servicio contable']],
+  ['Software y suscripciones',['software','licencia','suscripcion','saas','hosting','nube']],
+  ['Gastos administrativos',['papeleria','libreria','insumos oficina','impresion']],
+  ['Marketing y publicidad',['publicidad','marketing','diseno','campana']],
+  ['Equipamiento y bienes de uso',['notebook','computadora','monitor','mobiliario']]
+ ],
+ technology_software:[
+  ['Software y suscripciones',['licencia software','saas','cloud','hosting','dominio','suscripcion','servicio nube']],
+  ['Equipamiento y bienes de uso',['servidor','notebook','computadora','monitor','hardware','router']],
+  ['Servicios profesionales',['consultoria tecnologica','desarrollo tercerizado','ciberseguridad']],
+  ['Marketing y publicidad',['publicidad digital','marketing','campana']],
+  ['Servicios públicos',['internet','telefonia','electricidad']]
+ ],
+ real_estate:[
+  ['Mantenimiento y repuestos',['reparacion edificio','plomeria','electricidad','pintura','ascensor','mantenimiento']],
+  ['Limpieza e higiene',['limpieza','desinfeccion','fumigacion']],
+  ['Servicios públicos',['electricidad','gas','agua']],
+  ['Servicios profesionales',['administracion de consorcio','honorarios','servicio legal']],
+  ['Impuestos, tasas y seguros',['seguro inmueble','tasa municipal','impuesto inmobiliario']]
+ ],
+ financial_services:[
+  ['Servicios profesionales',['auditoria','asesoria','consultoria','servicio legal']],
+  ['Software y suscripciones',['software financiero','licencia','plataforma','hosting','suscripcion']],
+  ['Impuestos, tasas y seguros',['seguro','poliza','comision bancaria','tasa','matricula']],
+  ['Gastos administrativos',['papeleria','insumos oficina','correo']]
+ ],
+ personal_services:[
+  ['Insumos y materias primas',['insumos','productos de peluqueria','cosmeticos','materiales']],
+  ['Mantenimiento y repuestos',['reparacion','service','mantenimiento']],
+  ['Software y suscripciones',['turnos online','software','suscripcion']],
+  ['Marketing y publicidad',['publicidad','marketing','campana']],
+  ['Limpieza e higiene',['limpieza','desinfeccion','higiene']]
+ ],
+ other:[]
+};
+function currentInvoiceSector(){
+ const company=window.NUBENTA_ACTIVE_COMPANY||{},profile=get('company_profile',{});
+ return profile.businessSector||company.business_subcategory||company.business_category||'';
+}
+function classifySupplierInvoice(invoice,sector){
+ const text=String([invoice.lineDescription,invoice.description,invoice.supplierName,invoice.managementCategory].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const rules=NUBENTA_SECTOR_RULES[sector]||[];
+ let best=null;
+ rules.forEach(function(rule){
+  const hits=rule[1].filter(function(keyword){const normalized=keyword.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return normalized&&text.includes(normalized)});
+  if(hits.length&&(!best||hits.length>best.hits.length))best={category:rule[0],hits:hits,score:Math.min(96,62+hits.length*12)};
+ });
+ if(best&&best.score>=65)return {category:best.category,score:best.score,reason:'Coincidencia con el rubro '+(NUBENTA_INVOICE_SECTORS.find(x=>x.value===sector)?.label||'seleccionado')+': '+best.hits.slice(0,3).join(', ')};
+ const generic=[
+  ['Combustibles y movilidad',['combustible','gasoil','diesel','nafta','peaje']],
+  ['Mantenimiento y repuestos',['reparacion','repuesto','service','mantenimiento','taller']],
+  ['Logística y fletes',['flete','transporte','envio','correo','distribucion']],
+  ['Servicios públicos',['electricidad','energia','gas natural','agua','internet','telefonia']],
+  ['Alquileres y expensas',['alquiler','expensas','canon locativo']],
+  ['Software y suscripciones',['software','licencia','hosting','dominio','suscripcion','plataforma']],
+  ['Marketing y publicidad',['publicidad','marketing','campana','anuncios']],
+  ['Servicios profesionales',['honorarios','consultoria','asesoria','servicio legal','servicio contable']],
+  ['Limpieza e higiene',['limpieza','detergente','lavandina','desinfeccion']],
+  ['Equipamiento y bienes de uso',['notebook','computadora','maquinaria','equipo','mobiliario']],
+  ['Envases y packaging',['envases','packaging','bolsas','cajas']],
+  ['Insumos y materias primas',['insumos','materia prima','materiales','repuestos']]
+ ];
+ for(const rule of generic){const hits=rule[1].filter(k=>text.includes(k));if(hits.length)return {category:rule[0],score:Math.min(78,58+hits.length*10),reason:'Coincidencia por descripción del comprobante: '+hits.slice(0,3).join(', ')}}
+ return {category:'A clasificar',score:0,reason:'El detalle disponible no alcanza para proponer una categoría fiable.'};
+}
+function saveInvoiceSector(){
+ const value=$('#invoiceCompanySector')?.value||'',profile=get('company_profile',{});
+ const saved=set('company_profile',{...profile,businessSector:value,sectorUpdatedAt:new Date().toISOString()});
+ if(!saved){toast('No se pudo guardar el rubro de la empresa.');return}
+ const rows=get('supplier_invoices',[]).map(function(invoice){
+  if(invoice.classificationSource==='manual'||invoice.classificationSource==='file')return invoice;
+  const result=classifySupplierInvoice(invoice,value);
+  return {...invoice,suggestedCategory:result.category,managementCategory:result.category,classificationScore:result.score,classificationReason:result.reason,classificationSector:value,classificationSource:'sector_suggestion'};
+ });
+ set('supplier_invoices',rows);
+ toast('Rubro guardado. Se actualizaron las sugerencias pendientes de clasificación.');
+ renderModule();
+}
+function initReceivedInvoices(){
+ const select=$('#invoiceCompanySector');
+ if(select)select.onchange=saveInvoiceSector;
+ document.querySelectorAll('[data-invoice-classify]').forEach(function(control){
+  control.onchange=function(){
+   const id=control.dataset.invoiceClassify,rows=get('supplier_invoices',[]);
+   const updated=rows.map(x=>x.id===id?{...x,managementCategory:control.value,classificationSource:'manual',classificationScore:100,classificationReason:'Clasificación revisada manualmente por el usuario.'}:x);
+   set('supplier_invoices',updated);toast('Clasificación de gestión actualizada.');
+  };
+ });
+}
 function receivedInvoices(){
  const company=invoiceCompanyIdentity(),rows=get('supplier_invoices',[]),pending=rows.filter(x=>!['validated','rejected','voided'].includes(x.status)),reviewed=rows.filter(x=>x.status==='validated'),total=rows.reduce((sum,x)=>sum+Number(x.totalAmount||0),0),bySupplier=new Map();
  rows.forEach(x=>bySupplier.set(x.issuerCuit||x.supplierName,(bySupplier.get(x.issuerCuit||x.supplierName)||0)+Number(x.totalAmount||0)));
  const topSupplier=[...bySupplier.entries()].sort((a,b)=>b[1]-a[1])[0],statusLabel={pending_review:'Pendiente de revisión',validated:'Validada',needs_review:'Requiere control',rejected:'Rechazada',voided:'Anulada'};
- return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA debe asociar cada comprobante al CUIT receptor correcto, revisar sus datos fiscales y convertir los importes en información de compras, gastos, IVA y compromisos de pago.</div>
+ return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA asocia cada comprobante al CUIT receptor correcto y adapta la lectura de gestión al rubro de tu negocio. Las categorías son sugerencias administrativas, no asientos ni tratamientos fiscales automáticos.</div>
  <div class="grid">
   <div class="stat"><div class="label">Facturas registradas</div><div class="value">${fmt(rows.length)}</div><div class="foot">En esta empresa</div></div>
   <div class="stat"><div class="label">Pendientes de revisión</div><div class="value">${fmt(pending.length)}</div><div class="foot">No contabilizadas automáticamente</div></div>
@@ -1076,6 +1268,7 @@ function receivedInvoices(){
   <div class="form-grid"><div class="field"><label for="invoiceCompanyCuit">CUIT receptor de la empresa (11 dígitos)</label><input id="invoiceCompanyCuit" type="text" inputmode="numeric" maxlength="13" placeholder="XX-XXXXXXXX-X" value="${esc(company.cuit)}"></div><div class="field"><label>Estado de validación</label><input value="${company.cuit&&nubentaValidCuit(company.cuit)?'CUIT con dígito verificador válido':'Pendiente de configurar / validar'}" disabled></div></div>
   <div class="actions"><button class="btn secondary" type="button" onclick="saveInvoiceCompanyCuit()">Guardar CUIT de empresa</button><button class="btn" type="button" onclick="openInvoiceExcelImport()">Importar listado de facturas (.xlsx / .csv)</button></div>
  </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>Adaptación al rubro de la empresa</h2><span class="badge">Clasificación inteligente</span></div><div class="hint">Elegí la actividad principal. NUBENTA utiliza este contexto junto con la descripción y el proveedor para sugerir categorías de gestión. Podés corregir cada sugerencia; las correcciones manuales se conservan.</div><div class="field"><label for="invoiceCompanySector">Rubro principal</label><select id="invoiceCompanySector"><option value="">Seleccionar rubro de la empresa</option>${NUBENTA_INVOICE_SECTORS.map(x=>`<option value="${x.value}" ${currentInvoiceSector()===x.value?'selected':''}>${esc(x.label)}</option>`).join('')}</select></div><p class="muted small">El rubro no reemplaza la actividad declarada ante ARCA, el código NAES, el encuadre de convenio ni el criterio contable del profesional.</p></div>
  <div class="panel" style="margin-top:16px">
   <div class="panel-head"><h2>Recepción automática desde ARCA</h2><span class="badge" style="background:#4b3921;color:#ffd78c">Pendiente de integración y pruebas</span></div>
   <p class="muted small">La conexión automática todavía no está activa. NUBENTA no consulta ARCA, no usa credenciales fiscales y no descarga comprobantes en segundo plano. No se mostrará como conectada hasta completar autorización por empresa, desarrollo de servidor, homologación y pruebas con comprobantes reales.</p>
@@ -1087,7 +1280,7 @@ function receivedInvoices(){
   <div class="hint">La clasificación y los asientos deberán quedar sujetos a revisión y confirmación. Una factura recibida no se contabiliza ni se toma como crédito fiscal automáticamente por el solo hecho de aparecer en ARCA.</div>
  </div>
  <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>Registro de comprobantes</h2><span class="muted small">${fmt(reviewed.length)} validadas · ${fmt(pending.length)} pendientes</span></div>
-  ${table(['Fecha','Proveedor','CUIT emisor','Comprobante','Neto','IVA','Total','Estado'],rows.slice().sort((a,b)=>String(b.issuedAt||'').localeCompare(String(a.issuedAt||''))).map(x=>`<tr><td>${invoiceDate(x.issuedAt)}</td><td>${esc(x.supplierName||'')}</td><td>${esc(x.issuerCuit||'')}</td><td>${esc(x.invoiceType||'')} · ${esc(String(x.pointOfSale||'').padStart(5,'0'))}-${esc(String(x.invoiceNumber||'').padStart(8,'0'))}</td><td>${money(x.netAmount)}</td><td>${money(x.vatAmount)}</td><td><strong>${money(x.totalAmount)}</strong></td><td>${esc(statusLabel[x.status]||x.statusLabel||'Pendiente de revisión')}</td></tr>`),'No hay facturas registradas. Importá un listado de comprobantes para comenzar.') }
+  ${table(['Fecha','Proveedor','CUIT emisor','Comprobante','Neto','IVA','Total','Categoría de gestión','Estado'],rows.slice().sort((a,b)=>String(b.issuedAt||'').localeCompare(String(a.issuedAt||''))).map(x=>`<tr><td>${invoiceDate(x.issuedAt)}</td><td>${esc(x.supplierName||'')}</td><td>${esc(x.issuerCuit||'')}</td><td>${esc(x.invoiceType||'')} · ${esc(String(x.pointOfSale||'').padStart(5,'0'))}-${esc(String(x.invoiceNumber||'').padStart(8,'0'))}</td><td>${money(x.netAmount)}</td><td>${money(x.vatAmount)}</td><td><strong>${money(x.totalAmount)}</strong></td><td><select data-invoice-classify="${esc(x.id)}" aria-label="Categoría de gestión de la factura">${NUBENTA_INVOICE_CATEGORIES.map(category=>`<option value="${esc(category)}" ${(x.managementCategory||'A clasificar')===category?'selected':''}>${esc(category)}</option>`).join('')}</select><small class="muted">${esc(x.classificationReason||'Pendiente de análisis')}</small></td><td>${esc(statusLabel[x.status]||x.statusLabel||'Pendiente de revisión')}</td></tr>`),'No hay facturas registradas. Importá un listado de comprobantes para comenzar.') }
  </div>
  <div class="hint">Los comprobantes importados desde una planilla quedan pendientes de revisión. Esta pantalla no constituye un libro IVA presentado ni reemplaza los controles profesionales.</div>`);
 }
@@ -1564,7 +1757,7 @@ const NUBENTA_EXCEL_TARGETS={
  customers:{label:'Clientes',store:'customers',fields:[['name','Nombre / razón social',1,['cliente','nombre','razonsocial','empresa']],['email','Correo',0,['correo','email','mail']],['phone','Teléfono',0,['telefono','tel','contacto']]],numbers:[],unique:['name','email']},
  sales_orders:{label:'Pedidos de venta',store:'sales_orders',fields:[['number','N.º pedido',1,['pedido','numeropedido','numero','nro','referencia']],['date','Fecha',1,['fecha','fechapedido']],['customerName','Cliente',1,['cliente','nombrecliente','razonsocial']],['code','Código producto',1,['codigo','sku','codigoproducto']],['productName','Producto',1,['producto','descripcion','nombreproducto']],['qty','Cantidad',1,['cantidad','unidades']],['price','Precio unitario',1,['precio','preciounitario','valorunitario']],['total','Total',0,['total','importe','subtotal']],['status','Estado',0,['estado','entrega']],['paymentStatus','Estado de cobro',0,['cobro','estadocobro','pagado']]],numbers:['qty','price','total'],unique:['number']},
  journal:{label:'Libro Diario',store:'journal',fields:[['date','Fecha',1,['fecha','fechacomprobante']],['num','N.º asiento',1,['asiento','numeroasiento','numero','nro']],['account','Cuenta contable',1,['cuenta','cuentacontable','codigo cuenta']],['desc','Descripción',1,['descripcion','concepto','detalle']],['debe','Debe',0,['debe','debit']],['haber','Haber',0,['haber','credit']]],numbers:['debe','haber'],unique:['date','num','account','desc','debe','haber']},
- supplier_invoices:{label:'Facturas recibidas',store:'supplier_invoices',fields:[['issuedAt','Fecha de emisión',1,['fecha','fechaemision','fecha de emision','fecha comprobante']],['invoiceType','Tipo de comprobante',1,['tipo','tipocomprobante','tipocomprobanteletra','letra comprobante']],['pointOfSale','Punto de venta',1,['puntodeventa','punto de venta','ptovta','pto vta']],['invoiceNumber','Número de comprobante',1,['numerocomprobante','nrocomprobante','numero','nro','comprobante numero']],['issuerCuit','CUIT del emisor',1,['cuitemisor','cuitproveedor','cuit emisor','cuit']],['supplierName','Proveedor / emisor',1,['denominacion','razonsocial','proveedor','emisor','nombreproveedor']],['netAmount','Neto gravado',0,['neto','netogravado','importe neto','neto gravado']],['vatAmount','IVA',0,['iva','creditofiscal','impuestoiva']],['otherTaxes','Otros tributos',0,['otrostributos','tributos','impuestosinternos','percepciones']],['totalAmount','Importe total',1,['importetotal','total','totalcomprobante','importe']],['currencyCode','Moneda',0,['moneda','divisa','codigomoneda']],['receiverCuit','CUIT receptor',0,['cuitreceptor','cuitcliente','cuit destinatario']],['cae','CAE / CAEA',0,['cae','caea','codigoautorizacion']],['caeDueDate','Vencimiento CAE',0,['vencimientocae','fechavencimiento cae','vto cae']]],numbers:['pointOfSale','netAmount','vatAmount','otherTaxes','totalAmount'],unique:['issuerCuit','invoiceType','pointOfSale','invoiceNumber']},
+ supplier_invoices:{label:'Facturas recibidas',store:'supplier_invoices',fields:[['issuedAt','Fecha de emisión',1,['fecha','fechaemision','fecha de emision','fecha comprobante']],['invoiceType','Tipo de comprobante',1,['tipo','tipocomprobante','tipocomprobanteletra','letra comprobante']],['pointOfSale','Punto de venta',1,['puntodeventa','punto de venta','ptovta','pto vta']],['invoiceNumber','Número de comprobante',1,['numerocomprobante','nrocomprobante','numero','nro','comprobante numero']],['issuerCuit','CUIT del emisor',1,['cuitemisor','cuitproveedor','cuit emisor','cuit']],['supplierName','Proveedor / emisor',1,['denominacion','razonsocial','proveedor','emisor','nombreproveedor']],['lineDescription','Detalle / concepto de la factura',0,['detalle','descripcion','concepto','observacion','producto','servicio']],['managementCategory','Categoría de gestión',0,['categoria','rubro','clasificacion']],['netAmount','Neto gravado',0,['neto','netogravado','importe neto','neto gravado']],['vatAmount','IVA',0,['iva','creditofiscal','impuestoiva']],['otherTaxes','Otros tributos',0,['otrostributos','tributos','impuestosinternos','percepciones']],['totalAmount','Importe total',1,['importetotal','total','totalcomprobante','importe']],['currencyCode','Moneda',0,['moneda','divisa','codigomoneda']],['receiverCuit','CUIT receptor',0,['cuitreceptor','cuitcliente','cuit destinatario']],['cae','CAE / CAEA',0,['cae','caea','codigoautorizacion']],['caeDueDate','Vencimiento CAE',0,['vencimientocae','fechavencimiento cae','vto cae']]],numbers:['pointOfSale','netAmount','vatAmount','otherTaxes','totalAmount'],unique:['issuerCuit','invoiceType','pointOfSale','invoiceNumber']},
  operating_expenses:{label:'Gastos y consumos operativos',store:'operating_expenses',fields:[['date','Fecha',1,['fecha','fechacomprobante','fechaoperacion','periodo']],['category','Rubro / categoría',0,['categoria','rubro','area','centrodecosto','tipo gasto']],['description','Detalle del gasto',1,['detalle','descripcion','concepto','observacion','motivo']],['supplierName','Proveedor / comercio',0,['proveedor','comercio','razonsocial','establecimiento']],['documentNumber','Comprobante',0,['comprobante','factura','ticket','nrodocumento','documento']],['amount','Importe',1,['importe','monto','total','gastado','valor']],['currency','Moneda',0,['moneda','divisa']],['paymentMethod','Medio de pago',0,['mediodepago','formadepago','pagado']],['notes','Observaciones',0,['observaciones','notas','comentario']]],numbers:['amount'],unique:['date','documentNumber','description','amount']},
  maintenance_records:{label:'Mantenimiento y reparaciones',store:'maintenance_records',fields:[['date','Fecha',1,['fecha','fechatrabajo','fechaorden','periodo']],['asset','Equipo / activo',0,['equipo','maquina','maquinaria','activo','bien']],['supplierName','Proveedor / técnico',0,['proveedor','tecnico','taller','prestador']],['description','Trabajo realizado',1,['trabajo','descripcion','detalle','tarea','concepto','reparacion']],['category','Tipo de mantenimiento',0,['tipo','categoria','preventivo','correctivo']],['amount','Costo / importe',1,['costo','importe','monto','total','valor']],['status','Estado',0,['estado','situacion']],['reference','Orden / comprobante',0,['orden','ordenservicio','comprobante','referencia','factura']],['notes','Observaciones',0,['observaciones','notas','comentario']]],numbers:['amount'],unique:['date','asset','description','amount']},
  reimbursements:{label:'Reintegros y rendiciones',store:'reimbursements',fields:[['date','Fecha',1,['fecha','fechacomprobante','fechasolicitud','periodo']],['person','Persona solicitante',1,['empleado','solicitante','persona','colaborador','responsable','nombreempleado']],['concept','Concepto / motivo',1,['concepto','motivo','detalle','descripcion','gasto']],['amount','Importe a reintegrar',1,['importe','monto','total','reintegro','valor']],['currency','Moneda',0,['moneda','divisa']],['reference','Comprobante / referencia',0,['comprobante','ticket','factura','referencia','documento']],['status','Estado',0,['estado','situacion','aprobacion','aprobado']],['costCenter','Centro de costo',0,['centrodecosto','sector','area','sucursal']],['notes','Observaciones',0,['observaciones','notas','comentario']]],numbers:['amount'],unique:['date','person','concept','amount']},
@@ -1607,7 +1800,7 @@ function excelSuggestMapping(headers,fields){const normalized=headers.map(excelN
 function excelRenderMapping(){const state=NUBENTA_EXCEL_STATE,target=NUBENTA_EXCEL_TARGETS[state.target];if(!target)return;state.mapping=state.mapping&&Object.keys(state.mapping).length?state.mapping:excelSuggestMapping(state.headers,target.fields);$('#excelMapping').innerHTML=target.fields.map(([key,label,required])=>`<div class="field"><label for="excelMap_${key}">${esc(label)} ${required?'<span class="excel-required">Obligatorio</span>':'<span class="muted">Opcional</span>'}</label><select id="excelMap_${key}" data-excel-map="${key}"><option value="">No importar este campo</option>${state.headers.map(h=>`<option value="${esc(h)}" ${state.mapping[key]===h?'selected':''}>${esc(h)}</option>`).join('')}</select></div>`).join('');document.querySelectorAll('[data-excel-map]').forEach(el=>el.addEventListener('change',()=>{state.mapping[el.dataset.excelMap]=el.value}))}
 function excelLoadSheet(name){const state=NUBENTA_EXCEL_STATE,ws=state.workbook?.Sheets[name];if(!ws||!window.XLSX)return;const matrix=window.XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});const nonEmpty=matrix.filter(r=>r.some(v=>String(v??'').trim()!==''));state.headers=(nonEmpty[0]||[]).map((h,i)=>String(h||`Columna ${i+1}`).trim());state.rows=nonEmpty.slice(1).filter(r=>r.some(v=>String(v??'').trim()!==''));state.sheetName=name;state.mapping={};excelRenderMapping();$('#excelFileLabel').textContent=`${state.fileName} · ${name} · ${state.rows.length} filas`;$('#excelValidationArea').innerHTML='';$('#excelWorkbookArea').classList.remove('hidden')}
 async function excelReadFile(file){if(!file)return;if(!window.XLSX){toast('No se pudo cargar el lector Excel. Revisá la conexión a Internet y recargá NUBENTA.');return}try{const buffer=await file.arrayBuffer();const wb=window.XLSX.read(buffer,{type:'array',cellDates:true});if(!wb.SheetNames.length)throw new Error('El archivo no contiene hojas legibles.');NUBENTA_EXCEL_STATE={...NUBENTA_EXCEL_STATE,workbook:wb,fileName:file.name,sourceFile:file,sheetName:wb.SheetNames[0],headers:[],rows:[],mapping:{},validation:[],validRows:[],duplicates:[],invalid:[]};const sheet=$('#excelSheet');sheet.innerHTML=wb.SheetNames.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');sheet.disabled=false;excelLoadSheet(wb.SheetNames[0]);toast('Archivo leído. Revisá el mapeo de columnas antes de continuar.')}catch(error){toast('No se pudo leer el archivo: '+error.message)}}
-function excelBuildRecord(raw,target,state){const obj={};for(const [key,label,required] of target.fields){const header=state.mapping[key];let value=header?raw[state.headers.indexOf(header)]:' ';if(target.numbers.includes(key)){const parsed=excelParseNumber(value);obj[key]=parsed===null?0:parsed}else if(['date','startDate','expected','expectedDate','issuedAt','dueDate','caeDueDate'].includes(key)){obj[key]=excelParseDate(value)}else obj[key]=String(value??'').trim()}if(target.store==='supplier_invoices'){obj.issuerCuit=String(obj.issuerCuit||'').replace(/\\D/g,'');obj.receiverCuit=String(obj.receiverCuit||'').replace(/\\D/g,'');obj.invoiceNumber=String(obj.invoiceNumber||'').replace(/\\D/g,'').padStart(8,'0');obj.currencyCode=String(obj.currencyCode||'ARS').toUpperCase()}if(target.store==='suppliers'||target.store==='customers'){obj.id=(target.store==='suppliers'?'sup_import_':'cus_import_')+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(target.store==='purchase_orders'){obj.total=obj.total||Number(obj.qty||0)*Number(obj.cost||0);obj.id='po_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.supplierId=(get('suppliers',[]).find(x=>String(x.name||'').trim().toLowerCase()===String(obj.supplierName||'').trim().toLowerCase())||{}).id||null;obj.status=obj.status||'Pendiente de recepción';obj.paymentStatus=obj.paymentStatus||'Pendiente';obj.productName=obj.name}if(target.store==='sales_orders'){obj.total=obj.total||Number(obj.qty||0)*Number(obj.price||0);obj.id='so_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.customerId=(get('customers',[]).find(x=>String(x.name||'').trim().toLowerCase()===String(obj.customerName||'').trim().toLowerCase())||{}).id||null;obj.status=obj.status||'Pedido';obj.paymentStatus=obj.paymentStatus||'Pendiente'}if(target.store==='hr_employees'){obj.id='emp_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.type=obj.type||'Tiempo completo';obj.status=obj.status||'Activo'}if(target.store==='fixed_assets'){obj.id='fa_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.status=obj.status||'En uso'}if(target.store==='bank'){obj.origin=obj.origin||'Banco';obj.done=String(obj.done).toLowerCase()==='true'||String(obj.done).toLowerCase()==='si'}if(target.store==='production_orders'){const material=get('stock',[]).find(x=>String(x.code)===String(obj.materialCode));obj.id='prd_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.number='OF-IMP-'+Date.now();obj.materialName=material?.name||'';obj.materialQtyPerUnit=Number(obj.materialQtyPerUnit||0);obj.laborCostPerUnit=Number(obj.laborCostPerUnit||0);obj.otherCostPerUnit=Number(obj.otherCostPerUnit||0);obj.unitCost=Number(obj.unitCost||((Number(material?.cost||0)*obj.materialQtyPerUnit)+obj.laborCostPerUnit+obj.otherCostPerUnit));obj.status=obj.status||'Planificada'}if(target.store==='shipments'){obj.id='ship_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.status=obj.status||'Preparación'}if(target.store==='budgets'){obj.id='bud_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(target.store==='warehouses'){obj.id='wh_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(target.store==='foreign_trade'){obj.id='ft_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(['operating_expenses','maintenance_records','reimbursements'].includes(target.store)){obj.id=target.store+'_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.currency=obj.currency||'ARS';if(target.store==='maintenance_records')obj.status=obj.status||'Pendiente';if(target.store==='reimbursements')obj.status=obj.status||'Pendiente de revisión'}if(target.store==='supplier_invoices'){const companyProfile=get('company_profile',{}),activeCompany=window.NUBENTA_ACTIVE_COMPANY||{};obj.id='inv_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.receiverCuit=obj.receiverCuit||companyProfile.cuit||activeCompany.tax_id||activeCompany.cuit||'';obj.currencyCode=obj.currencyCode||'ARS';obj.status='pending_review';obj.statusLabel='Pendiente de revisión';obj.sourceChannel='spreadsheet_import';obj.sourceFile=state.fileName;obj.receivedAt=new Date().toISOString();obj.totalAmount=Number(obj.totalAmount||0)}return obj}
+function excelBuildRecord(raw,target,state){const obj={};for(const [key,label,required] of target.fields){const header=state.mapping[key];let value=header?raw[state.headers.indexOf(header)]:' ';if(target.numbers.includes(key)){const parsed=excelParseNumber(value);obj[key]=parsed===null?0:parsed}else if(['date','startDate','expected','expectedDate','issuedAt','dueDate','caeDueDate'].includes(key)){obj[key]=excelParseDate(value)}else obj[key]=String(value??'').trim()}if(target.store==='supplier_invoices'){obj.issuerCuit=String(obj.issuerCuit||'').replace(/\\D/g,'');obj.receiverCuit=String(obj.receiverCuit||'').replace(/\\D/g,'');obj.invoiceNumber=String(obj.invoiceNumber||'').replace(/\\D/g,'').padStart(8,'0');obj.currencyCode=String(obj.currencyCode||'ARS').toUpperCase()}if(target.store==='suppliers'||target.store==='customers'){obj.id=(target.store==='suppliers'?'sup_import_':'cus_import_')+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(target.store==='purchase_orders'){obj.total=obj.total||Number(obj.qty||0)*Number(obj.cost||0);obj.id='po_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.supplierId=(get('suppliers',[]).find(x=>String(x.name||'').trim().toLowerCase()===String(obj.supplierName||'').trim().toLowerCase())||{}).id||null;obj.status=obj.status||'Pendiente de recepción';obj.paymentStatus=obj.paymentStatus||'Pendiente';obj.productName=obj.name}if(target.store==='sales_orders'){obj.total=obj.total||Number(obj.qty||0)*Number(obj.price||0);obj.id='so_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.customerId=(get('customers',[]).find(x=>String(x.name||'').trim().toLowerCase()===String(obj.customerName||'').trim().toLowerCase())||{}).id||null;obj.status=obj.status||'Pedido';obj.paymentStatus=obj.paymentStatus||'Pendiente'}if(target.store==='hr_employees'){obj.id='emp_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.type=obj.type||'Tiempo completo';obj.status=obj.status||'Activo'}if(target.store==='fixed_assets'){obj.id='fa_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.status=obj.status||'En uso'}if(target.store==='bank'){obj.origin=obj.origin||'Banco';obj.done=String(obj.done).toLowerCase()==='true'||String(obj.done).toLowerCase()==='si'}if(target.store==='production_orders'){const material=get('stock',[]).find(x=>String(x.code)===String(obj.materialCode));obj.id='prd_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.number='OF-IMP-'+Date.now();obj.materialName=material?.name||'';obj.materialQtyPerUnit=Number(obj.materialQtyPerUnit||0);obj.laborCostPerUnit=Number(obj.laborCostPerUnit||0);obj.otherCostPerUnit=Number(obj.otherCostPerUnit||0);obj.unitCost=Number(obj.unitCost||((Number(material?.cost||0)*obj.materialQtyPerUnit)+obj.laborCostPerUnit+obj.otherCostPerUnit));obj.status=obj.status||'Planificada'}if(target.store==='shipments'){obj.id='ship_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.status=obj.status||'Preparación'}if(target.store==='budgets'){obj.id='bud_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(target.store==='warehouses'){obj.id='wh_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(target.store==='foreign_trade'){obj.id='ft_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}if(['operating_expenses','maintenance_records','reimbursements'].includes(target.store)){obj.id=target.store+'_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.currency=obj.currency||'ARS';if(target.store==='maintenance_records')obj.status=obj.status||'Pendiente';if(target.store==='reimbursements')obj.status=obj.status||'Pendiente de revisión'}if(target.store==='supplier_invoices'){const companyProfile=get('company_profile',{}),activeCompany=window.NUBENTA_ACTIVE_COMPANY||{};obj.id='inv_import_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);obj.receiverCuit=obj.receiverCuit||companyProfile.cuit||activeCompany.tax_id||activeCompany.cuit||'';obj.currencyCode=obj.currencyCode||'ARS';obj.status='pending_review';obj.statusLabel='Pendiente de revisión';obj.sourceChannel='spreadsheet_import';obj.sourceFile=state.fileName;obj.receivedAt=new Date().toISOString();obj.totalAmount=Number(obj.totalAmount||0);const sector=currentInvoiceSector(),suggestion=classifySupplierInvoice(obj,sector);obj.suggestedCategory=suggestion.category;obj.managementCategory=obj.managementCategory||suggestion.category;obj.classificationScore=suggestion.score;obj.classificationReason=suggestion.reason;obj.classificationSector=sector;obj.classificationSource=mapping.managementCategory?'file':'sector_suggestion'}return obj}
 function excelIdentity(record,keys){return keys.map(k=>String(record[k]??'').trim().toLowerCase()).join('|')}
 function excelValidateRows(){const state=NUBENTA_EXCEL_STATE,target=NUBENTA_EXCEL_TARGETS[state.target],mapping=state.mapping,existing=get(target.store,[]),keys=target.unique;const seen=new Set(existing.map(r=>excelIdentity(r,keys)));const valid=[],duplicates=[],invalid=[];if(state.target==='supplier_invoices'){const cp=get('company_profile',{}),company=window.NUBENTA_ACTIVE_COMPANY||{},receiverCuit=String(cp.cuit||company.tax_id||company.cuit||'').replace(/\D/g,'');if(!nubentaValidCuit(receiverCuit)){state.validRows=[];state.duplicates=[];state.invalid=[];$('#excelValidationArea').innerHTML='<div class="hint" style="border-color:#d79a3d">Antes de importar facturas, configurá y validá el CUIT de la empresa receptora en Facturas recibidas. No se asociarán comprobantes a una empresa sin CUIT verificado.</div>';return}}state.rows.forEach((raw,index)=>{const record=excelBuildRecord(raw,target,state),errors=[];for(const [key,label,required] of target.fields){if(required&&(!mapping[key]||String(record[key]??'').trim()===''))errors.push(`Falta ${label}`);if(target.numbers.includes(key)&&mapping[key]){const rawValue=raw[state.headers.indexOf(mapping[key])];if(String(rawValue??'').trim()!==''&&excelParseNumber(rawValue)===null)errors.push(`${label} no es numérico`);if(required&&String(rawValue??'').trim()==='')errors.push(`Falta ${label}`)}if(['date','startDate','expected','expectedDate','issuedAt','dueDate','caeDueDate'].includes(key)&&mapping[key]&&String(raw[state.headers.indexOf(mapping[key])]??'').trim()!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(String(record[key]||'')))errors.push(`${label} no es una fecha válida`)}if(state.target==='journal'&&Number(record.debe||0)<=0&&Number(record.haber||0)<=0)errors.push('La línea necesita un importe en Debe o Haber');if(state.target==='journal'&&Number(record.debe||0)>0&&Number(record.haber||0)>0)errors.push('Una línea no puede tener Debe y Haber simultáneamente');if(state.target==='stock'&&(record.qty<0||record.cost<0))errors.push('Cantidad y costo no pueden ser negativos');if(state.target==='production_orders'&&(!get('stock',[]).some(x=>String(x.code)===String(record.materialCode))))errors.push('El código del insumo no existe en el inventario de esta empresa');if(state.target==='foreign_trade'&&record.rate<=0)errors.push('El tipo de cambio debe ser mayor que cero');if(state.target==='purchase_orders'||state.target==='sales_orders'){if(record.qty<=0)errors.push('La cantidad debe ser mayor que cero');if((record.cost??record.price)<=0)errors.push('El precio/costo unitario debe ser mayor que cero')}if(state.target==='purchase_orders'&&!get('suppliers',[]).some(x=>String(x.name||'').trim().toLowerCase()===String(record.supplierName||'').trim().toLowerCase()))errors.push('El proveedor no está registrado: importalo o crealo antes de cargar el pedido');if(state.target==='sales_orders'){if(!get('customers',[]).some(x=>String(x.name||'').trim().toLowerCase()===String(record.customerName||'').trim().toLowerCase()))errors.push('El cliente no está registrado: importalo o crealo antes de cargar el pedido');if(!get('stock',[]).some(x=>String(x.code)===String(record.code)))errors.push('El producto no existe en el inventario de esta empresa')}
  if(state.target==='supplier_invoices'){if(!nubentaValidCuit(record.issuerCuit))errors.push('El CUIT del emisor no es válido');const configured=String((get('company_profile',{}).cuit||(window.NUBENTA_ACTIVE_COMPANY||{}).tax_id||(window.NUBENTA_ACTIVE_COMPANY||{}).cuit||'')).replace(/\D/g,'');if(record.receiverCuit&&String(record.receiverCuit).replace(/\D/g,'')!==configured)errors.push('El CUIT receptor del archivo no coincide con la empresa activa');record.receiverCuit=configured;if(Number(record.pointOfSale)<0||!Number.isInteger(Number(record.pointOfSale)))errors.push('El punto de venta debe ser un número entero no negativo');if(!String(record.invoiceNumber||'').trim())errors.push('Falta el número de comprobante');if(!Number.isFinite(Number(record.totalAmount)))errors.push('El importe total no es válido')}const identity=excelIdentity(record,keys);if(!errors.length&&seen.has(identity)){duplicates.push({row:(state.sourceRowNumbers?.[index]??(index+(Number(state.headerRowIndex)||1)+1)),record});return}if(errors.length){invalid.push({row:(state.sourceRowNumbers?.[index]??(index+(Number(state.headerRowIndex)||1)+1)),errors});return}seen.add(identity);record._excelSourceRow=(state.sourceRowNumbers?.[index]??(index+(Number(state.headerRowIndex)||1)+1));valid.push(record)});
