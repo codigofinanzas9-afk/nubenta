@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#09263b">
+  <title>Verificando acceso · NUBENTA</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071a2b;--panel:#0d2940;--line:#24465d;--text:#edf7fb;--muted:#a7bdc9;--accent:#31c6a0;--danger:#ffb5bd}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#123b52 0,transparent 38%),linear-gradient(145deg,#061625,#0b2438 65%,#092f3a);font:15px/1.55 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
+    main{width:min(100%,490px);padding:36px;border:1px solid var(--line);border-radius:22px;background:rgba(13,41,64,.94);box-shadow:0 24px 80px #0006}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-weight:800;letter-spacing:.13em}
+    .symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#123d50;color:var(--accent);font-size:23px}
+    h1{font-size:24px;line-height:1.2;margin:0 0 10px}
+    p{margin:0;color:var(--muted)}
+    .status{display:flex;align-items:center;gap:12px;margin-top:24px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#081f31}
+    .spinner{width:19px;height:19px;border:2px solid #426477;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+    .error{color:var(--danger)}
+    a{display:inline-block;margin-top:20px;color:#79e4c5;text-decoration:none;font-weight:700}
+    a:hover{text-decoration:underline}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+    @media(max-width:540px){main{padding:26px 22px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="symbol">N</span><span>NUBENTA</span></div>
+    <h1 id="title">Verificando tu acceso</h1>
+    <p id="description">Estamos validando el enlace de forma segura. No cierres esta página.</p>
+    <div class="status" role="status" aria-live="polite">
+      <span class="spinner" id="spinner" aria-hidden="true"></span>
+      <span id="statusText">Conectando con NUBENTA…</span>
+    </div>
+    <a id="backLink" href="./app.html" hidden>Volver a NUBENTA</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script>
+  (async function () {
+    "use strict";
+    var title = document.getElementById("title");
+    var description = document.getElementById("description");
+    var statusText = document.getElementById("statusText");
+    var spinner = document.getElementById("spinner");
+    var backLink = document.getElementById("backLink");
+
+    function showError(message) {
+      title.textContent = "No pudimos validar el enlace";
+      description.textContent = message;
+      statusText.textContent = "Revisá el enlace o solicitá uno nuevo desde el acceso.";
+      statusText.className = "error";
+      spinner.hidden = true;
+      backLink.hidden = false;
+    }
+
+    try {
+      var config = window.NUBENTA_SUPABASE_CONFIG;
+      if (!window.supabase || typeof window.supabase.createClient !== "function") {
+        throw new Error("No se pudo cargar el servicio de autenticación. Revisá tu conexión e intentá nuevamente.");
+      }
+      if (!config || !config.url || !config.anonKey) {
+        throw new Error("La configuración segura de NUBENTA está incompleta.");
+      }
+
+      var client = window.supabase.createClient(config.url, config.anonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce"
+        }
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var tokenHash = params.get("token_hash");
+      var type = params.get("type");
+
+      if (tokenHash) {
+        // Retira el token de la barra de direcciones antes de validarlo.
+        window.history.replaceState({}, document.title, window.location.pathname);
+        if (type !== "email" && type !== "recovery") {
+          throw new Error("El tipo de enlace no es válido para esta operación.");
+        }
+
+        var verified = await client.auth.verifyOtp({ token_hash: tokenHash, type: type });
+        if (verified.error) throw verified.error;
+
+        var session = verified.data && verified.data.session;
+        if (!session) {
+          var current = await client.auth.getSession();
+          if (current.error) throw current.error;
+          session = current.data && current.data.session;
+        }
+        if (!session || !session.user) {
+          throw new Error("El enlace se validó, pero no se pudo abrir una sesión. Solicitá un nuevo enlace.");
+        }
+
+        if (type === "recovery") {
+          window.localStorage.setItem("nubenta_auth_recovery_pending_v1", "1");
+        }
+      } else {
+        // Compatibilidad con redirectos antiguos que vuelven con ?code=...
+        var restored = await client.auth.getSession();
+        if (restored.error) throw restored.error;
+        if (!restored.data || !restored.data.session) {
+          throw new Error("El enlace está vencido, fue utilizado o no corresponde a esta aplicación. Solicitá uno nuevo.");
+        }
+      }
+
+      title.textContent = type === "recovery" ? "Enlace validado" : "Correo confirmado";
+      description.textContent = type === "recovery"
+        ? "Tu identidad fue validada. Ahora vas a poder elegir una nueva contraseña."
+        : "Tu correo quedó confirmado. Estamos abriendo tu espacio de trabajo.";
+      statusText.textContent = "Acceso validado. Abriendo NUBENTA…";
+      window.location.replace(new URL("./app.html", window.location.href).toString());
+    } catch (error) {
+      console.error("NUBENTA auth callback:", error && error.message ? error.message : "callback error");
+      showError(error && error.message ? error.message : "Ocurrió un error al validar el enlace.");
+    }
+  })();
+  </script>
+</body>
+</html>
