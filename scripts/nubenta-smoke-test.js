@@ -88,7 +88,7 @@ check("sin CUIT válido, el alta real permanece deshabilitada", () => {
 });
 
 check("el guardado real valida el CUIT receptor antes de persistir", () => {
-  const start = app.indexOf("async function saveReceivedInvoice()");
+  const start = app.indexOf("async function saveReceivedInvoice(");
   const end = app.indexOf("\nfunction ", start + 20);
   assert.ok(start >= 0 && end > start);
   const source = app.slice(start, end);
