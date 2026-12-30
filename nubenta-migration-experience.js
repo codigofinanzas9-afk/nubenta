@@ -18,7 +18,7 @@
   return "";
  }
  function detectTarget(headers,sheetName){
-  const normalized=headers.map(norm),joined=normalized.join(" "),sheetKey=semanticSheetTarget(sheetName);
+  const normalized=headers.map(norm),joined=normalized.join(" "),rawSheetKey=semanticSheetTarget(sheetName),hasCustomerContext=/(^| )(cliente|clientes|consumidor|comprador|cuitcliente|nombrecliente|facturaventa)( |$)/.test(joined),sheetKey=rawSheetKey==="operating_expenses"&&hasCustomerContext?"":rawSheetKey;
   const signatures={
    suppliers:["proveedor","proveedores","razonsocialproveedor","codigoproveedor","cuitproveedor","cuentacorrienteproveedor"],
    customers:["cliente","clientes","codigocliente","cuitcliente","cuentacorrientecliente","limitecredito"],
