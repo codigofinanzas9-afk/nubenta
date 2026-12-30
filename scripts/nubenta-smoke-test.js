@@ -41,13 +41,31 @@ check("la portada enlaza las tarjetas y los públicos a páginas de solución re
   assert.doesNotMatch(home, /href="#\'+slug\(x\.title\)\+'"/, "No deben quedar anclas sin destino en las tarjetas.");
 });
 
-check("las páginas de solución usan rutas compatibles con GitHub Pages y el dominio propio", () => {
+check("las páginas de solución redirigen a la vista compartida correcta", () => {
+  const expectedRoutes = {
+    "activos-fijos-y-presupuestos.html": "activos-y-presupuestos",
+    "activos-y-presupuestos.html": "activos-fijos-y-presupuestos.html",
+    "compras-y-proveedores.html": "compras-y-proveedores",
+    "erp-integral.html": "erp-integral",
+    "excel-inteligente.html": "excel-inteligente",
+    "finanzas-y-contabilidad.html": "finanzas-y-contabilidad",
+    "google-drive.html": "google-drive",
+    "impuestos-arca.html": "impuestos-arca",
+    "inventarios-y-logistica.html": "inventarios-y-logistica",
+    "nubenta-estudios.html": "nubenta-estudios",
+    "nubenta-ia.html": "nubenta-ia",
+    "produccion.html": "produccion",
+    "recursos-humanos.html": "recursos-humanos",
+    "ventas-y-crm.html": "ventas-y-crm"
+  };
   for (const name of solutionPages) {
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.match(source, /<base href="\.\.\/">/);
-    assert.doesNotMatch(source, /(?:href|location\.href)\s*=\s*["']\/soluciones\//, name + " contiene rutas absolutas incompatibles.");
-    assert.doesNotMatch(source, /location\.href\s*=\s*['"]\/['"]/, name + " contiene un retorno a la raíz del dominio.");
-    assert.ok(source.includes('href="./soluciones/'), name + " no contiene navegación relativa entre soluciones.");
+    assert.match(source, /<meta name="robots" content="noindex">/);
+    assert.match(source, /window\.location\.replace\("\.\.\/index\.html#/);
+    assert.ok(source.includes("../index.html#"), name + " no redirige a la vista compartida.");
+    assert.ok(expectedRoutes[name], "Falta definir la ruta de " + name);
+    assert.ok(source.includes("../index.html#" + expectedRoutes[name]), name + " redirige a una sección incorrecta.");
+    assert.ok(source.length < 1500, name + " todavía duplica la aplicación completa.");
   }
 });
 
