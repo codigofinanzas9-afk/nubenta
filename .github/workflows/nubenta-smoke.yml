@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "app.html"
+      - "auth-gate.js"
       - "scripts/nubenta-smoke-test.js"
       - ".github/workflows/nubenta-smoke.yml"
   pull_request:
     paths:
       - "app.html"
+      - "auth-gate.js"
       - "scripts/nubenta-smoke-test.js"
       - ".github/workflows/nubenta-smoke.yml"
   workflow_dispatch:
