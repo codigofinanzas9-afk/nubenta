@@ -1547,11 +1547,31 @@ const NUBENTA_SECTOR_MODULES={
  technology_software:[20,19,30],real_estate:[19,20,23],financial_services:[19,20,0],
  personal_services:[19,20,12],other:[0,1,10]
 };
+const NUBENTA_SECTOR_CONTROLS={
+ commerce_retail:[['Ventas por producto','Unidades, precios, descuentos y devoluciones.','Diario'],['Existencias y reposición','Stock disponible, productos de baja rotación y faltantes.','Semanal'],['Compras y proveedores','Facturas pendientes, vencimientos y diferencias de recepción.','Semanal']],
+ commerce_wholesale:[['Ventas y cuentas de clientes','Volumen vendido, condiciones comerciales y saldos pendientes.','Diario'],['Stock por depósito','Existencias, transferencias y quiebres de stock.','Semanal'],['Margen por producto','Costo de compra, descuentos y margen estimado.','Mensual']],
+ ecommerce:[['Pedidos y cobros','Pedidos confirmados, cancelaciones y liquidaciones de medios de pago.','Diario'],['Stock y devoluciones','Disponibilidad, devoluciones y productos dañados.','Semanal'],['Costos de canal','Comisiones de plataformas, envíos y publicidad.','Mensual']],
+ gastronomy:[['Ventas y caja','Ventas por turno, medios de cobro y diferencias de caja.','Diario'],['Insumos y mermas','Compras, consumo, vencimientos y desperdicio.','Diario'],['Costo de platos','Costo estimado de recetas frente a precios de venta.','Mensual']],
+ manufacturing:[['Órdenes de producción','Unidades planificadas, terminadas y pendientes.','Por orden'],['Materiales y desperdicio','Consumos reales, mermas y diferencias de inventario.','Por orden'],['Costo de fabricación','Materiales, mano de obra y costos indirectos registrados.','Mensual']],
+ construction:[['Avance por obra','Hitos, presupuesto, avance físico y gastos acumulados.','Semanal'],['Materiales y equipos','Entregas, consumos, faltantes y uso de maquinaria.','Semanal'],['Contratistas y pagos','Certificados, anticipos, facturas y saldos pendientes.','Por certificado']],
+ transport_logistics:[['Combustible y mantenimiento','Consumo por unidad, kilometraje y servicios realizados.','Semanal'],['Viajes y entregas','Servicios realizados, demoras, incidencias y costos asociados.','Diario'],['Cobros y gastos','Facturación de viajes, peajes, viáticos y saldos.','Semanal']],
+ agriculture:[['Campañas y lotes','Superficie trabajada, tareas realizadas e insumos aplicados.','Por campaña'],['Rendimiento y cosecha','Producción obtenida y comparación con estimaciones propias.','Por cosecha'],['Maquinaria e insumos','Existencias, mantenimiento y costos de utilización.','Mensual']],
+ health:[['Prestaciones y turnos','Servicios realizados, cancelaciones y producción por profesional.','Diario'],['Insumos y equipamiento','Consumos, vencimientos, reposición y mantenimiento.','Semanal'],['Liquidaciones y cobros','Prestaciones facturadas, pagos recibidos y saldos.','Mensual']],
+ education:[['Matrículas y cuotas','Alumnos activos, cuotas emitidas y servicios contratados.','Mensual'],['Cobranzas pendientes','Cuotas vencidas, acuerdos y pagos recibidos.','Semanal'],['Costos de personal','Horas, novedades informadas y costos asociados.','Mensual']],
+ hospitality_tourism:[['Reservas y ocupación','Reservas, cancelaciones, ocupación y tarifa promedio.','Diario'],['Compras y consumos','Insumos, lavandería, limpieza y reposición.','Semanal'],['Canales y comisiones','Liquidaciones de plataformas y comisiones comerciales.','Mensual']],
+ professional_services:[['Proyectos y horas','Horas trabajadas, entregables y tareas pendientes por cliente.','Semanal'],['Facturación y cobranzas','Servicios prestados, facturas emitidas y saldos por cliente.','Semanal'],['Costos recurrentes','Honorarios externos, licencias y gastos de operación.','Mensual']],
+ technology_software:[['Suscripciones y renovaciones','Clientes activos, renovaciones, bajas y períodos de servicio.','Semanal'],['Proyectos y soporte','Horas, tareas, incidencias y entregas comprometidas.','Semanal'],['Infraestructura y licencias','Consumo de nube, herramientas y costos por servicio.','Mensual']],
+ real_estate:[['Alquileres y contratos','Vencimientos, renovaciones, ajustes pactados y garantías.','Mensual'],['Cobranzas y mora','Importes cobrados, saldos pendientes y seguimiento.','Semanal'],['Gastos por propiedad','Expensas, mantenimiento, impuestos y servicios informados.','Mensual']],
+ financial_services:[['Cartera y vencimientos','Operaciones, cuotas y vencimientos registrados.','Diario'],['Cobros y comisiones','Importes cobrados, comisiones y saldos por conciliar.','Semanal'],['Documentación y controles','Legajos, respaldos y revisiones internas pendientes.','Mensual']],
+ personal_services:[['Turnos y servicios','Agenda, servicios prestados y ausencias.','Diario'],['Insumos y materiales','Consumo por servicio, reposición y faltantes.','Semanal'],['Ingresos y gastos','Cobros por medio de pago y gastos operativos.','Semanal']],
+ other:[['Ingresos y actividad','Ventas, servicios prestados y evolución de ingresos.','Semanal'],['Gastos y vencimientos','Facturas, pagos pendientes y gastos recurrentes.','Semanal'],['Caja y bancos','Saldos, movimientos y diferencias a conciliar.','Semanal']]
+};
 function renderSectorRecommendations(){
  const sector=currentInvoiceSector();
  if(!sector)return '';
  const definition=NUBENTA_INVOICE_SECTORS.find(item=>item.value===sector);
  const selected=NUBENTA_SECTOR_MODULES[sector]||NUBENTA_SECTOR_MODULES.other;
+ const controls=NUBENTA_SECTOR_CONTROLS[sector]||NUBENTA_SECTOR_CONTROLS.other;
  const reasons={
   commerce_retail:['Seguimiento de compras y proveedores','Control de existencias y reposición','Orden de facturas de proveedores'],
   commerce_wholesale:['Gestión de compras y proveedores','Stock, depósitos y movimientos','Distribución y logística'],
@@ -1575,7 +1595,9 @@ function renderSectorRecommendations(){
  return `<section class="home-panel" style="margin:0 0 18px;padding:20px;border:1px solid var(--line,#dce5ee)">
   <div class="home-panel-head"><div><span class="eyebrow">CONFIGURACIÓN POR ACTIVIDAD</span><h3>Herramientas recomendadas para ${esc(definition?.label||'tu actividad')}</h3><p class="home-panel-sub">Una guía inicial basada en tu rubro. Podés usar cualquier módulo de NUBENTA; estas sugerencias no activan procesos ni realizan registros.</p></div></div>
   <div class="home-onboarding-steps">${selected.slice(0,3).map((moduleIndex,i)=>{const item=modules[moduleIndex];return item?`<div class="home-task"><span class="home-task-mark">${i+1}</span><div><strong>${esc(item[0])}</strong><p>${esc(labels[i]||item[2])}</p></div><button class="btn secondary" type="button" data-module="${moduleIndex}">Abrir módulo</button></div>`:''}).join('')}</div>
-  <p class="muted small" style="margin:12px 0 0">Recomendaciones orientativas. La configuración contable, impositiva y operativa debe validarse con los datos y responsables de la empresa.</p>
+  <div style="margin-top:18px"><span class="eyebrow">CONTROLES DE GESTIÓN SUGERIDOS</span><h4 style="margin:6px 0 10px">Qué revisar en tu actividad</h4><div class="home-onboarding-steps">${controls.map((control,i)=>`<div class="home-task"><span class="home-task-mark">${i+1}</span><div><strong>${esc(control[0])}</strong><p>${esc(control[1])}</p></div><span class="badge">${esc(control[2])}</span></div>`).join('')}</div></div>
+  <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--surface-soft,rgba(120,140,160,.08))"><strong>Rutina de control sugerida</strong><p class="muted small" style="margin:5px 0 0">1. Reuní comprobantes y datos del período. 2. Compará lo registrado con la operación real. 3. Revisá diferencias y dejá constancia antes de cerrar el período.</p></div>
+  <p class="muted small" style="margin:12px 0 0">Frecuencias orientativas. Adaptalas al tamaño y circuito de tu empresa. Esta guía no registra operaciones ni determina obligaciones contables o fiscales.</p>
  </section>`;
 }
 function renderOnboardingGuide(){
