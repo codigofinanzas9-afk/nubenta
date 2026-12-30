@@ -1093,7 +1093,7 @@ async function saveReceivedInvoice(event){
  const otherTaxes=Number(value('invoiceOtherTaxes')||0),totalAmount=Number(value('invoiceTotalAmount')||0);
  const currencyCode=value('invoiceCurrency')||'ARS',cae=invoiceDigits(value('invoiceCae')),caeDueDate=value('invoiceCaeDueDate');
  const errors=[];
- if(!issuedAt||!/^\d{4}-\d{2}-\d{2}$/.test(issuedAt))errors.push('Fecha de emisión inválida');
+ if(!issuedAt||!/^\\d{4}-\\d{2}-\\d{2}$/.test(issuedAt))errors.push('Fecha de emisión inválida');
  if(!invoiceType)errors.push('Seleccioná el tipo de comprobante');
  if(!Number.isInteger(pointOfSale)||pointOfSale<1||pointOfSale>99999)errors.push('El punto de venta debe ser un entero entre 1 y 99.999');
  if(!invoiceNumber||Number(invoiceNumber)<=0)errors.push('Ingresá el número de comprobante');
@@ -1124,18 +1124,42 @@ async function saveReceivedInvoice(event){
  const sector=currentInvoiceSector(),suggestion=classifySupplierInvoice(invoice,sector);
  invoice.suggestedCategory=suggestion.category;invoice.managementCategory=suggestion.category;
  invoice.classificationScore=suggestion.score;invoice.classificationReason=suggestion.reason;
- invoice.classificationSector=sector;invoice.classificationSource='sector_suggestion';
+ invoice.classificationSector=sector;invoice.companySectorSnapshot=sector;invoice.classificationSource='sector_suggestion';
  const reconciliation=Math.abs((netAmount+vatAmount+otherTaxes)-totalAmount);
  if(reconciliation>1){invoice.status='needs_review';invoice.amountControlWarning='Neto + IVA + otros tributos no coincide con el total informado.'}
+
+ let databaseResult=null;
+ if(window.NUBENTA_PERSIST_INVOICE){
+  databaseResult=await window.NUBENTA_PERSIST_INVOICE(invoice);
+  if(databaseResult.duplicate){toast(databaseResult.message||'El comprobante ya existe en la base de datos.');return}
+  if(databaseResult.ok&&databaseResult.invoice){
+   Object.assign(invoice,databaseResult.invoice);
+   invoice._cloudStatus='synced';
+  }else{
+   invoice._cloudStatus='pending';
+   invoice._cloudError=databaseResult.message||'No se pudo sincronizar con la tabla de facturas.';
+  }
+ }
+
  const saved=set('supplier_invoices',[...rows,invoice]);
- if(!saved){toast('No se pudo guardar la factura. Revisá los permisos y la empresa activa.');return}
+ if(!saved){
+  if(databaseResult&&databaseResult.ok){
+   toast('La factura quedó guardada en la bandeja de Supabase, pero no se pudo actualizar el espacio de trabajo general.');
+  }else{
+   toast('No se pudo guardar la factura en el espacio de trabajo.');
+  }
+  renderModule();return;
+ }
  if(typeof waitNubentaCloudWrites==='function')await waitNubentaCloudWrites();
- if(window.NUBENTA_SYNC_ERROR){
-  toast('Factura guardada en este navegador, pero la sincronización en la nube falló. No la consideres disponible en otros dispositivos.');
- }else if(window.NUBENTA_SB&&window.NUBENTA_USER_ID&&identity.id){
-  toast('Factura registrada en la empresa activa y pendiente de revisión.');
+ if(databaseResult&&databaseResult.ok){
+  if(window.NUBENTA_SYNC_ERROR){
+   toast('Factura guardada en la bandeja de Supabase. La sincronización del espacio general informó un error; el comprobante sigue disponible en Facturas recibidas.');
+  }else{
+   toast('Factura registrada en la empresa activa y pendiente de revisión.');
+  }
  }else{
-  toast('Factura registrada en modo local de prueba. Todavía no está sincronizada con una cuenta multiempresa.');
+  const reason=databaseResult&&databaseResult.message?databaseResult.message:'La conexión con la tabla de facturas aún no está habilitada.';
+  toast('Factura guardada en este espacio, pero todavía no quedó sincronizada en la bandeja central: '+reason);
  }
  renderModule();
 }
@@ -1326,7 +1350,16 @@ async function saveInvoiceSector(){
   return {...invoice,suggestedCategory:result.category,managementCategory:result.category,classificationScore:result.score,classificationReason:result.reason,classificationSector:value,classificationSource:'sector_suggestion'};
  });
  set('supplier_invoices',rows);
- toast('Rubro guardado. Se actualizaron las sugerencias pendientes de clasificación.');
+  let invoiceSyncFailed=false;
+  if(typeof window.NUBENTA_UPDATE_INVOICE==='function'){
+   for(const invoice of rows){
+    if(invoice._dbId&&invoice.classificationSource==='sector_suggestion'){
+     const sync=await window.NUBENTA_UPDATE_INVOICE(invoice,{managementCategory:invoice.managementCategory});
+     if(!sync.ok)invoiceSyncFailed=true;
+    }
+   }
+  }
+ toast(invoiceSyncFailed?'Rubro actualizado, pero algunas categorías no pudieron sincronizarse con Supabase.':'Rubro guardado. Se actualizaron las sugerencias pendientes de clasificación.');
  renderModule();
 }
 function initReceivedInvoices(){
@@ -1335,16 +1368,28 @@ function initReceivedInvoices(){
  const intake=$('#receivedInvoiceForm');
  if(intake)intake.onsubmit=saveReceivedInvoice;
  document.querySelectorAll('[data-invoice-classify]').forEach(function(control){
-  control.onchange=function(){
+  control.onchange=async function(){
    const id=control.dataset.invoiceClassify,rows=get('supplier_invoices',[]);
+   const invoice=rows.find(x=>x.id===id);
+   if(!invoice)return;
+   if(typeof window.NUBENTA_UPDATE_INVOICE==='function'){
+    const result=await window.NUBENTA_UPDATE_INVOICE(invoice,{managementCategory:control.value});
+    if(!result.ok){toast('No se actualizó la categoría en Supabase: '+(result.message||''));return}
+   }
    const updated=rows.map(x=>x.id===id?{...x,managementCategory:control.value,classificationSource:'manual',classificationScore:100,classificationReason:'Clasificación revisada manualmente por el usuario.'}:x);
    if(set('supplier_invoices',updated)){toast('Clasificación de gestión actualizada.');renderModule()}
   };
  });
  document.querySelectorAll('[data-invoice-status]').forEach(function(control){
-  control.onchange=function(){
+  control.onchange=async function(){
    const id=control.dataset.invoiceStatus,rows=get('supplier_invoices',[]);
-   const updated=rows.map(x=>x.id===id?{...x,status:control.value,statusLabel:({pending_review:'Pendiente de revisión',needs_review:'Requiere control',validated:'Revisada para gestión',rejected:'Rechazada',voided:'Anulada'})[control.value]||control.value,reviewedAt:control.value==='validated'?new Date().toISOString():x.reviewedAt||null}:x);
+   const invoice=rows.find(x=>x.id===id);
+   if(!invoice)return;
+   if(typeof window.NUBENTA_UPDATE_INVOICE==='function'){
+    const result=await window.NUBENTA_UPDATE_INVOICE(invoice,{status:control.value});
+    if(!result.ok){toast('No se actualizó el estado en Supabase: '+(result.message||''));return}
+   }
+   const updated=rows.map(x=>x.id===id?{...x,status:control.value,statusLabel:({pending_review:'Pendiente de revisión',needs_review:'Requiere control',validated:'Revisada para gestión',rejected:'Rechazada',voided:'Anulada'})[control.value]||control.value,reviewedAt:control.value==='validated'?new Date().toISOString():null}:x);
    if(set('supplier_invoices',updated)){toast('Estado de gestión actualizado. No se generó ningún asiento contable.');renderModule()}
   };
  });
@@ -1363,7 +1408,7 @@ function receivedInvoices(){
   byCategory.set(category,current);
  });
  const totalLabel=invoiceCurrencyTotalsLabel(totalsByCurrency),topSuppliersByCurrency=[...bySupplier.values()].reduce((leaders,item)=>{const current=leaders[item.currency];if(!current||item.total>current.total)leaders[item.currency]=item;return leaders},{}),topSupplierLabel=Object.entries(topSuppliersByCurrency).map(([currency,item])=>currency+': '+item.name+' ('+invoiceMoney(item.total,currency)+')').join(' · '),statusLabel={pending_review:'Pendiente de revisión',validated:'Revisada para gestión',needs_review:'Requiere control',rejected:'Rechazada',voided:'Anulada'};
- return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA asocia cada comprobante al CUIT receptor correcto y adapta la lectura de gestión al rubro de tu negocio. Las categorías son sugerencias administrativas, no asientos ni tratamientos fiscales automáticos.</div>
+ return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA asocia cada comprobante al CUIT receptor correcto y adapta la lectura de gestión al rubro de tu negocio. Las categorías son sugerencias administrativas, no asientos ni tratamientos fiscales automáticos.</div>${window.NUBENTA_INVOICE_DB_READY?'<div class="hint" style="border-color:#287c65">Bandeja central conectada a Supabase. Los comprobantes se guardan por empresa y CUIT receptor.</div>':'<div class="notice"><strong>Bandeja central pendiente de conexión.</strong> '+esc(window.NUBENTA_INVOICE_DB_MESSAGE||'Aplicá 04_facturas_recibidas_migration.sql en el proyecto Supabase para habilitar la tabla normalizada de comprobantes. Los registros locales no se consideran sincronizados hasta confirmar esa conexión.')+'</div>'}
  <div class="grid">
   <div class="stat"><div class="label">Facturas registradas</div><div class="value">${fmt(rows.length)}</div><div class="foot">En esta empresa</div></div>
   <div class="stat"><div class="label">Pendientes de revisión</div><div class="value">${fmt(pending.length)}</div><div class="foot">No contabilizadas automáticamente</div></div>
@@ -1946,7 +1991,66 @@ function excelValidateRows(){const state=NUBENTA_EXCEL_STATE,target=NUBENTA_EXCE
   for(let i=valid.length-1;i>=0;i--)if(rejected.has(valid[i]))valid.splice(i,1);
  }
  state.validRows=valid;state.duplicates=duplicates;state.invalid=invalid;const preview=valid.slice(0,8);const previewTable=table(target.fields.map(f=>f[1]),preview.map(r=>`<tr>${target.fields.map(f=>`<td>${esc(r[f[0]]??'')}</td>`).join('')}</tr>`),'No hay registros válidos para importar.');$('#excelValidationArea').innerHTML=`<div class="excel-summary-grid"><div class="excel-summary-good"><strong>${valid.length}</strong><span>Listos para importar</span></div><div class="excel-summary-warn"><strong>${duplicates.length}</strong><span>Duplicados omitidos</span></div><div class="excel-summary-bad"><strong>${invalid.length}</strong><span>Filas con errores</span></div></div><div class="hint">Se revisaron ${state.rows.length} filas. Los duplicados no se sobrescriben; las filas con errores quedan fuera del lote.</div><h3>Vista previa · primeras ${preview.length} filas</h3>${previewTable}${invalid.length?`<details class="excel-details"><summary>Ver errores (${invalid.length})</summary>${table(['Fila Excel','Problemas'],invalid.slice(0,30).map(r=>`<tr><td>${r.row}</td><td>${esc(r.errors.join('; '))}</td></tr>`))}</details>`:''}<div class="actions"><button class="btn" type="button" id="excelCommit" ${valid.length?'':'disabled'}>Confirmar importación de ${valid.length} registros</button><button class="btn ghost" type="button" id="excelCancelPreview">Cancelar</button></div>`;$('#excelCommit')?.addEventListener('click',excelCommitImport);$('#excelCancelPreview')?.addEventListener('click',()=>$('#excelValidationArea').innerHTML='')}
-async function excelCommitImport(){const state=NUBENTA_EXCEL_STATE,target=NUBENTA_EXCEL_TARGETS[state.target];if(!state.validRows.length)return;if(window.NUBENTA_USER_ID&&(!window.NUBENTA_ACTIVE_COMPANY_ID||!window.NUBENTA_MULTI_TENANT_READY)){toast('Seleccioná una empresa activa antes de importar.');return}if(!confirm(`Vas a importar ${state.validRows.length} registro(s) a ${target.label} de la empresa activa. Los registros existentes no se sobrescribirán. ¿Confirmás?`))return;const batchId='excel_'+Date.now(),rows=state.validRows.map(r=>{const clean={...r};delete clean._excelSourceRow;return {...clean,_nubentaImportBatchId:batchId,_nubentaImportedAt:new Date().toISOString()}});const merged=[...get(target.store,[]),...rows];const previousCount=get(target.store,[]).length;const ok=set(target.store,merged);if(!ok){toast('No se pudo completar el guardado. Revisá la empresa activa y los permisos.');return}const batches=get('excel_import_batches',[]);batches.push({id:batchId,createdAt:new Date().toISOString(),fileName:state.fileName,sheetName:state.sheetName,target:state.target,store:target.store,importedCount:rows.length,previousCount,status:'Importado'});set('excel_import_batches',batches);if(typeof waitNubentaCloudWrites==='function')await waitNubentaCloudWrites();if(window.NUBENTA_SYNC_ERROR){toast('La carga quedó registrada localmente, pero la sincronización en la nube informó un error: '+window.NUBENTA_SYNC_ERROR);return}toast(`${rows.length} registros importados en ${target.label}.`);state.validRows=[];renderModule()}
+async function excelCommitImport(){
+ const state=NUBENTA_EXCEL_STATE,target=NUBENTA_EXCEL_TARGETS[state.target];
+ if(!state.validRows.length)return;
+ if(window.NUBENTA_USER_ID&&(!window.NUBENTA_ACTIVE_COMPANY_ID||!window.NUBENTA_MULTI_TENANT_READY)){toast('Seleccioná una empresa activa antes de importar.');return}
+ if(!confirm('Vas a importar '+state.validRows.length+' registro(s) a '+target.label+' de la empresa activa. Los registros existentes no se sobrescribirán. ¿Confirmás?'))return;
+
+ let acceptedRows=state.validRows.slice();
+ if(state.target==='supplier_invoices'){
+  if(typeof window.NUBENTA_PERSIST_INVOICE_BATCH!=='function'){
+   toast('La conexión de facturas no está inicializada. Cerrá sesión, volvé a ingresar y verificá la configuración de Supabase.');return;
+  }
+  const persisted=await window.NUBENTA_PERSIST_INVOICE_BATCH(acceptedRows);
+  if(!persisted.ok){
+   toast('No se importó ninguna factura en la bandeja central: '+(persisted.message||'Error de persistencia.'));
+   return;
+  }
+  if(persisted.duplicates&&persisted.duplicates.length){
+   state.duplicates=(state.duplicates||[]).concat(persisted.duplicates.map(function(item){return {row:item.invoice&&item.invoice._excelSourceRow||'Base de datos',record:item.invoice,reason:'El comprobante ya existe para esta empresa.'}}));
+  }
+  acceptedRows=persisted.rows||[];
+  if(!acceptedRows.length){
+   toast('No se importaron facturas nuevas: todos los comprobantes ya existían en la base de datos.');
+   return;
+  }
+ }
+
+ const batchId='excel_'+Date.now();
+ const rows=acceptedRows.map(r=>{
+  const clean={...r};delete clean._excelSourceRow;
+  return {...clean,_nubentaImportBatchId:batchId,_nubentaImportedAt:new Date().toISOString()};
+ });
+ const merged=[...get(target.store,[]),...rows];
+ const previousCount=get(target.store,[]).length;
+ const ok=set(target.store,merged);
+ if(!ok){
+  if(state.target==='supplier_invoices'){
+   toast('Las facturas se guardaron en la bandeja central, pero el espacio de trabajo general no pudo actualizarse.');
+  }else{
+   toast('No se pudo completar el guardado. Revisá la empresa activa y los permisos.');
+  }
+  return;
+ }
+ const batches=get('excel_import_batches',[]);
+ batches.push({
+  id:batchId,createdAt:new Date().toISOString(),fileName:state.fileName,
+  sheetName:state.sheetName,target:state.target,store:target.store,
+  importedCount:rows.length,previousCount:previousCount,status:'Importado'
+ });
+ set('excel_import_batches',batches);
+ if(typeof waitNubentaCloudWrites==='function')await waitNubentaCloudWrites();
+ if(window.NUBENTA_SYNC_ERROR){
+  toast('El lote quedó guardado, pero la sincronización del espacio general informó un error: '+window.NUBENTA_SYNC_ERROR);
+  return;
+ }
+ const duplicateNote=state.target==='supplier_invoices'&&state.duplicates&&state.duplicates.length
+  ?' Se omitieron '+state.duplicates.length+' duplicado(s).':'';
+ toast(rows.length+' registros importados en '+target.label+'.'+duplicateNote);
+ state.validRows=[];
+ renderModule();
+}
 function excelRollbackBatch(id){const batches=get('excel_import_batches',[]),batch=batches.find(b=>b.id===id);if(!batch||!confirm(`Se quitarán del listado los registros importados en el lote ${batch.fileName}. ¿Continuar?`))return;const rows=get(batch.store,[]).filter(r=>r._nubentaImportBatchId!==id);set(batch.store,rows);set('excel_import_batches',batches.filter(b=>b.id!==id));toast('Lote revertido.');renderModule()}
 function excelExportData(targetKey,toDrive=false){
  const target=NUBENTA_EXCEL_TARGETS[targetKey];
@@ -2453,5 +2557,4 @@ renderMenus();refreshTrialStatus();$('#pageTitle').textContent=modules[active][0
 <script src="./supabase-config.js"></script>
 <script src="./google-drive-config.js"></script>
 <script src="./auth-gate.js"></script>
-<script src="./nubenta-migration-experience.js?v=20261230-2"></script>
 </body></html>
