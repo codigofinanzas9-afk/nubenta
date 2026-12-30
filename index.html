@@ -499,6 +499,46 @@ body.light .solution-benefit-copy>span{background:#e3f1f5;color:#126078}
 @media(prefers-reduced-motion:reduce){.solution-benefit-photo img,.solution-module-photo img{transition:none}}
 </style>
 
+<style id="nubenta-solution-spacing-refinement">
+/* Más aire, jerarquía y ritmo visual en todas las páginas de soluciones */
+.solution-benefits,.solution-modules{padding:76px 0 82px}
+.solution-benefits>.shell,.solution-modules>.shell{max-width:1180px}
+.solution-benefits .section-kicker,.solution-modules .section-kicker{display:block;margin-bottom:15px}
+.solution-benefits h2,.solution-modules h2{margin:0 0 17px;max-width:790px}
+.solution-section-lead{margin:0;max-width:760px;font-size:15px;line-height:1.85}
+.solution-benefit-grid{gap:24px;margin-top:38px;align-items:stretch}
+.solution-benefit{min-width:0;border-radius:19px;box-shadow:0 12px 32px #02091618}
+.solution-benefit-photo{height:190px;flex:none}
+.solution-benefit-copy{padding:25px 25px 29px}
+.solution-benefit-copy>span{margin-bottom:2px}
+.solution-benefit h3{font-size:18px;line-height:1.35;margin:14px 0 11px}
+.solution-benefit p{font-size:13px;line-height:1.85}
+.solution-modules{padding-top:78px}
+.solution-module-grid{gap:22px;margin-top:38px;align-items:stretch}
+.solution-module{min-width:0;border-radius:18px;box-shadow:0 12px 32px #02091618}
+.solution-module-photo{height:165px}
+.solution-module-copy{padding:23px 22px 27px}
+.solution-module-copy h3{font-size:16px;line-height:1.4;margin:13px 0 10px}
+.solution-module-copy p{font-size:13px;line-height:1.8}
+.solution-benefit-photo img,.solution-module-photo img{object-position:center 42%}
+.solution-benefit:hover,.solution-module:hover{transform:translateY(-3px);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;border-color:#69c5d277}
+body.light .solution-benefit,body.light .solution-module{box-shadow:0 14px 34px #16485b0d}
+@media(max-width:900px){
+ .solution-benefits,.solution-modules{padding:62px 0 68px}
+ .solution-benefit-grid{gap:19px;margin-top:30px}
+ .solution-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px;margin-top:30px}
+ .solution-benefit-photo{height:175px}
+}
+@media(max-width:520px){
+ .solution-benefits,.solution-modules{padding:48px 0 54px}
+ .solution-benefit-grid,.solution-module-grid{grid-template-columns:1fr;gap:17px;margin-top:25px}
+ .solution-benefit-photo{height:205px}
+ .solution-module-photo{height:190px}
+ .solution-benefit-copy,.solution-module-copy{padding:22px 21px 25px}
+ .solution-benefits h2,.solution-modules h2{margin-bottom:13px}
+ .solution-section-lead{font-size:14px;line-height:1.8}
+}
+</style>
 </head>
 <body>
 <header class="header">
