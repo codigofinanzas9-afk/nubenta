@@ -9,6 +9,9 @@ const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
 const appPath = path.join(root, "app.html");
 const app = fs.readFileSync(appPath, "utf8");
+const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const solutionDir = path.join(root, "soluciones");
+const solutionPages = new Set(fs.readdirSync(solutionDir).filter((name) => name.endsWith(".html")));
 const authPath = path.join(root, "auth-gate.js");
 const auth = fs.readFileSync(authPath, "utf8");
 const authConfirmPath = path.join(root, "auth-confirm.html");
@@ -24,6 +27,29 @@ function check(name, fn) {
     process.exitCode = 1;
   }
 }
+
+
+check("la portada enlaza las tarjetas y los públicos a páginas de solución reales", () => {
+  assert.ok(home.includes('href="./soluciones/\'+slug(x.title)+\'.html"'), "Las tarjetas de soluciones deben abrir su página propia.");
+  assert.ok(home.includes('href="./soluciones/\'+x.target+\'.html"'), "Los accesos para cada público deben abrir su solución.");
+  assert.ok(home.includes('href="./soluciones/\'+slug(title)+\'.html"'), "El menú de soluciones debe usar rutas relativas.");
+  for (const page of [
+    "erp-integral.html", "finanzas-y-contabilidad.html", "compras-y-proveedores.html",
+    "ventas-y-crm.html", "inventarios-y-logistica.html", "impuestos-arca.html",
+    "nubenta-estudios.html", "excel-inteligente.html"
+  ]) assert.ok(solutionPages.has(page), "Falta la página de solución " + page);
+  assert.doesNotMatch(home, /href="#\'+slug\(x\.title\)\+'"/, "No deben quedar anclas sin destino en las tarjetas.");
+});
+
+check("las páginas de solución usan rutas compatibles con GitHub Pages y el dominio propio", () => {
+  for (const name of solutionPages) {
+    const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
+    assert.match(source, /<base href="\.\.\/">/);
+    assert.doesNotMatch(source, /(?:href|location\.href)\s*=\s*["']\/soluciones\//, name + " contiene rutas absolutas incompatibles.");
+    assert.doesNotMatch(source, /location\.href\s*=\s*['"]\/['"]/, name + " contiene un retorno a la raíz del dominio.");
+    assert.ok(source.includes('href="./soluciones/'), name + " no contiene navegación relativa entre soluciones.");
+  }
+});
 
 check("app.html contiene un bloque JavaScript inline sintácticamente válido", () => {
   const blocks = [...app.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
