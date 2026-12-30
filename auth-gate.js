@@ -125,8 +125,8 @@
       recoveryMode = false;
       recoverySession = null;
       try { window.localStorage.removeItem("nubenta_auth_recovery_pending_v1"); } catch (storageError) {}
-      showMessage("El enlace de recuperación venció o ya fue utilizado. Solicitá uno nuevo desde «Olvidé mi contraseña».", "error");
       setAuthMode("login");
+      showMessage("El enlace de recuperación venció o ya fue utilizado. Solicitá uno nuevo desde «Olvidé mi contraseña».", "error");
       return;
     }
     recoveryMode = true;
