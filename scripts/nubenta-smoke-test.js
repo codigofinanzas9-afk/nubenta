@@ -81,8 +81,12 @@ check("los disparadores de aprovisionamiento quedan en el esquema privado", () =
     "nubenta_provision_default_company",
     "nubenta_add_company_creator_as_owner"
   ]) {
-    assert.match(provisioningMigration, new RegExp("alter function public\\." + name + "\\\\(\\\\) set schema private", "i"));
-    assert.match(provisioningMigration, new RegExp("revoke all on function private\\." + name + "\\\\(\\\\)", "i"));
+    assert.ok(provisioningMigration.toLowerCase().includes(
+      "alter function public." + name + "() set schema private"
+    ), "Falta mover " + name + " al esquema privado.");
+    assert.ok(provisioningMigration.toLowerCase().includes(
+      "revoke all on function private." + name + "()"
+    ), "Falta revocar EXECUTE en " + name + ".");
   }
   assert.match(provisioningMigration, /set search_path = pg_catalog/);
 });
