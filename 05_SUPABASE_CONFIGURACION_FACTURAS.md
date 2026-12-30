@@ -11,7 +11,8 @@ En el proyecto Supabase correcto, abrí **SQL Editor** y ejecutá los archivos e
 1. \`supabase-setup.sql\` — perfiles, autenticación, prueba de 15 días y almacenamiento personal inicial.
 2. \`01_multiempresa_migration.sql\` — empresas, miembros, roles, políticas RLS y datos compartidos por empresa.
 3. \`02_default_company_function.sql\` — función para elegir la empresa activa.
-4. \`04_facturas_recibidas_migration.sql\` — CUIT receptor, rubro, bandeja de facturas, políticas de acceso y bucket privado para adjuntos.
+4. `03_database_security_hardening.sql` — permisos por rol y control de prueba/suscripción.
+5. `04_facturas_recibidas_migration.sql` — CUIT receptor, rubro, bandeja de facturas, políticas de acceso y bucket privado para adjuntos.
 
 Ejecutá cada archivo completo y revisá el resultado antes de pasar al siguiente. No uses la clave \`service_role\` en el navegador.
 
