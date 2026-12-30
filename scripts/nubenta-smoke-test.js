@@ -159,7 +159,7 @@ check("el guardado real valida el CUIT receptor antes de persistir", () => {
   assert.ok(source.indexOf("nubentaValidCuit(receiverCuit)") < source.indexOf("NUBENTA_PERSIST_INVOICE"));
 });
 
-check("la vista distingue la bandeja real del modo de demostración", () => {
+check("el panel inicial invita a configurar el rubro cuando la empresa aún no lo tiene", () => {\n  const start = app.indexOf("function homeDashboard()");\n  const end = app.indexOf("\\nfunction ", start + 20);\n  assert.ok(start >= 0 && end > start);\n  const source = app.slice(start, end);\n  assert.match(source, /if\\(!currentInvoiceSector\\(\\)\\)tasks\\.push\\(\\[32,/);\n  assert.match(source, /Configurar el rubro de tu empresa/);\n  assert.match(source, /data-home-open="\\$\\{t\\[0\\]\\}"/);\n});\n\ncheck("la vista distingue la bandeja real del modo de demostración", () => {
   assert.match(app, /Modo demostración/);
   assert.match(app, /Datos ficticios/);
   assert.match(app, /Recepción automática desde ARCA/);
