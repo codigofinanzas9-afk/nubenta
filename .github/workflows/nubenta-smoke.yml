@@ -6,12 +6,16 @@ on:
     paths:
       - "app.html"
       - "auth-gate.js"
+      - "auth-confirm.html"
+      - "06_private_provisioning_triggers.sql"
       - "scripts/nubenta-smoke-test.js"
       - ".github/workflows/nubenta-smoke.yml"
   pull_request:
     paths:
       - "app.html"
       - "auth-gate.js"
+      - "auth-confirm.html"
+      - "06_private_provisioning_triggers.sql"
       - "scripts/nubenta-smoke-test.js"
       - ".github/workflows/nubenta-smoke.yml"
   workflow_dispatch:
