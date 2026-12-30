@@ -10,54 +10,84 @@
  const sourceOptions=Object.keys(platformLabels).map(function(k){return '<option value="'+k+'">'+platformLabels[k]+'</option>'}).join("");
  function currentState(){return NUBENTA_EXCEL_STATE}
  function norm(s){return excelNormalize(s)}
- function detectTarget(headers){
-  const normalized=headers.map(norm),joined=normalized.join(" ");
+ function semanticSheetTarget(sheetName){
+  const n=norm(sheetName||"");
+  if(/reinteg|reembols|rendicion|viatico/.test(n))return "reimbursements";
+  if(/mantenim|reparacion|reparaciones|serviciotecnico|taller/.test(n))return "maintenance_records";
+  if(/consfinal|consumofinal|consumos|consumo|egreso|gasto/.test(n))return "operating_expenses";
+  return "";
+ }
+ function detectTarget(headers,sheetName){
+  const normalized=headers.map(norm),joined=normalized.join(" "),sheetKey=semanticSheetTarget(sheetName);
   const signatures={
-   suppliers:["proveedor","proveedores","razonsocialproveedor","codigoproveedor","cuitproveedor","condicioniva","cuentacorrienteproveedor"],
+   suppliers:["proveedor","proveedores","razonsocialproveedor","codigoproveedor","cuitproveedor","cuentacorrienteproveedor"],
    customers:["cliente","clientes","codigocliente","cuitcliente","cuentacorrientecliente","limitecredito"],
    journal:["asiento","numeroasiento","debe","haber","cuentacontable","comprobante","debit","credit"],
-   adjustments:["ajuste","asientoajuste","debe","haber","cuentacontable","reexpresion"],
-   bank:["extractobancario","banco","fechaoperacion","fechavalor","saldo","debitobancario","creditobancario","conciliado"],
-   purchase_orders:["ordencompra","pedido compra","proveedor","recepcion","costounitario","fechaentrega"],
-   sales_orders:["pedido venta","ordenventa","cliente","preciounitario","estadocobro","factura"],
+   adjustments:["ajustecontable","asientoajuste","cuentacontable","reexpresion"],
+   bank:["extractobancario","fechabancaria","fechavalor","saldobancario","debitobancario","creditobancario","conciliado"],
+   purchase_orders:["ordencompra","pedidodecompra","proveedor","recepcion","costounitario","fechaentrega"],
+   sales_orders:["pedidodeventa","ordenventa","cliente","preciounitario","estadocobro","factura"],
    stock:["sku","existencia","stock","inventario","deposito","codigoproducto"],
-   hr_employees:["empleado","legajo","fechaingreso","remuneracion","cuil","puesto"],
-   fixed_assets:["activofijo","bienuso","amortizacion","depreciacion","valororigen","vidautil"],
+   hr_employees:["empleado","legajo","fechaingreso","remuneracion","cuil","puesto","cargo"],
+   fixed_assets:["activofijo","biendeuso","amortizacion","depreciacion","valororigen","vidautil"],
    budgets:["presupuesto","desvio","previsto","centrodecosto","proyeccion"],
-   production_orders:["ordenproduccion","materiaprima","consumounitario","producto terminado","manoobra"],
+   production_orders:["ordenproduccion","materiaprima","consumounitario","productoterminado","manoobra"],
    shipments:["despacho","remito","transportista","tracking","destinatario"],
    warehouses:["deposito","almacen","ubicaciondeposito","capacidad"],
-   foreign_trade:["aduana","despachoimportacion","exportacion","importacion","tipocambio","paisdestino"]
+   foreign_trade:["aduana","despachoimportacion","exportacion","importacion","tipocambio","paisdestino"],
+   operating_expenses:["gasto","gastos","consumo","consumofinal","consfinal","egreso","importe","monto"],
+   maintenance_records:["mantenimiento","reparacion","service","taller","ordenservicio","equipo"],
+   reimbursements:["reintegro","reintegros","reembolso","rendicion","viatico","solicitante","comprobante"]
   };
   const candidates=Object.entries(NUBENTA_EXCEL_TARGETS).map(function(entry){
    const key=entry[0],target=entry[1],required=target.fields.filter(function(f){return !!f[2]});
    let matched=0,requiredMatched=0,matchedLabels=[];
    target.fields.forEach(function(field){
     const aliases=[norm(field[0]),norm(field[1])].concat((field[3]||[]).map(norm)).filter(Boolean);
-    const found=normalized.findIndex(function(h){return aliases.some(function(a){if(!a)return false;if(h===a)return true;/* Evita falsos positivos por fragmentos cortos como "rol" dentro de "control" o "alta" dentro de "falta". */return a.length>=6&&h.length>=6&&(h.indexOf(a)>=0||a.indexOf(h)>=0)})});
+    const found=normalized.findIndex(function(h){return aliases.some(function(a){if(!a)return false;if(h===a)return true;return a.length>=6&&h.length>=6&&(h.indexOf(a)>=0||a.indexOf(h)>=0)})});
     if(found>=0){matched++;matchedLabels.push(field[1]);if(field[2])requiredMatched++}
    });
    const requiredRatio=required.length?requiredMatched/required.length:0,coverage=target.fields.length?matched/target.fields.length:0;
    const signals=signatures[key]||[],signalHits=signals.filter(function(signal){const n=norm(signal);return n&&joined.indexOf(n)>=0}).length;
    const signalScore=signals.length?Math.min(1,signalHits/Math.min(3,signals.length)):0;
-   const score=requiredRatio*.43+coverage*.17+signalScore*.40;
-   return {key:key,target:target,score:score,matched:matched,requiredMatched:requiredMatched,requiredTotal:required.length,labels:matchedLabels,signalHits:signalHits};
-  }).filter(function(c){return c.matched>=2&&c.requiredMatched>=1&&c.score>=.62&&(c.key!=="hr_employees"&&c.key!=="fixed_assets"||c.signalHits>0)}).sort(function(a,b){return b.score-a.score});
-  if(!candidates.length)return {key:null,candidates:[]};
+   const sheetHit=sheetKey===key?1:0;
+   const score=requiredRatio*.38+coverage*.17+signalScore*.21+sheetHit*.24;
+   return {key:key,target:target,score:score,matched:matched,requiredMatched:requiredMatched,requiredTotal:required.length,labels:matchedLabels,signalHits:signalHits,sheetHit:sheetHit};
+  }).filter(function(c){
+   if(c.matched<2||c.requiredMatched<1||c.score<.60)return false;
+   if(c.key==="hr_employees")return c.signalHits>=2&&c.requiredMatched>=2;
+   if(c.key==="fixed_assets")return c.signalHits>=1&&c.requiredMatched>=2;
+   return true;
+  }).sort(function(a,b){return b.score-a.score});
+  if(!candidates.length)return {key:null,candidates:[],sheetKey:sheetKey};
   const best=candidates[0],second=candidates[1];
-  if(!best.signalHits&&second&&second.score>=best.score-.12)return {key:null,ambiguous:true,candidates:candidates.slice(0,3)};
-  if(second&&second.signalHits>0&&second.score>=best.score-.055)return {key:null,ambiguous:true,candidates:candidates.slice(0,3)};
-  return {key:best.key,candidates:candidates.slice(0,3),best:best};
+  if(second&&second.score>=best.score-.045&&second.sheetHit===best.sheetHit)return {key:null,ambiguous:true,candidates:candidates.slice(0,3),sheetKey:sheetKey};
+  return {key:best.key,candidates:candidates.slice(0,3),best:best,sheetKey:sheetKey};
+ }
+ function findHeaderRow(matrix,sheetName){
+  const limit=Math.min(matrix.length,40),sheetKey=semanticSheetTarget(sheetName);
+  let best=null;
+  for(let i=0;i<limit;i++){
+   const row=matrix[i]||[],headers=row.map(function(v,j){return String(v??"").trim()||"Columna "+(j+1)}),nonEmpty=row.filter(function(v){return String(v??"").trim()!==""});
+   if(nonEmpty.length<2)continue;
+   const detection=detectTarget(headers,sheetName);
+   const textCount=nonEmpty.filter(function(v){return typeof v==="string"&&!/^[-+]?\\d+(?:[.,]\\d+)?$/.test(v.trim())}).length;
+   const textRatio=textCount/nonEmpty.length,unique=new Set(headers.map(norm).filter(Boolean)).size;
+   const quality=(detection.best?detection.best.score*100:0)+Math.min(nonEmpty.length,10)*1.2+textRatio*3+Math.min(unique,10)*.35;
+   if(!best||quality>best.quality)best={index:i,headers:headers,detection:detection,quality:quality};
+  }
+  if(!best)return {index:0,headers:[],detection:{key:null,candidates:[],sheetKey:sheetKey},count:0};
+  return Object.assign(best,{count:Math.max(0,matrix.length-best.index-1)});
  }
  function showMatch(message,kind,meta,score){
   const box=document.getElementById("excelSmartMatch");if(!box)return;
   box.className="migration-match"+(kind==="warning"?" is-warning":kind==="manual"?" is-manual":"");
   box.innerHTML=message+(meta&&meta.length?'<div class="migration-match-meta">'+meta.map(function(x){return "<span>"+x+"</span>"}).join("")+"</div>":"")+(typeof score==="number"?'<div class="migration-confidence"><span style="width:'+Math.max(0,Math.min(100,score))+'%"></span></div>':"");
  }
- function runDetection(){
+ function runDetection(sheetName){
   const state=currentState(),targetSelect=document.getElementById("excelTarget");
   if(!state||!state.headers||!state.headers.length)return;
-  const result=detectTarget(state.headers);state.detectedTarget=result.key||"";state.detectionScore=result.best?Math.round(result.best.score*100):0;
+  const result=detectTarget(state.headers,sheetName||state.sheetName);state.detectedTarget=result.key||"";state.detectionScore=result.best?Math.round(result.best.score*100):0;
   if(result.key){
    const best=result.best,target=best.target;state.target=result.key;state.mapping=excelSuggestMapping(state.headers,target.fields);
    if(targetSelect)targetSelect.value=result.key;excelRenderMapping();
@@ -87,18 +117,33 @@
   };
  }
  if(nativeExcelLoadSheet){
-  window.excelLoadSheet=function(name){const result=nativeExcelLoadSheet(name),state=currentState();if(state&&state.manualTarget!==true)runDetection();return result};
+  window.excelLoadSheet=function(name){
+   const state=currentState(),previousSheet=state&&state.sheetName,previousManual=state&&state.manualTarget;
+   const result=nativeExcelLoadSheet(name);
+   if(state&&state.workbook&&window.XLSX){
+    if(previousSheet!==name)state.manualTarget=false;
+    const matrix=window.XLSX.utils.sheet_to_json(state.workbook.Sheets[name],{header:1,defval:"",raw:true});
+    const header=findHeaderRow(matrix,name),headers=header.headers;
+    if(headers.length){
+     state.headers=headers;state.rows=matrix.slice(header.index+1).filter(function(row){return row.some(function(v){return String(v??"").trim()!==""})});
+     state.sheetName=name;state.headerRowIndex=header.index+1;state.mapping={};
+     const label=document.getElementById("excelFileLabel");
+     if(label)label.textContent=state.fileName+" · "+name+" · encabezados en fila "+(header.index+1)+" · "+state.rows.length+" filas";
+     if(typeof excelRenderMapping==="function")excelRenderMapping();
+    }
+    if(state.manualTarget!==true)runDetection(name);
+    else if(previousManual===true&&state.target&&NUBENTA_EXCEL_TARGETS[state.target]){state.mapping=excelSuggestMapping(state.headers,NUBENTA_EXCEL_TARGETS[state.target].fields);excelRenderMapping()}
+   }
+   return result;
+  };
  }
  function analyzeWorkbookSheets(){
   const state=currentState(),wb=state&&state.workbook,area=document.getElementById("excelWorkbookArea");
   if(!wb||!area||!window.XLSX)return;
   const rows=wb.SheetNames.map(function(name){
-   const matrix=window.XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:"",raw:true});
-   const nonEmpty=matrix.filter(function(row){return row.some(function(v){return String(v??"").trim()!==""})});
-   const headers=(nonEmpty[0]||[]).map(function(h,i){return String(h||("Columna "+(i+1))).trim()});
-   const match=headers.length?detectTarget(headers):{key:null,ambiguous:false,candidates:[]};
-   const best=match.best, label=match.key&&best?best.target.label:(match.ambiguous?"Revisión necesaria":"Destino no identificado");
-   return {name:name,count:Math.max(0,nonEmpty.length-1),label:label,score:best?Math.round(best.score*100):0,ambiguous:!match.key};
+   const matrix=window.XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:"",raw:true}),header=findHeaderRow(matrix,name),match=header.detection,best=match.best;
+   const suggested=match.key&&best?best.target.label:(match.sheetKey&&NUBENTA_EXCEL_TARGETS[match.sheetKey]?"Revisar · "+NUBENTA_EXCEL_TARGETS[match.sheetKey].label:(match.ambiguous?"Revisión manual":"Destino no identificado"));
+   return {name:name,count:header.count,label:suggested,score:best?Math.round(best.score*100):0,headerRow:header.index+1,ambiguous:!match.key};
   });
   let summary=document.getElementById("excelMultiSheetSummary");
   if(!summary){summary=document.createElement("section");summary.id="excelMultiSheetSummary";summary.className="migration-match";area.insertBefore(summary,area.firstChild)}
