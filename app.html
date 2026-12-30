@@ -1577,32 +1577,62 @@ function excelExportData(targetKey,toDrive=false){
  if(toDrive)return {wb,fileName,rows};
  window.XLSX.writeFile(wb,fileName);return {wb,fileName,rows}
 }
-function excelExportFinancialReport(){
+async function excelExportFinancialReport(){
  const r=get('financial_diagnostic_last',null);
  if(!r||!r.metrics){toast('Primero generá y guardá un diagnóstico financiero para descargar el informe.');return}
  if(!window.XLSX){toast('El generador Excel no está disponible.');return}
  const wb=window.XLSX.utils.book_new(),m=r.metrics,q=r.ratios||{},cur=r.currency||'ARS';
  const company=(r.companyLabel||(window.NUBENTA_ACTIVE_COMPANY&&window.NUBENTA_ACTIVE_COMPANY.name)||'Empresa activa');
- const moneyValue=v=>Number.isFinite(Number(v))?Number(v):'';
+ const num=v=>Number.isFinite(Number(v))?Number(v):0;
  const executive=financialExecutiveNarrative(r);
- const overview=[
-  ['NUBENTA · INFORME FINANCIERO EJECUTIVO'],['Empresa',company],['Período',r.period||'No especificado'],['Moneda',cur],['Fecha de generación',new Date().toLocaleString('es-AR')],
-  ['RESUMEN EJECUTIVO'],...executive.paragraphs.map(p=>[p]),['ALCANCE Y CALIDAD DE DATOS'],...executive.missing.map(x=>['Dato pendiente',x]),['Este informe se basa exclusivamente en la información cargada y guardada en NUBENTA.']
- ];
- window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(overview),'Resumen ejecutivo');
- const kpis=[['INDICADOR','VALOR','UNIDAD / CRITERIO'],
- ['Ingresos',moneyValue(m.income),cur],['Costo de ventas',moneyValue(m.costSales),cur],['Gastos operativos',moneyValue(m.operating),cur],['Resultado neto',moneyValue(m.net),cur],
- ['Margen neto',moneyValue(q.netMargin),'%'],['Liquidez corriente',moneyValue(q.currentRatio),'veces'],['Endeudamiento',moneyValue(q.debtRatio),'%'],
- ['Activo corriente',moneyValue(m.currentAssets),cur],['Pasivo corriente',moneyValue(m.currentLiabilities),cur],['Capital de trabajo',moneyValue((Number(m.currentAssets)||0)-(Number(m.currentLiabilities)||0)),cur],
- ['Activo total',moneyValue(m.totalAssets),cur],['Pasivo total',moneyValue(m.totalLiabilities),cur],['Patrimonio neto',moneyValue(m.equity),cur]];
- window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(kpis),'Indicadores');
  const trend=diagnosticTrendRows(r,'monthly')||[];
- const trendRows=[['Período','Ingresos','Gastos','Resultado neto'],...trend.map(x=>[x.label,moneyValue(x.income),moneyValue(x.expenses),moneyValue(x.net)])];
+ const dashboard=[
+  ['NUBENTA · DASHBOARD FINANCIERO'],['Empresa',company],['Período analizado',r.period||'No especificado'],['Moneda',cur],[],
+  ['INDICADOR','RESULTADO','REFERENCIA'],
+  ['Ingresos',num(m.income),cur],['Gastos y costos',num(m.costSales)+num(m.operating)+num(m.finance)+num(m.tax),cur],
+  ['Resultado neto',num(m.net),cur],['Margen neto',q.netMargin===null?'No disponible':num(q.netMargin)/100,'Porcentaje'],
+  ['Liquidez corriente',q.currentRatio===null?'No disponible':num(q.currentRatio),'Veces'],
+  ['Endeudamiento',q.debtRatio===null?'No disponible':num(q.debtRatio)/100,'Porcentaje'],
+  ['Capital de trabajo',num(m.currentAssets)-num(m.currentLiabilities),cur],[],
+  ['LECTURA EJECUTIVA'],...executive.paragraphs.map(p=>[p]),[],
+  ['CALIDAD DE LA INFORMACIÓN'],[executive.missing.length?'Datos pendientes de completar:':'Campos principales informados:'],
+  ...executive.missing.map(x=>[x]),['Este reporte utiliza los datos guardados en NUBENTA. Verificá su integridad antes de tomar decisiones.']
+ ];
+ const dash=window.XLSX.utils.aoa_to_sheet(dashboard);
+ dash['!cols']=[{wch:31},{wch:25},{wch:24}];
+ window.XLSX.utils.book_append_sheet(wb,dash,'Dashboard');
+ const overview=[['NUBENTA · INFORME FINANCIERO EJECUTIVO'],['Empresa',company],['Período',r.period||'No especificado'],['Moneda',cur],['Fecha de generación',new Date().toLocaleString('es-AR')],['RESUMEN EJECUTIVO'],...executive.paragraphs.map(p=>[p]),['ALCANCE Y CALIDAD DE DATOS'],...executive.missing.map(x=>['Dato pendiente',x]),['Este informe se basa exclusivamente en la información cargada y guardada en NUBENTA.']];
+ window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(overview),'Resumen ejecutivo');
+ const kpis=[['INDICADOR','VALOR','UNIDAD / CRITERIO'],['Ingresos',num(m.income),cur],['Costo de ventas',num(m.costSales),cur],['Gastos operativos',num(m.operating),cur],['Resultado neto',num(m.net),cur],['Margen neto',q.netMargin===null?'':num(q.netMargin),'%'],['Liquidez corriente',q.currentRatio===null?'':num(q.currentRatio),'veces'],['Endeudamiento',q.debtRatio===null?'':num(q.debtRatio),'%'],['Activo corriente',num(m.currentAssets),cur],['Pasivo corriente',num(m.currentLiabilities),cur],['Capital de trabajo',num(m.currentAssets)-num(m.currentLiabilities),cur],['Activo total',num(m.totalAssets),cur],['Pasivo total',num(m.totalLiabilities),cur],['Patrimonio neto',num(m.equity),cur]];
+ window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(kpis),'Indicadores');
+ const trendRows=[['Período','Ingresos','Gastos','Resultado neto'],...trend.map(x=>[x.label,num(x.income),num(x.expenses),num(x.net)])];
  window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(trendRows),'Datos para gráficos');
  const alerts=[['TIPO','DETALLE'],...(r.alerts||[]).map(x=>['Alerta',x.text]),...(r.recommendations||[]).map(x=>['Recomendación',x])];
  window.XLSX.utils.book_append_sheet(wb,window.XLSX.utils.aoa_to_sheet(alerts),'Alertas y acciones');
- const fileName=`nubenta_informe_financiero_${new Date().toISOString().slice(0,10)}.xlsx`;
- window.XLSX.writeFile(wb,fileName);toast('Informe financiero preparado para descargar.')
+ if(!window.JSZip){toast('No se pudo cargar el componente de gráficos Excel. Recargá la página e intentá nuevamente.');return}
+ try{
+  const bytes=window.XLSX.write(wb,{bookType:'xlsx',type:'array'});
+  const zip=await window.JSZip.loadAsync(bytes);
+  const sheetPath='xl/worksheets/sheet1.xml';
+  let sheet=await zip.file(sheetPath).async('string');
+  if(!sheet.includes('<drawing ')){
+   sheet=sheet.replace('</worksheet>','<drawing r:id="rId1"/></worksheet>');
+   zip.file(sheetPath,sheet);
+  }
+  zip.file('xl/worksheets/_rels/sheet1.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>');
+  zip.file('xl/drawings/drawing1.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>17</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>11</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>36</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="2" name="Evolución financiera"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId1"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>');
+  zip.file('xl/drawings/_rels/drawing1.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart1.xml"/></Relationships>');
+  const series=[['Ingresos','B'],['Gastos','C'],['Resultado neto','D']];
+  const seriesXml=series.map((v,i)=>'<c:ser><c:idx val="'+i+'"/><c:order val="'+i+'"/><c:tx><c:v>'+v[0]+'</c:v></c:tx><c:cat><c:strRef><c:f>&apos;Datos para gráficos&apos;!$A$2:$A$'+Math.max(2,trend.length+1)+'</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>&apos;Datos para gráficos&apos;!$'+v[1]+'$2:$'+v[1]+'$'+Math.max(2,trend.length+1)+'</c:f></c:numRef></c:val><c:spPr><a:solidFill><a:srgbClr val="'+['2878D0','18A879','8755C5'][i]+'"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr></c:ser>').join('');
+  const chart='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><c:lang val="es-AR"/><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="es-AR" sz="1400" b="1"/><a:t>Evolución de ingresos, gastos y resultado</a:t></a:r><a:endParaRPr lang="es-AR"/></a:p></c:rich></c:tx><c:layout/><c:overlay val="0"/></c:title><c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="clustered"/>'+seriesXml+'<c:gapWidth val="65"/><c:axId val="123456"/><c:axId val="123457"/></c:barChart><c:catAx><c:axId val="123456"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:axPos val="b"/><c:tickLblPos val="nextTo"/><c:crossAx val="123457"/><c:crosses val="autoZero"/></c:catAx><c:valAx><c:axId val="123457"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:axPos val="l"/><c:majorGridlines/><c:numFmt formatCode="#,##0.00" sourceLinked="1"/><c:tickLblPos val="nextTo"/><c:crossAx val="123456"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx></c:plotArea><c:legend><c:legendPos val="b"/><c:layout/></c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>';
+  zip.file('xl/charts/chart1.xml',chart);
+  let types=await zip.file('[Content_Types].xml').async('string');
+  types=types.replace('</Types>','<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/><Override PartName="/xl/charts/chart1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/></Types>');
+  zip.file('[Content_Types].xml',types);
+  const blob=await zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nubenta_dashboard_financiero_'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('Dashboard financiero Excel descargado con gráfico nativo y hojas de análisis.');
+ }catch(err){console.error('NUBENTA Excel dashboard',err);toast('No se pudo generar el dashboard Excel. Revisá la conexión e intentá nuevamente.')}
 }
 function initExcelCenter(){const fileInput=$('#excelFile'),targetSelect=$('#excelTarget'),sheetSelect=$('#excelSheet');$('#excelChooseFile')?.addEventListener('click',()=>fileInput?.click());$('#excelChooseDrive')?.addEventListener('click',()=>{if(typeof window.NUBENTA_DRIVE_PICK_FILE==='function')window.NUBENTA_DRIVE_PICK_FILE(true);else{toast('Abrí Integraciones → Google Drive para configurar la conexión.')}});fileInput?.addEventListener('change',e=>excelReadFile(e.target.files?.[0]));sheetSelect?.addEventListener('change',()=>excelLoadSheet(sheetSelect.value));targetSelect?.addEventListener('change',()=>{NUBENTA_EXCEL_STATE.target=targetSelect.value;NUBENTA_EXCEL_STATE.mapping={};if(NUBENTA_EXCEL_STATE.workbook)excelRenderMapping()});$('#excelExportLocal')?.addEventListener('click',()=>excelExportData($('#excelExportTarget').value,false));$('#excelExportDrive')?.addEventListener('click',()=>driveUploadWorkbook($('#excelExportTarget').value));$('#excelDownloadTemplate')?.addEventListener('click',()=>excelDownloadTemplate($('#excelTarget').value));window.NUBENTA_DRIVE_PICK_FILE=importToExcel=>driveOpenPicker(importToExcel!==false);$('#excelPreview')?.addEventListener('click',excelValidateRows);$('#excelReset')?.addEventListener('click',()=>{NUBENTA_EXCEL_STATE={workbook:null,rows:[],headers:[],fileName:'',sheetName:'',target:targetSelect.value,mapping:{},validation:[],validRows:[],duplicates:[],invalid:[],sourceFile:null};$('#excelWorkbookArea').classList.add('hidden');fileInput.value='';sheetSelect.disabled=true;sheetSelect.innerHTML='<option>Primero seleccioná un archivo</option>'});document.querySelectorAll('[data-excel-rollback]').forEach(b=>b.addEventListener('click',()=>excelRollbackBatch(b.dataset.excelRollback)));if(window.NUBENTA_DRIVE_IMPORT_FILE){const f=window.NUBENTA_DRIVE_IMPORT_FILE;window.NUBENTA_DRIVE_IMPORT_FILE=null;excelReadFile(f)}}
 
@@ -2022,6 +2052,7 @@ $('#themeBtn').onclick=()=>applyNubentaTheme(document.body.classList.contains('l
 renderMenus();refreshTrialStatus();$('#pageTitle').textContent=modules[active][0];$('#pageSubtitle').textContent=modules[active][2];renderModule();initSidebar();initNubentaAssistant();
 </script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
 <script src="./google-drive-config.js"></script>
