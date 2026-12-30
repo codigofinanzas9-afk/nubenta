@@ -190,7 +190,7 @@ check("las recomendaciones por rubro cubren los 17 sectores y abren módulos exi
   assert.match(source, /function renderSectorRecommendations\(\)/);
   const mapping = source.match(/const NUBENTA_SECTOR_MODULES=\{([\s\S]*?)\n\};/);
   assert.ok(mapping, "Debe existir un mapa explícito de recomendaciones.");
-  const keys = [...mapping[1].matchAll(/^\s*([a-z_]+):\[/gm)].map(x => x[1]);
+  const keys = [...mapping[1].matchAll(/([a-z_]+):\\[[0-9,]+\\]/g)].map(x => x[1]);
   assert.equal(keys.length, 17, "Cada rubro debe tener recomendaciones.");
   for (const key of keys) {
     assert.match(source, new RegExp(key + ":\\[[0-9,]+\\]"));
