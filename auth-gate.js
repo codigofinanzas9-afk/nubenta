@@ -95,6 +95,18 @@
     return String(value == null ? "" : value).replace(/[^0-9]/g, "");
   }
 
+  function isValidCuit(value) {
+    var cuit = digits(value);
+    if (!/^\d{11}$/.test(cuit)) return false;
+    var weights = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+    var total = 0;
+    for (var i = 0; i < 10; i++) total += Number(cuit[i]) * weights[i];
+    var checkDigit = 11 - (total % 11);
+    if (checkDigit === 11) checkDigit = 0;
+    else if (checkDigit === 10) checkDigit = 9;
+    return checkDigit === Number(cuit[10]);
+  }
+
   function invoiceFingerprint(invoice) {
     if (invoice && invoice.fingerprint) return String(invoice.fingerprint);
     return [
@@ -161,11 +173,13 @@
     var sourceChannel = allowedSources.indexOf(invoice.sourceChannel) >= 0 ? invoice.sourceChannel : "manual";
 
     if (!company || !company.id) throw new Error("No hay una empresa activa para asociar la factura.");
-    if (!/^\d{11}$/.test(receiverCuit)) throw new Error("La empresa activa no tiene un CUIT receptor válido.");
-    if (!/^\d{11}$/.test(issuerCuit)) throw new Error("El CUIT del emisor no es válido.");
+    if (!isValidCuit(receiverCuit)) throw new Error("La empresa activa no tiene un CUIT receptor válido.");
+    if (!isValidCuit(issuerCuit)) throw new Error("El CUIT del emisor no es válido.");
+    if (!String(invoice.supplierName || "").trim()) throw new Error("Falta la razón social del proveedor.");
+    if (!String(invoice.invoiceType || "").trim()) throw new Error("Falta el tipo de comprobante.");
     if (!Number.isInteger(pointOfSale) || pointOfSale < 1 || pointOfSale > 99999) throw new Error("El punto de venta no es válido.");
     if (!/^\d+$/.test(invoiceNumber) || Number(invoiceNumber) <= 0) throw new Error("El número de comprobante no es válido.");
-    if (!invoice.issuedAt) throw new Error("Falta la fecha de emisión.");
+    if (!invoice.issuedAt || !/^\d{4}-\d{2}-\d{2}$/.test(String(invoice.issuedAt))) throw new Error("La fecha de emisión no es válida.");
     if (!Number.isFinite(totalAmount) || totalAmount <= 0) throw new Error("El total del comprobante debe ser mayor que cero.");
 
     var fingerprint = invoiceFingerprint(invoice);
@@ -285,6 +299,58 @@
     return { ok: true, invoice: result.rows[0] || invoice };
   }
 
+  async function syncPendingInvoices(invoices) {
+    if (!window.NUBENTA_INVOICE_DB_READY) {
+      return { ok: false, message: window.NUBENTA_INVOICE_DB_MESSAGE || "La bandeja central todavía no está disponible." };
+    }
+    var rows = (invoices || []).map(function (row) { return Object.assign({}, row); });
+    var pending = rows.filter(function (row) { return !row._dbId && row._cloudStatus !== "synced"; });
+    if (!pending.length) return { ok: true, rows: rows, synced: 0, failed: [] };
+
+    var batchResult = await persistInvoiceBatch(pending);
+    var syncedByFingerprint = new Map();
+    var failed = [];
+
+    if (batchResult.ok) {
+      (batchResult.rows || []).forEach(function (row) {
+        syncedByFingerprint.set(invoiceFingerprint(row), row);
+      });
+      (batchResult.duplicates || []).forEach(function (duplicate) {
+        if (duplicate.invoice) {
+          syncedByFingerprint.set(invoiceFingerprint(duplicate.invoice), Object.assign({}, duplicate.invoice, {
+            _dbId: duplicate.databaseId,
+            _cloudStatus: "synced"
+          }));
+        }
+      });
+      rows = rows.map(function (row) {
+        return syncedByFingerprint.get(invoiceFingerprint(row)) || row;
+      });
+      return { ok: true, rows: rows, synced: syncedByFingerprint.size, failed: [] };
+    }
+
+    // Un registro antiguo incompleto no debe bloquear la sincronización de los demás.
+    for (var i = 0; i < pending.length; i++) {
+      var item = pending[i];
+      var single = await persistInvoiceBatch([item]);
+      if (single.ok && single.rows && single.rows.length) {
+        syncedByFingerprint.set(invoiceFingerprint(item), single.rows[0]);
+      } else if (single.ok && single.duplicates && single.duplicates.length) {
+        var duplicate = single.duplicates[0];
+        syncedByFingerprint.set(invoiceFingerprint(item), Object.assign({}, item, {
+          _dbId: duplicate.databaseId,
+          _cloudStatus: "synced"
+        }));
+      } else {
+        failed.push({ invoiceId: item.id, message: single.message || "No se pudo sincronizar este comprobante." });
+      }
+    }
+    rows = rows.map(function (row) {
+      return syncedByFingerprint.get(invoiceFingerprint(row)) || row;
+    });
+    return { ok: true, rows: rows, synced: syncedByFingerprint.size, failed: failed };
+  }
+
   async function updateDatabaseInvoice(invoice, changes) {
     var sb = window.NUBENTA_SB;
     var companyId = window.NUBENTA_ACTIVE_COMPANY_ID;
@@ -323,6 +389,7 @@
   window.NUBENTA_PERSIST_INVOICE = persistInvoice;
   window.NUBENTA_PERSIST_INVOICE_BATCH = persistInvoiceBatch;
   window.NUBENTA_UPDATE_INVOICE = updateDatabaseInvoice;
+  window.NUBENTA_SYNC_PENDING_INVOICES = syncPendingInvoices;
 
   async function loadCompanyWorkspaceData(userId, companyId) {
     var result = await window.NUBENTA_SB.from("company_workspace_data")
