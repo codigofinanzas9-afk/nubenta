@@ -188,7 +188,7 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1
     from public.profiles p
@@ -198,7 +198,7 @@ as $
         or (p.subscription_status = 'trial' and p.trial_ends_at >= now())
       )
   );
-$;
+$$;
 
 create or replace function public.nubenta_company_can_write(p_company_id uuid)
 returns boolean
@@ -206,13 +206,13 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select public.nubenta_user_can_write()
     and public.nubenta_has_company_role(
       p_company_id,
       array['owner','admin','accountant','operator']
     );
-$;
+$$;
 
 create or replace function public.nubenta_company_admin_can_write(p_company_id uuid)
 returns boolean
@@ -220,10 +220,10 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select public.nubenta_user_can_write()
     and public.nubenta_has_company_role(p_company_id, array['owner','admin']);
-$;
+$$;
 
 revoke all on function public.nubenta_user_can_write() from public;
 revoke all on function public.nubenta_company_can_write(uuid) from public;
