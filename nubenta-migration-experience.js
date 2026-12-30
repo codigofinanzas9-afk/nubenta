@@ -34,7 +34,7 @@
    let matched=0,requiredMatched=0,matchedLabels=[];
    target.fields.forEach(function(field){
     const aliases=[norm(field[0]),norm(field[1])].concat((field[3]||[]).map(norm)).filter(Boolean);
-    const found=normalized.findIndex(function(h){return aliases.some(function(a){return a&&(h===a||(a.length>=4&&h.indexOf(a)>=0)||(h.length>=5&&a.indexOf(h)>=0))})});
+    const found=normalized.findIndex(function(h){return aliases.some(function(a){if(!a)return false;if(h===a)return true;/* Evita falsos positivos por fragmentos cortos como "rol" dentro de "control" o "alta" dentro de "falta". */return a.length>=6&&h.length>=6&&(h.indexOf(a)>=0||a.indexOf(h)>=0)})});
     if(found>=0){matched++;matchedLabels.push(field[1]);if(field[2])requiredMatched++}
    });
    const requiredRatio=required.length?requiredMatched/required.length:0,coverage=target.fields.length?matched/target.fields.length:0;
@@ -42,7 +42,7 @@
    const signalScore=signals.length?Math.min(1,signalHits/Math.min(3,signals.length)):0;
    const score=requiredRatio*.43+coverage*.17+signalScore*.40;
    return {key:key,target:target,score:score,matched:matched,requiredMatched:requiredMatched,requiredTotal:required.length,labels:matchedLabels,signalHits:signalHits};
-  }).filter(function(c){return c.matched>=2&&c.requiredMatched>=1&&c.score>=.46}).sort(function(a,b){return b.score-a.score});
+  }).filter(function(c){return c.matched>=2&&c.requiredMatched>=1&&c.score>=.62&&(c.key!=="hr_employees"&&c.key!=="fixed_assets"||c.signalHits>0)}).sort(function(a,b){return b.score-a.score});
   if(!candidates.length)return {key:null,candidates:[]};
   const best=candidates[0],second=candidates[1];
   if(!best.signalHits&&second&&second.score>=best.score-.12)return {key:null,ambiguous:true,candidates:candidates.slice(0,3)};
