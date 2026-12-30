@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
     paths:
+      - "soluciones/**"
+      - "nubenta-layout.css"
+      - "index.html"
       - "app.html"
       - "auth-gate.js"
       - "auth-confirm.html"
