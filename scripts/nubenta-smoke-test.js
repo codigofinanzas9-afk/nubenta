@@ -182,6 +182,24 @@ check("el panel inicial invita a configurar el rubro cuando la empresa aún no l
   assert.match(source, /data-home-open="\$\{t\[0\]\}"/);
 });
 
+check("las recomendaciones por rubro cubren los 17 sectores y abren módulos existentes", () => {
+  const start = app.indexOf("const NUBENTA_SECTOR_MODULES=");
+  const end = app.indexOf("function renderOnboardingGuide()", start + 20);
+  assert.ok(start >= 0 && end > start);
+  const source = app.slice(start, end);
+  assert.match(source, /function renderSectorRecommendations\(\)/);
+  const mapping = source.match(/const NUBENTA_SECTOR_MODULES=\{([\s\S]*?)\n\};/);
+  assert.ok(mapping, "Debe existir un mapa explícito de recomendaciones.");
+  const keys = [...mapping[1].matchAll(/^\s*([a-z_]+):\[/gm)].map(x => x[1]);
+  assert.equal(keys.length, 17, "Cada rubro debe tener recomendaciones.");
+  for (const key of keys) {
+    assert.match(source, new RegExp(key + ":\\[[0-9,]+\\]"));
+  }
+  assert.match(source, /data-module=/);
+  assert.match(app, /\$\{renderSectorRecommendations\(\)\}/);
+  assert.match(source, /no activan procesos ni realizan registros/);
+});
+
 check("la vista distingue la bandeja real del modo de demostración", () => {
   assert.match(app, /Modo demostración/);
   assert.match(app, /Datos ficticios/);
