@@ -77,7 +77,7 @@
    if(!best||quality>best.quality)best={index:i,headers:headers,detection:detection,quality:quality};
   }
   if(!best)return {index:0,headers:[],detection:{key:null,candidates:[],sheetKey:sheetKey},count:0};
-  return Object.assign(best,{count:Math.max(0,matrix.length-best.index-1)});
+  return Object.assign(best,{count:matrix.slice(best.index+1).filter(function(row){return row.some(function(v){return String(v??"").trim()!==""})}).length});
  }
  function showMatch(message,kind,meta,score){
   const box=document.getElementById("excelSmartMatch");if(!box)return;
