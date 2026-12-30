@@ -200,6 +200,25 @@ check("las recomendaciones por rubro cubren los 17 sectores y abren módulos exi
   assert.match(source, /no activan procesos ni realizan registros/);
 });
 
+check("la guía de controles operativos ofrece tres controles para los 17 rubros sin ejecutar registros", () => {
+  const start = app.indexOf("const NUBENTA_SECTOR_CONTROLS=");
+  const end = app.indexOf("function renderSectorRecommendations()", start + 20);
+  assert.ok(start >= 0 && end > start);
+  const source = app.slice(start, end);
+  const entries = [...source.matchAll(/([a-z_]+):\[\[/g)].map(x => x[1]);
+  assert.equal(entries.length, 17, "Cada rubro debe tener una guía operativa.");
+  for (const key of entries) {
+    assert.match(source, new RegExp(key + ":\\[\\['"));
+  }
+  const rendererStart = app.indexOf("function renderSectorRecommendations()");
+  const rendererEnd = app.indexOf("function renderOnboardingGuide()", rendererStart);
+  const renderer = app.slice(rendererStart, rendererEnd);
+  assert.match(renderer, /CONTROLES DE GESTIÓN SUGERIDOS/);
+  assert.match(renderer, /Rutina de control sugerida/);
+  assert.match(renderer, /no registra operaciones ni determina obligaciones contables o fiscales/);
+  assert.doesNotMatch(renderer, /\\bset\\s*\\(|persistInvoice|persistBatch/);
+});
+
 check("la vista distingue la bandeja real del modo de demostración", () => {
   assert.match(app, /Modo demostración/);
   assert.match(app, /Datos ficticios/);
