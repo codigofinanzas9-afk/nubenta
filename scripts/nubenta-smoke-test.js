@@ -233,7 +233,7 @@ check("la configuración inicial propone ingresos, gastos, compras y stock para 
   assert.match(source, /data-module="10"/);
   assert.match(source, /data-module="19"/);
   assert.match(source, /data-module="8"/);
-  assert.doesNotMatch(source, /localStorage|\\.from\\s*\\(|\\.insert\\s*\\(|persistInvoice|persistBatch/);
+  assert.doesNotMatch(source, /localStorage|\.from\s*\(|\.insert\s*\(|persistInvoice|persistBatch/);
 });
 
 check("la vista distingue la bandeja real del modo de demostración", () => {
