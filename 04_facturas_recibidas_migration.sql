@@ -81,7 +81,7 @@ create table if not exists public.supplier_invoices (
   cae text,
   cae_due_date date,
   source_channel text not null default 'manual'
-    check (source_channel in ('arca_portal_export','email','drive','upload','manual','api')),
+    check (source_channel in ('arca_portal_export','email','drive','upload','manual','api','spreadsheet_import')),
   source_reference text,
   fingerprint text not null,
   status text not null default 'pending_review'
@@ -103,6 +103,23 @@ create table if not exists public.supplier_invoices (
   constraint supplier_invoices_fingerprint_unique
     unique (company_id, fingerprint)
 );
+
+alter table public.supplier_invoices
+  add column if not exists line_description text,
+  add column if not exists management_category text,
+  add column if not exists classification_score numeric(5,2),
+  add column if not exists payment_status text not null default 'pending',
+  add column if not exists source_file_name text,
+  add column if not exists company_sector_snapshot text;
+
+alter table public.supplier_invoices
+  drop constraint if exists supplier_invoices_source_channel_check;
+
+alter table public.supplier_invoices
+  add constraint supplier_invoices_source_channel_check
+  check (source_channel in (
+    'arca_portal_export','email','drive','upload','manual','api','spreadsheet_import'
+  ));
 
 create index if not exists supplier_invoices_company_date_idx
   on public.supplier_invoices (company_id, issued_at desc);
