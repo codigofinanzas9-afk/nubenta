@@ -160,7 +160,7 @@ create policy "NUBENTA invoice operators insert"
 on public.supplier_invoices for insert
 to authenticated
 with check (
-  public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
+  public.nubenta_company_can_write(company_id)
   and created_by = auth.uid()
   and exists (
     select 1 from public.companies c
@@ -174,10 +174,10 @@ create policy "NUBENTA invoice operators update"
 on public.supplier_invoices for update
 to authenticated
 using (
-  public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
+  public.nubenta_company_can_write(company_id)
 )
 with check (
-  public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
+  public.nubenta_company_can_write(company_id)
 );
 
 -- El CUIT receptor queda como dato histórico del comprobante. Si la empresa
@@ -228,10 +228,7 @@ begin
     to authenticated
     with check (
       bucket_id = 'nubenta-company-invoices'
-      and public.nubenta_has_company_role(
-        (storage.foldername(name))[1]::uuid,
-        array['owner','admin','accountant','operator']
-      )
+      and public.nubenta_company_can_write((storage.foldername(name))[1]::uuid)
     );
   end if;
 
@@ -246,17 +243,11 @@ begin
     to authenticated
     using (
       bucket_id = 'nubenta-company-invoices'
-      and public.nubenta_has_company_role(
-        (storage.foldername(name))[1]::uuid,
-        array['owner','admin','accountant','operator']
-      )
+      and public.nubenta_company_can_write((storage.foldername(name))[1]::uuid)
     )
     with check (
       bucket_id = 'nubenta-company-invoices'
-      and public.nubenta_has_company_role(
-        (storage.foldername(name))[1]::uuid,
-        array['owner','admin','accountant','operator']
-      )
+      and public.nubenta_company_can_write((storage.foldername(name))[1]::uuid)
     );
   end if;
 
@@ -271,10 +262,7 @@ begin
     to authenticated
     using (
       bucket_id = 'nubenta-company-invoices'
-      and public.nubenta_has_company_role(
-        (storage.foldername(name))[1]::uuid,
-        array['owner','admin']
-      )
+      and public.nubenta_company_admin_can_write((storage.foldername(name))[1]::uuid)
     );
   end if;
 end $$;
