@@ -1539,6 +1539,23 @@ function bindHomeTrend(){
  if(!select||!target)return;
  select.onchange=()=>{target.innerHTML=renderHomeTrendChart(select.value)};
 }
+function renderOnboardingGuide(){
+ const sector=!!currentInvoiceSector(),accounts=get('accounts',[]),journal=get('journal',[]),bank=get('bank',[]),stock=get('stock',[]);
+ const catalog=accounts.length>0,activity=journal.length+bank.length+stock.length>0;
+ const steps=[
+  {done:sector,title:'Definí el rubro de tu empresa',detail:'Adaptá categorías y sugerencias a tu actividad.',module:32,action:'Configurar rubro'},
+  {done:catalog,title:'Prepará tu catálogo de cuentas',detail:'Organizá las cuentas para registrar operaciones.',module:10,action:'Configurar cuentas'},
+  {done:activity,title:'Cargá tu primera información',detail:'Importá un archivo o registrá tu primera operación.',module:30,action:'Importar información'}
+ ];
+ const completed=steps.filter(x=>x.done).length,percent=Math.round(completed/steps.length*100);
+ if(completed===steps.length)return '';
+ return `<section class="home-panel" style="margin:0 0 18px;padding:20px;border:1px solid var(--line,#dce5ee)">
+  <div class="home-panel-head"><div><span class="eyebrow">PUESTA EN MARCHA</span><h3>Dejá NUBENTA lista para tu empresa</h3><p class="home-panel-sub">Completá estos pasos en el orden que prefieras. Podés volver cuando quieras.</p></div><strong>${percent}%</strong></div>
+  <div style="height:7px;background:var(--surface-2,#edf2f7);border-radius:20px;overflow:hidden;margin:8px 0 16px"><div style="height:100%;width:${percent}%;background:linear-gradient(90deg,#1689a7,#25b889);border-radius:20px"></div></div>
+  <div class="home-onboarding-steps">${steps.map((step,i)=>`<div class="home-task"><span class="home-task-mark">${step.done?'✓':i+1}</span><div><strong>${esc(step.title)}</strong><p>${esc(step.detail)}</p></div><button class="btn ${step.done?'ghost':'secondary'}" type="button" data-home-open="${step.module}" ${step.done?'disabled':''}>${step.done?'Completado':step.action}</button></div>`).join('')}</div>
+  <p class="muted small" style="margin:12px 0 0">El avance se calcula con la configuración y los registros reales de esta empresa. NUBENTA no completa datos por su cuenta.</p>
+ </section>`;
+}
 function homeDashboard(){
  const k=get('kpis',{}),income=Number(k.income||0),expense=Number(k.expense||0),hasKpis=Object.prototype.hasOwnProperty.call(k,'income')||Object.prototype.hasOwnProperty.call(k,'expense'),profit=income-expense;
  const latest=get('financial_diagnostic_last',null),margin=latest?.ratios?.netMargin??(income?profit/income*100:null);
@@ -1578,6 +1595,7 @@ function homeDashboard(){
 
  return `${trialBanner()}
  <section class="home-hero home-hero-premium"><div class="home-hero-copy"><div class="eyebrow">CENTRO DE OPERACIONES · ARGENTINA</div><h2>${hello}${name?', '+esc(name):''}.</h2><p>Tu actividad empresarial, organizada en un solo lugar. Consultá los indicadores, revisá pendientes y accedé a tus herramientas.</p>${company?`<span class="home-company-chip">Empresa activa · ${esc(company)}</span>`:''}</div><div class="home-hero-actions"><button class="btn" type="button" data-home-open="30">↑ Subir Excel</button><button class="btn secondary" type="button" onclick="excelExportFinancialReport()">Descargar informe financiero</button><button class="btn ghost" type="button" data-home-open="0">Ver diagnóstico</button></div></section>
+ ${renderOnboardingGuide()}
  <div class="home-kpis home-kpis-premium">
   <div class="home-kpi"><div class="home-kpi-top"><span>Ingresos del período</span><span class="home-kpi-icon tone-blue">↗</span></div><div class="home-kpi-value">${hasKpis?money(income):'—'}</div><div class="home-kpi-foot">${hasKpis?'Según el último diagnóstico guardado':'Se completa al guardar un diagnóstico'}</div></div>
   <div class="home-kpi"><div class="home-kpi-top"><span>Gastos del período</span><span class="home-kpi-icon tone-green">↘</span></div><div class="home-kpi-value">${hasKpis?money(expense):'—'}</div><div class="home-kpi-foot">${hasKpis?'Costos y gastos informados':'Se completa al guardar un diagnóstico'}</div></div>
