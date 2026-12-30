@@ -57,73 +57,83 @@ readSheet = function(name){ baseReadSheet(name); renderSupplierInsights(name); }
 function findCol(patterns){return headers.find(h=>patterns.some(p=>p.test(norm(h))))}
 function supplierPct(v){const n=parseNum(v);return n===null?'—':(n*100).toLocaleString('es-AR',{maximumFractionDigits:1})+'%'}
 function supplierMoney(v){const n=parseNum(v);return n===null?'—':money(n)}
+function supplierCard(label,value,detail){return '<div class="rounded-xl bg-slate-50 p-4"><div class="text-xs muted">'+escapeHtml(label)+'</div><div class="text-xl font-extrabold mt-2">'+escapeHtml(value)+'</div><div class="text-[11px] muted mt-1">'+escapeHtml(detail)+'</div></div>'}
+function supplierNote(title,body,kind){const cls=kind==='warn'?'border-amber-200 bg-amber-50':kind==='good'?'border-teal-100 bg-teal-50':'border-slate-100 bg-slate-50';return '<div class="rounded-xl border '+cls+' p-3 text-sm leading-6"><b>'+escapeHtml(title)+'.</b> '+escapeHtml(body)+'</div>'}
+function supplierSection(matrix,headerRow,startRow,endRow){const hs=matrix[headerRow]||[];return matrix.slice(startRow,endRow).filter(r=>r&&r.some(v=>String(v??'').trim()!=='')).map(r=>Object.fromEntries(hs.map((h,i)=>[String(h||('Columna '+(i+1))),r[i]??'']))).filter(r=>Object.values(r).some(v=>String(v??'').trim()!==''))}
 function renderSupplierInsights(name){
- const panel=$('#supplierInsights'),body=$('#supplierBody'); if(!panel||!wb)return;
- const n=norm(name), product=findCol([/^producto$/,/articulo/]), priceA=findCol([/precio.*2025/,/precio.*anterior/,/precio.*crucianelli/]), priceB=findCol([/precio.*2026/,/precio.*actual/,/precio.*puntofresco/]), pct=findCol([/incremento/,/variacion/]), discount=findCol([/descuento/]), saving=findCol([/ahorro/]), better=findCol([/conveniente/]);
- const supplierLike=/waggon|san jose|crucianelli|punto fresco|proveedor/.test(n) || !!(priceA&&priceB&&product);
- if(!supplierLike){panel.classList.add('hidden');return}
- panel.classList.remove('hidden');
- // Remove section titles, repeated headers and summary/footer rows from calculations.
- const clean=rows.filter(r=>{
-  const p=String(product?r[product]:(Object.values(r)[0]||'')).trim();
-  const pn=norm(p);
-  if(!pn||/^(resumen|informe|total|productoscomparables|incrementopromedio|incrementomaximo|incrementominimo|productosquesubieron|masbarato|mascaro|losproductos)/.test(pn))return false;
-  if(headers.some(h=>norm(String(r[h]||''))===norm(h)))return false;
-  return true;
- });
- const cards=[],notes=[];
- const pctValues=pct?clean.map(r=>parseNum(r[pct])).filter(v=>v!==null):[];
- if(pctValues.length){
-  const avg=pctValues.reduce((a,b)=>a+b,0)/pctValues.length;
-  cards.push(['Variación promedio',supplierPct(avg),'Promedio de filas con porcentaje numérico']);
-  cards.push(['Aumentaron',String(pctValues.filter(v=>v>0).length),'Productos con variación positiva']);
-  cards.push(['Disminuyeron',String(pctValues.filter(v=>v<0).length),'Productos con variación negativa']);
-  cards.push(['Sin cambio',String(pctValues.filter(v=>v===0).length),'Productos con variación igual a cero']);
- }
- if(discount){
-  const d=clean.map(r=>parseNum(r[discount])).filter(v=>v!==null);
-  if(d.length){cards.push(['Descuento promedio',supplierPct(d.reduce((a,b)=>a+b,0)/d.length),'Solo celdas numéricas; no incluye textos'])}
- }
- if(priceA&&priceB&&product){
-  const comparisons=clean.map(r=>({p:String(r[product]||''),a:parseNum(r[priceA]),b:parseNum(r[priceB])})).filter(x=>x.p&&x.a!==null&&x.b!==null);
-  if(comparisons.length){
-   const aWins=comparisons.filter(x=>x.a<x.b).length,bWins=comparisons.filter(x=>x.b<x.a).length,ties=comparisons.length-aWins-bWins;
-   cards.push(['Comparables con dos precios',String(comparisons.length),'Ambos importes están presentes']);
-   cards.push(['Menor precio período/proveedor A',String(aWins),'Comparación aritmética por producto']);
-   cards.push(['Menor precio período/proveedor B',String(bWins),'Comparación aritmética por producto']);
-   if(ties)cards.push(['Mismo precio',String(ties),'Sin diferencia aritmética']);
+ const panel=$('#supplierInsights'),body=$('#supplierBody');if(!panel||!wb)return;
+ const n=norm(name),isW=/waggon/.test(n),isSJ=/sanjose/.test(n),isCr=/crucianelli/.test(n)&&!n.includes('vs'),isPF=/puntofresco/.test(n),isCompare=/crucianellivspfresco|crucianellivspuntofresco/.test(n);
+ const relevant=isW||isSJ||isCr||isPF||isCompare;
+ if(!relevant){panel.classList.add('hidden');return}panel.classList.remove('hidden');
+ const product=findCol([/^producto$/,/articulo/])||headers.find(h=>norm(h)==='columna2');
+ const pct=findCol([/incremento/,/variacion/]),difference=findCol([/^diferencia/]),discount=findCol([/descuento/]);
+ const priceCols=headers.filter(h=>/precio/.test(norm(h)));
+ const clean=rows.filter(r=>{const p=String(product?r[product]:(Object.values(r)[0]||'')).trim();const pn=norm(p);return !!pn&&!/^(resumen|informe|productoscomparables|incrementopromedio|incrementomaximo|incrementominimo|productosquesubieron|masbarato|mascaro|evolucionmismodescuento|comprasporbolsacajonsindescuentoregistrado)$/.test(pn)&&!headers.some(h=>norm(String(r[h]||''))===norm(h))});
+ const cards=[],notes=[],actions=[],tables=[];
+ if(isW||isSJ||isCr){
+  const vals=clean.map(r=>parseNum(pct?r[pct]:null)).filter(v=>v!==null);
+  const ups=vals.filter(v=>v>0),downs=vals.filter(v=>v<0),zeros=vals.filter(v=>v===0);
+  if(vals.length){const avg=vals.reduce((a,b)=>a+b,0)/vals.length;cards.push(supplierCard('Variación promedio',supplierPct(avg),vals.length+' comparaciones numéricas válidas'));cards.push(supplierCard('Aumentos',String(ups.length),'Registros con variación positiva'));cards.push(supplierCard('Disminuciones',String(downs.length),'Registros con variación negativa'));cards.push(supplierCard('Sin cambio numérico',String(zeros.length),'Solo valores numéricos iguales a cero'))}
+  if(isW||isSJ){
+   const p2025=priceCols.find(h=>/2025|juldi/.test(norm(h)))||priceCols[0],p2026=priceCols.find(h=>/2026|enejul/.test(norm(h)))||priceCols[1];
+   const ranked=clean.map(r=>({p:String(r[product]||''),v:parseNum(r[pct]),d:parseNum(difference),old:parseNum(r[p2025]),now:parseNum(r[p2026])})).filter(x=>x.p&&x.v!==null).sort((a,b)=>b.v-a.v).slice(0,5);
+   if(ranked.length)tables.push('<div class="mt-4"><h4 class="font-bold text-sm mb-2">Mayores variaciones detectadas</h4><div class="overflow-auto"><table><thead><tr><th>Producto</th><th>Variación</th><th>Diferencia informada</th></tr></thead><tbody>'+ranked.map(x=>'<tr><td>'+escapeHtml(x.p)+'</td><td>'+supplierPct(x.v)+'</td><td>'+supplierMoney(x.d)+'</td></tr>').join('')+'</tbody></table></div></div>');
+   if(isW){notes.push(supplierNote('Qué significa','En los 36 productos comparables, 30 aumentaron, 4 bajaron y 2 quedaron iguales. El promedio de variación es 15,3%; no significa que cada producto haya aumentado ese porcentaje.','info'));actions.push(supplierNote('Oportunidad','Revisar primero los productos con mayores aumentos y solicitar cotización alternativa para esos artículos. Los descensos y precios estables también merecen seguimiento.','good'))}
+   if(isSJ){notes.push(supplierNote('Qué significa','Los 12 productos comparables aumentaron. La variación promedio es 16,8%; el rango observado va aproximadamente de 9,7% a 29,4%.','info'));actions.push(supplierNote('Oportunidad','Priorizar renegociación o segunda cotización en los productos con mayor variación; comprobar si los aumentos responden a cambios de marca, calidad, volumen o presentación.','good'))}
+   actions.push(supplierNote('Antes de decidir','La comparación es nominal entre julio-diciembre de 2025 y enero-julio de 2026. No ajusta por inflación, impuestos, flete, bonificaciones, calidad ni condiciones de pago.','warn'));
+  }
+  if(isCr){
+   const stable=clean.filter(r=>/sin\\s*var/i.test(String(difference?r[difference]:''))).length;
+   const numericRows=clean.filter(r=>parseNum(r[pct])!==null);
+   const missingBase=clean.filter(r=>priceCols.length>1&&parseNum(r[priceCols[0]])===null&&parseNum(r[priceCols[1]])!==null).length;
+   cards.push(supplierCard('Sin variación declarada',String(stable),'Texto del archivo; no convertido a 0%'));
+   cards.push(supplierCard('Sin precio anterior comparable',String(missingBase),'No permite calcular aumento histórico'));
+   notes.push(supplierNote('Qué significa','El promedio de 22,4% se calcula solo sobre 7 variaciones porcentuales numéricas. El archivo también informa productos “sin variación dentro del semestre”; esos textos no se convierten en cero ni entran en el promedio.','info'));
+   if(numericRows.length){const top=numericRows.map(r=>({p:r[product],v:parseNum(r[pct]),d:parseNum(difference)})).sort((a,b)=>b.v-a.v).slice(0,5);tables.push('<div class="mt-4"><h4 class="font-bold text-sm mb-2">Mayores aumentos numéricos</h4><div class="overflow-auto"><table><thead><tr><th>Producto</th><th>Variación</th><th>Diferencia</th></tr></thead><tbody>'+top.map(x=>'<tr><td>'+escapeHtml(x.p)+'</td><td>'+supplierPct(x.v)+'</td><td>'+supplierMoney(x.d)+'</td></tr>').join('')+'</tbody></table></div></div>')}
+   actions.push(supplierNote('Antes de decidir','Hay productos con precio solo en una de las columnas o sin precio anterior. No se puede concluir que esos productos no aumentaron: falta una base comparable.','warn'));
   }
  }
- if(saving){
-  const sums=clean.map(r=>parseNum(r[saving])).filter(v=>v!==null);
-  if(sums.length)cards.push(['Ahorro/diferencia listada',supplierMoney(sums.reduce((a,b)=>a+b,0)),'Suma informativa; verificar cantidades y unidades']);
+ if(isPF){
+  const matrix=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:true});
+  const baseRows=matrix.slice(5,116).filter(r=>String(r[1]||'').trim()&&parseNum(r[2])!==null&&parseNum(r[3])!==null);
+  const discounts=baseRows.map(r=>parseNum(r[4])).filter(v=>v!==null);
+  const withDiscount=discounts.filter(v=>v>0),noDiscount=discounts.filter(v=>v===0);
+  if(discounts.length){cards.push(supplierCard('Descuento promedio',supplierPct(discounts.reduce((a,b)=>a+b,0)/discounts.length),discounts.length+' filas numéricas del primer bloque'));cards.push(supplierCard('Con descuento',String(withDiscount.length),'Descuento registrado mayor a 0'));cards.push(supplierCard('Sin descuento',String(noDiscount.length),'Precio lista igual al precio final en el registro'))}
+  const evol= supplierSection(matrix,138,139,147);
+  const evProduct=Object.keys(evol[0]||{}).find(h=>norm(h)==='producto')||'Producto';
+  const evVar=Object.keys(evol[0]||{}).find(h=>/variacion%/.test(norm(h)))||'Variación %';
+  const evResult=Object.keys(evol[0]||{}).find(h=>norm(h)==='resultado')||'Resultado';
+  const evPrice0=Object.keys(evol[0]||{}).find(h=>norm(h)==='precioinicial')||'Precio inicial';
+  const evPrice1=Object.keys(evol[0]||{}).find(h=>norm(h)==='precioposterior')||'Precio posterior';
+  const up=evol.filter(r=>/aumento/.test(norm(r[evResult]))),down=evol.filter(r=>/disminuy/.test(norm(r[evResult]))),same=evol.filter(r=>/sin cambio/.test(norm(r[evResult])));
+  cards.push(supplierCard('Evolución con mismo descuento',String(evol.length),'Filas de la sección específica del archivo'));
+  cards.push(supplierCard('Aumentó / bajó / igual',up.length+' / '+down.length+' / '+same.length,'Según resultado declarado en la hoja'));
+  notes.push(supplierNote('Qué significa','El primer bloque combina descuentos de 20%, 15% y 0%; el promedio se calcula sobre los porcentajes numéricos, no sobre textos como “Descuento aplicado”.','info'));
+  if(evol.length){tables.push('<div class="mt-4"><h4 class="font-bold text-sm mb-2">Evolución con el mismo descuento</h4><div class="overflow-auto"><table><thead><tr><th>Producto</th><th>Precio inicial</th><th>Precio posterior</th><th>Variación</th><th>Resultado</th></tr></thead><tbody>'+evol.map(r=>'<tr><td>'+escapeHtml(r[evProduct])+'</td><td>'+supplierMoney(r[evPrice0])+'</td><td>'+supplierMoney(r[evPrice1])+'</td><td>'+supplierPct(r[evVar])+'</td><td>'+escapeHtml(r[evResult])+'</td></tr>').join('')+'</tbody></table></div></div>')}
+  const bulk=matrix.slice(117,130).filter(r=>String(r[1]||'').trim()&&parseNum(r[2])!==null);
+  cards.push(supplierCard('Precios por bolsa/cajón',String(bulk.length),'Registros separados; no se mezclan con el bloque de descuentos'));
+  const dup={};baseRows.forEach(r=>{const k=norm(r[1]);if(k)dup[k]=(dup[k]||0)+1});const repeated=Object.entries(dup).filter(x=>x[1]>1);
+  if(repeated.length)notes.push(supplierNote('Control de duplicados',repeated.length+' nombres de productos aparecen más de una vez en el bloque de descuentos. Pueden corresponder a listas, fechas o presentaciones distintas; no se consolidan automáticamente.','warn'));
+  actions.push(supplierNote('Oportunidad','Revisar los productos que aparecen con 15% o 20% de descuento y contrastar el precio final con otras cotizaciones. El descuento por sí solo no demuestra que el precio final sea el más bajo.','good'));
+  actions.push(supplierNote('Antes de decidir','Las compras por bolsa/cajón tienen presentaciones distintas y no incluyen un descuento comparable en esa sección. Confirmar kilos, unidades por envase, calidad, fecha y entrega.','warn'));
  }
- if(better){
-  const counts={};clean.forEach(r=>{const v=String(r[better]||'').trim();if(v)counts[v]=(counts[v]||0)+1});
-  if(Object.keys(counts).length)notes.push('Resultado consignado en el archivo: '+Object.entries(counts).map(x=>x[0]+' ('+x[1]+')').join(', ')+'.');
+ if(isCompare){
+  const pA=findCol([/preciocrucianelli/]),pB=findCol([/preciopuntofresco/]),saving=findCol([/ahorro/]),savingPct=findCol([/ahorro/]),winner=findCol([/masconveniente/]);
+  const unit=headers.find(h=>/unidad|presentacion/.test(norm(h)))||headers[3];
+  const comparable=clean.map(r=>({p:String(r[product]||''),a:parseNum(r[pA]),b:parseNum(r[pB]),unit:String(r[unit]||''),save:parseNum(r[saving]),pct:parseNum(r[savingPct]),winner:String(r[winner]||'')})).filter(x=>x.p&&x.a!==null&&x.b!==null);
+  const a=comparable.filter(x=>/crucianelli/.test(norm(x.winner))).length,b=comparable.filter(x=>/puntofresco/.test(norm(x.winner))).length,t=comparable.filter(x=>/igual/.test(norm(x.winner))).length;
+  const totalSaving=comparable.reduce((s,x)=>s+(x.save||0),0);
+  cards.push(supplierCard('Productos comparados',String(comparable.length),'Según la tabla comparativa del archivo'));
+  cards.push(supplierCard('Más barato Crucianelli',String(a),'Resultado informado en la hoja'));
+  cards.push(supplierCard('Más barato Punto Fresco',String(b),'Resultado informado en la hoja'));
+  cards.push(supplierCard('Diferencia neta listada',supplierMoney(totalSaving),'Suma de diferencias; no equivale a ahorro real de compra'));
+  tables.push('<div class="mt-4"><h4 class="font-bold text-sm mb-2">Comparación por producto</h4><div class="overflow-auto"><table><thead><tr><th>Producto</th><th>Precio Crucianelli</th><th>Precio Punto Fresco</th><th>Presentación indicada</th><th>Resultado</th></tr></thead><tbody>'+comparable.map(x=>'<tr><td>'+escapeHtml(x.p)+'</td><td>'+supplierMoney(x.a)+'</td><td>'+supplierMoney(x.b)+'</td><td>'+escapeHtml(x.unit)+'</td><td>'+escapeHtml(x.winner)+'</td></tr>').join('')+'</tbody></table></div></div>');
+  notes.push(supplierNote('Qué significa','La hoja compara 9 productos: 7 figuran más económicos en Crucianelli, 1 en Punto Fresco y 1 con igual precio. La suma aritmética de las diferencias listadas es $21.330,30, pero no debe interpretarse como ahorro efectivo sin validar cantidades y equivalencias.','info'));
+  actions.push(supplierNote('Oportunidad','Solicitar cotización o negociar con base en los productos donde aparece una diferencia favorable; usar la tabla como lista de revisión, no como orden automática de compra.','good'));
+  actions.push(supplierNote('Antes de decidir','La columna de presentación incluye paquete, cajón, bolsa y paquete/atado. Verificar peso neto, unidades, calidad y condiciones de entrega para cada par. En particular, no comparar un cajón con una bolsa si no se conoce su contenido equivalente.','warn'));
  }
- if(/waggon|san jose/.test(n)){
-  notes.push('La comparación corresponde a los períodos declarados en la hoja (julio–diciembre 2025 frente a enero–julio 2026). Es una variación nominal: no representa por sí sola inflación, calidad ni cambio de volumen.');
- }
- if(/crucianelli/.test(n)&&!/vs/.test(n)){
-  notes.push('Los textos “sin variación dentro del semestre” se mantienen como estado descriptivo y quedan fuera de los promedios porcentuales. No se interpretan como cero.');
- }
- if(/puntofresco/.test(n)){
-  notes.push('La hoja contiene secciones con estructuras diferentes (precios con descuento, compras por bolsa/cajón y evolución). Sus filas no deben mezclarse como si fueran una única lista homogénea; revisar la sección antes de comparar.');
-  const dup={};clean.forEach(r=>{const k=norm(r[product]||'');if(k)dup[k]=(dup[k]||0)+1});
-  const repeated=Object.entries(dup).filter(x=>x[1]>1);
-  if(repeated.length)notes.push('Hay nombres de productos repetidos ('+repeated.length+' nombres con más de una fila). Pueden ser presentaciones o períodos distintos; no se consolidan automáticamente.');
- }
- if(/crucianellivspuntofresco/.test(n)){
-  notes.push('La hoja ya presenta una comparación preparada. NUBENTA muestra el resultado declarado, pero exige validar que las presentaciones y unidades sean equivalentes antes de recomendar una compra.');
-  const rowsTable=clean.filter(r=>product&&r[product]&&parseNum(r[priceA])!==null&&parseNum(r[priceB])!==null);
-  if(rowsTable.length){
-   body.innerHTML='<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">'+cards.map(x=>'<div class="rounded-xl bg-slate-50 p-4"><div class="text-xs muted">'+escapeHtml(x[0])+'</div><div class="text-xl font-extrabold mt-2">'+escapeHtml(x[1])+'</div><div class="text-[11px] muted mt-1">'+escapeHtml(x[2])+'</div></div>').join('')+'</div><div class="mt-4 overflow-auto"><table><thead><tr><th>Producto</th><th>Precio Crucianelli</th><th>Precio Punto Fresco</th><th>Diferencia indicada</th><th>Resultado informado</th></tr></thead><tbody>'+rowsTable.map(r=>'<tr><td>'+escapeHtml(r[product])+'</td><td>'+escapeHtml(supplierMoney(r[priceA]))+'</td><td>'+escapeHtml(supplierMoney(r[priceB]))+'</td><td>'+escapeHtml(saving?supplierMoney(r[saving]):'—')+'</td><td>'+escapeHtml(better?r[better]:'—')+'</td></tr>').join('')+'</tbody></table></div><div class="mt-4 space-y-2">'+notes.map(x=>'<div class="rounded-xl border border-slate-100 p-3 text-sm leading-6">• '+escapeHtml(x)+'</div>').join('')+'</div>';
-   return;
-  }
- }
- if(!cards.length)cards.push(['Registros de la hoja',String(clean.length),'No hay suficientes columnas numéricas reconocibles para indicadores específicos.']);
- body.innerHTML='<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">'+cards.map(x=>'<div class="rounded-xl bg-slate-50 p-4"><div class="text-xs muted">'+escapeHtml(x[0])+'</div><div class="text-xl font-extrabold mt-2">'+escapeHtml(x[1])+'</div><div class="text-[11px] muted mt-1">'+escapeHtml(x[2])+'</div></div>').join('')+'</div><div class="mt-4 space-y-2">'+notes.map(x=>'<div class="rounded-xl border border-slate-100 p-3 text-sm leading-6">• '+escapeHtml(x)+'</div>').join('')+'</div><div class="mt-4 text-xs muted">Criterio NUBENTA: una diferencia de precio no alcanza para recomendar un proveedor si no se validaron unidad, presentación, cantidad, calidad, entrega y condiciones comerciales.</div>';
+ if(!cards.length)cards.push(supplierCard('Registros revisables',String(clean.length),'No hay suficientes campos para una conclusión cuantitativa.'));
+ body.innerHTML='<div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">'+cards.join('')+'</div>'+notes.join('')+tables.join('')+actions.join('')+'<div class="mt-4 text-xs muted">Método: cálculos descriptivos sobre los valores numéricos disponibles. Las recomendaciones se presentan como oportunidades de revisión, no como decisiones automáticas de compra.</div>';
 }
 })();
 </script></body></html>
