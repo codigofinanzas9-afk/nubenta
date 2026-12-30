@@ -15,6 +15,9 @@
   var authBusy = false;
   var bootingUserId = null;
   var authSubscription = null;
+  var recoveryForm = null;
+  var recoveryMode = false;
+  var recoverySession = null;
   var activeMemberships = [];
   var activeCompanies = [];
   var connectionPill = null;
@@ -30,6 +33,107 @@
     authMessage.textContent = message;
     authMessage.classList.add("visible");
     authMessage.classList.toggle("auth-error", kind === "error");
+  }
+
+  function authRedirectUrl() {
+    var url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+    return url.origin + url.pathname;
+  }
+
+  function ensurePasswordRecoveryForm() {
+    if (recoveryForm) return recoveryForm;
+    var card = authGate && authGate.querySelector(".auth-card");
+    if (!card) throw new Error("No se encontró el panel de acceso para recuperar la contraseña.");
+
+    recoveryForm = document.createElement("form");
+    recoveryForm.id = "authRecoveryForm";
+    recoveryForm.className = "auth-form auth-recovery-form";
+    recoveryForm.hidden = true;
+    recoveryForm.innerHTML =
+      '<div><label for="authNewPassword">Nueva contraseña</label><input id="authNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Mínimo 8 caracteres"></div>' +
+      '<div><label for="authConfirmPassword">Repetir nueva contraseña</label><input id="authConfirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Volvé a escribirla"></div>' +
+      '<div class="auth-actions"><button class="btn" id="authRecoverySubmit" type="submit">Guardar nueva contraseña</button></div>';
+
+    card.insertBefore(recoveryForm, authMessage || null);
+    recoveryForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (authBusy) return;
+      var password = $("#authNewPassword") && $("#authNewPassword").value || "";
+      var confirmPassword = $("#authConfirmPassword") && $("#authConfirmPassword").value || "";
+      if (password.length < 8) {
+        showMessage("La nueva contraseña debe tener al menos 8 caracteres.", "error");
+        return;
+      }
+      if (password !== confirmPassword) {
+        showMessage("Las contraseñas no coinciden. Revisá ambas y volvé a intentar.", "error");
+        return;
+      }
+      if (!window.NUBENTA_SB || !window.NUBENTA_SB.auth) {
+        showMessage("La conexión segura no está disponible. Recargá la página y volvé a abrir el enlace.", "error");
+        return;
+      }
+
+      authBusy = true;
+      var submit = $("#authRecoverySubmit");
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Actualizando…";
+      }
+      try {
+        var updated = await window.NUBENTA_SB.auth.updateUser({ password: password });
+        if (updated.error) throw updated.error;
+
+        recoveryMode = false;
+        recoverySession = null;
+        recoveryForm.hidden = true;
+        if (authForm) authForm.style.display = "";
+        var tabs = authGate.querySelector(".auth-tabs");
+        if (tabs) tabs.style.display = "";
+        setAuthMode("login");
+        showMessage("Tu contraseña se actualizó correctamente. Ya podés ingresar a NUBENTA.", "success");
+
+        var sessionResult = await window.NUBENTA_SB.auth.getSession();
+        if (sessionResult.error) throw sessionResult.error;
+        var session = sessionResult.data && sessionResult.data.session;
+        if (session) await handleSession(session);
+      } catch (error) {
+        showMessage(error.message || "No se pudo actualizar la contraseña. Volvé a abrir el enlace de recuperación.", "error");
+      } finally {
+        authBusy = false;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = "Guardar nueva contraseña";
+        }
+      }
+    });
+    return recoveryForm;
+  }
+
+  function enterPasswordRecovery(session) {
+    if (!session || !session.user) {
+      showMessage("El enlace de recuperación venció o ya fue utilizado. Solicitá uno nuevo desde «Olvidé mi contraseña».", "error");
+      setAuthMode("login");
+      return;
+    }
+    recoveryMode = true;
+    recoverySession = session;
+    lockApplication();
+    var form = ensurePasswordRecoveryForm();
+    if (authForm) authForm.style.display = "none";
+    var tabs = authGate && authGate.querySelector(".auth-tabs");
+    if (tabs) tabs.style.display = "none";
+    var heading = $("#authHeading");
+    var intro = $("#authIntro");
+    if (heading) heading.textContent = "Creá una nueva contraseña";
+    if (intro) intro.textContent = "Elegí una contraseña segura para volver a ingresar a tu espacio de NUBENTA.";
+    form.hidden = false;
+    showMessage("El enlace fue validado. Ingresá y confirmá tu nueva contraseña.", "success");
+    window.setTimeout(function () {
+      var field = $("#authNewPassword");
+      if (field) field.focus();
+    }, 0);
   }
 
   function setBusy(value, label) {
@@ -734,7 +838,7 @@
               password: password,
               options: {
                 data: { full_name: fullName, company_name: companyName },
-                emailRedirectTo: window.location.origin + window.location.pathname
+                emailRedirectTo: authRedirectUrl()
               }
             });
             if (signup.error) throw signup.error;
@@ -765,7 +869,7 @@
       try {
         var result = await window.NUBENTA_SB.auth.signInWithOAuth({
           provider: "google",
-          options: { redirectTo: window.location.origin + window.location.pathname }
+          options: { redirectTo: authRedirectUrl() }
         });
         if (result.error) throw result.error;
       } catch (error) {
@@ -785,7 +889,7 @@
       setBusy(true, "Enviando enlace…");
       try {
         var result = await window.NUBENTA_SB.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + window.location.pathname
+          redirectTo: authRedirectUrl()
         });
         if (result.error) throw result.error;
         showMessage("Si el correo está registrado, vas a recibir un enlace para recuperar tu contraseña.", "success");
@@ -805,6 +909,7 @@
     var style = document.createElement("style");
     style.id = "nubentaAccountStyles";
     style.textContent =
+      ".auth-recovery-form[hidden]{display:none!important}" +
       ".nubenta-account-tools{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto}" +
       ".nubenta-account-email{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px}" +
       ".nubenta-company-label{color:var(--muted);font-size:11px;font-weight:700}" +
@@ -834,24 +939,47 @@
 
     try {
       window.NUBENTA_SB = window.supabase.createClient(config.url, config.anonKey, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          flowType: "pkce"
+        }
       });
       injectAccountStyles();
       ensureAccountControls();
       initAuthEvents();
 
-      var sessionResult = await window.NUBENTA_SB.auth.getSession();
-      if (sessionResult.error) throw sessionResult.error;
-
+      var recoveryEventSeen = false;
       var authChange = window.NUBENTA_SB.auth.onAuthStateChange(function (event, session) {
-        window.setTimeout(function () { handleSession(session).catch(function (error) {
-          console.error("NUBENTA auth state:", error);
-          showMessage(error.message || "No se pudo cargar la cuenta.", "error");
-        }); }, 0);
+        if (event === "PASSWORD_RECOVERY") recoveryEventSeen = true;
+        var recoveryEvent = event === "PASSWORD_RECOVERY";
+        var wasInRecovery = recoveryMode || recoveryEvent;
+        window.setTimeout(function () {
+          if (recoveryEvent) {
+            enterPasswordRecovery(session);
+            return;
+          }
+          if (wasInRecovery) {
+            if (session) recoverySession = session;
+            return;
+          }
+          handleSession(session).catch(function (error) {
+            console.error("NUBENTA auth state:", error);
+            showMessage(error.message || "No se pudo cargar la cuenta.", "error");
+          });
+        }, 0);
       });
       authSubscription = authChange && authChange.data && authChange.data.subscription;
 
-      await handleSession(sessionResult.data && sessionResult.data.session);
+      var sessionResult = await window.NUBENTA_SB.auth.getSession();
+      if (sessionResult.error) throw sessionResult.error;
+      var restoredSession = sessionResult.data && sessionResult.data.session;
+      if (recoveryEventSeen || recoveryMode) {
+        enterPasswordRecovery(restoredSession || recoverySession);
+      } else {
+        await handleSession(restoredSession);
+      }
     } catch (error) {
       console.error("NUBENTA auth init:", error);
       showMessage("No se pudo iniciar la conexión segura. " + (error.message || ""), "error");
