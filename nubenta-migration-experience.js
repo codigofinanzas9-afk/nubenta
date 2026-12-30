@@ -80,7 +80,7 @@
    const sourcePlatform=document.getElementById("excelSourcePlatform")?.value||state.sourcePlatform||"excel",detectedTarget=state.detectedTarget||state.target||"";
    const result=await nativeExcelCommitImport();
    const batches=get("excel_import_batches",[]),created=batches.find(function(b){return !before.has(b.id)});
-   if(created){created.sourcePlatform=sourcePlatform;created.detectedTarget=detectedTarget;set("excel_import_batches",batches)}
+   if(created){created.sourcePlatform=sourcePlatform;created.detectedTarget=detectedTarget;set("excel_import_batches",batches);renderModule()}
    return result;
   };
  }
