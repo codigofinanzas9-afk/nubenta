@@ -26,6 +26,7 @@ La aplicación ahora utiliza \`auth-gate.js\` para inicializar Supabase y gestio
 - Restauración de sesión.
 - Selección de empresa activa y lectura del rol.
 - Acceso de solo consulta cuando la prueba de 15 días terminó y no existe una suscripción activa.
+- Las políticas RLS también validan el estado de prueba/suscripción en el servidor mediante `nubenta_user_can_write()`, `nubenta_company_can_write()` y `nubenta_company_admin_can_write()`. El bloqueo no depende únicamente de la interfaz.
 
 En **Authentication → URL Configuration**, configurá la URL del sitio y las URLs de redirección correspondientes al entorno donde esté publicada la aplicación. Para el dominio propio, agregá \`https://nubenta.com.ar/app.html\` solo cuando el dominio esté efectivamente apuntando al sitio publicado. Agregá también la URL de desarrollo que uses.
 
