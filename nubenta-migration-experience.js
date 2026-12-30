@@ -113,4 +113,7 @@
  const observer=new MutationObserver(function(){enhanceExcelUI()});
  const content=document.getElementById("content");if(content)observer.observe(content,{childList:true,subtree:true});
  enhanceExcelUI();
+ // El HTML inicial ya dibujó el panel antes de que cargara este complemento diferido.
+ // Volvemos a pintar el inicio para mostrar el acceso de migración desde el primer ingreso.
+ if(typeof active!=="undefined"&&active===18&&typeof renderModule==="function")renderModule();
 })();
