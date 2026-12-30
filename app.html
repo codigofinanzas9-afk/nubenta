@@ -1354,7 +1354,7 @@ async function saveInvoiceSector(){
   if(typeof window.NUBENTA_UPDATE_INVOICE==='function'){
    for(const invoice of rows){
     if(invoice._dbId&&invoice.classificationSource==='sector_suggestion'){
-     const sync=await window.NUBENTA_UPDATE_INVOICE(invoice,{managementCategory:invoice.managementCategory});
+     const sync=await window.NUBENTA_UPDATE_INVOICE(invoice,{managementCategory:invoice.managementCategory,classificationScore:invoice.classificationScore});
      if(!sync.ok)invoiceSyncFailed=true;
     }
    }
