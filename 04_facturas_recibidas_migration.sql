@@ -9,6 +9,12 @@ begin;
 alter table public.companies
   add column if not exists tax_id text;
 
+alter table public.companies
+  add column if not exists business_sector text;
+
+comment on column public.companies.business_sector is
+  'Actividad principal elegida para adaptar flujos y sugerencias de gestión. No reemplaza la actividad fiscal declarada.';
+
 create or replace function public.nubenta_valid_cuit(p_cuit text)
 returns boolean
 language plpgsql
