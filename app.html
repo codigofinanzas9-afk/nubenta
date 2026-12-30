@@ -645,6 +645,47 @@ body:not(.light) .excel-drop-zone{background:#111e2c;border-color:#31506a;color:
 .home-recommendation p{margin:2px 0 0;color:var(--muted);font-size:12px}
 body:not(.light) .home-executive-summary{background:#102b40;color:#c5e2ef}
 body:not(.light) .home-recommendation>span{background:#153e55;color:#8be5f5}
+
+/* NUBENTA · panel lateral plegable para jornadas de trabajo */
+.erp-shell{grid-template-columns:248px minmax(0,1fr);transition:grid-template-columns .2s ease}
+.erp-shell.is-sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}
+.sidebar-heading{justify-content:space-between;gap:6px}
+.sidebar-heading-copy{display:flex;align-items:center;gap:8px;min-width:0}
+.sidebar-heading-copy>span:last-child{white-space:nowrap}
+.sidebar-collapse-toggle{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;padding:0;border:1px solid #2a5878;border-radius:8px;background:#104064;color:#dff7ff;font-size:22px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.sidebar-collapse-toggle:hover{background:#17628f;border-color:#50b9d9}
+.nav-trigger-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 20px;width:20px;min-height:20px;font-size:15px;line-height:1;color:#80d9ef}
+.nav-trigger-icon svg{display:block;width:18px;height:18px}
+.nav-trigger-label{min-width:0;flex:1}
+.erp-sidebar.is-collapsed{padding:15px 8px 14px;overflow:visible}
+.erp-sidebar.is-collapsed .sidebar-heading{justify-content:center;padding:8px 0 12px}
+.erp-sidebar.is-collapsed .sidebar-heading-copy{display:none}
+.erp-sidebar.is-collapsed .sidebar-collapse-toggle{width:34px;height:34px;flex-basis:34px;font-size:24px;background:#123d5d}
+.erp-sidebar.is-collapsed .nav-trigger{justify-content:center;gap:0;padding:10px 6px;min-height:42px}
+.erp-sidebar.is-collapsed .nav-trigger-label,.erp-sidebar.is-collapsed .nav-caret{display:none}
+.erp-sidebar.is-collapsed .nav-trigger-icon{width:26px;flex-basis:26px;min-height:23px;font-size:17px}
+.erp-sidebar.is-collapsed .nav-group{position:relative}
+.erp-sidebar.is-collapsed .nav-group.open .nav-dropdown{display:grid;position:absolute;left:calc(100% + 12px);top:0;width:258px;max-width:min(320px,calc(100vw - 110px));max-height:min(70vh,620px);overflow:auto;z-index:100;gap:3px;padding:8px;border:1px solid #dce5f0;border-radius:13px;background:#fff;box-shadow:0 18px 42px rgba(27,51,82,.18)}
+.erp-sidebar.is-collapsed .nav-dropdown .nav-option{min-height:38px;padding:9px 10px;color:#405873}
+.erp-sidebar.is-collapsed .nav-dropdown .nav-option:hover{background:#f0f7fb;color:#155f80}
+.erp-sidebar.is-collapsed .nav-dropdown .nav-option.active{background:#e8f5fb;color:#116d91}
+.erp-sidebar.is-collapsed .sidebar-bottom{justify-content:center;gap:0;padding:9px 5px}
+.erp-sidebar.is-collapsed .sidebar-bottom>div:not(.sidebar-support-icon){display:none}
+.erp-sidebar.is-collapsed .sidebar-help-link{margin-left:6px;flex:0 0 25px}
+.erp-sidebar.is-collapsed .sidebar-status{justify-content:center;padding:13px 0 2px}
+.erp-sidebar.is-collapsed .sidebar-status>div{display:none}
+body:not(.light) .sidebar-collapse-toggle{background:#172f43;border-color:#334e63;color:#d8f3fb}
+body:not(.light) .sidebar-collapse-toggle:hover{background:#1c435c;border-color:#4c9ab5}
+body:not(.light) .erp-sidebar.is-collapsed .nav-group.open .nav-dropdown{background:#111923;border-color:#2b3948;box-shadow:0 18px 42px rgba(0,0,0,.38)}
+body:not(.light) .erp-sidebar.is-collapsed .nav-dropdown .nav-option{color:#c3d0dd}
+body:not(.light) .erp-sidebar.is-collapsed .nav-dropdown .nav-option:hover,
+body:not(.light) .erp-sidebar.is-collapsed .nav-dropdown .nav-option.active{background:#1a2b3b;color:#e9f3fa}
+@media(max-width:900px){
+ .erp-shell,.erp-shell.is-sidebar-collapsed{display:block;grid-template-columns:1fr}
+ .sidebar-collapse-toggle{display:none}
+ .erp-sidebar.is-collapsed{width:min(286px,86vw);padding:15px 12px 14px;overflow-y:auto}
+}
+
 </style><link rel="stylesheet" href="./nubenta-migration-experience.css?v=20261230"><script defer src="./nubenta-migration-experience.js?v=20261230"></script>
 </head>
 <body class="light">
@@ -673,7 +714,7 @@ body:not(.light) .home-recommendation>span{background:#153e55;color:#8be5f5}
 </header>
 <div class="erp-shell">
  <aside class="erp-sidebar" id="erpSidebar" aria-label="Navegación del ERP">
-  <div class="sidebar-heading"><span class="sidebar-heading-dot"></span><span>ESPACIO DE TRABAJO</span></div>
+  <div class="sidebar-heading"><span class="sidebar-heading-copy"><span class="sidebar-heading-dot"></span><span>ESPACIO DE TRABAJO</span></span><button class="sidebar-collapse-toggle" id="sidebarCollapseToggle" type="button" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer menú lateral">‹</button></div>
   <nav class="primary-nav" id="topNav" aria-label="Navegación principal"></nav>
   <div class="sidebar-bottom">
    <div class="sidebar-support-icon">♧</div><div><strong>¿Necesitás ayuda?</strong><span>Centro de soporte</span></div>
@@ -823,7 +864,7 @@ const navGroups=[
  {label:'Planes',icon:'◇',items:[11]}
 ];
 function toast(t){let x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2800)}
-function renderMenus(){const nav=$('#topNav');nav.innerHTML=navGroups.map((g,gi)=>{const selected=g.items.includes(active);const opened=openNavGroup===gi;return `<div class="nav-group ${selected?'current':''} ${opened?'open':''}" data-group="${gi}"><button class="nav-trigger" type="button" aria-expanded="${opened?'true':'false'}" aria-haspopup="true"><span>${g.label}</span><span class="nav-caret">▾</span></button><div class="nav-dropdown" role="menu">${g.items.map(i=>`<button class="nav-option ${i===active?'active':''}" type="button" role="menuitem" data-module="${i}"><span class="nav-option-icon">${modules[i][1]}</span><span>${modules[i][0]}</span></button>`).join('')}</div></div>`}).join('');nav.querySelectorAll('.nav-trigger').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const gi=Number(b.closest('.nav-group').dataset.group);openNavGroup=openNavGroup===gi?null:gi;renderMenus()}));nav.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>openModule(Number(b.dataset.module))));}
+function renderMenus(){const nav=$('#topNav');nav.innerHTML=navGroups.map((g,gi)=>{const selected=g.items.includes(active);const opened=openNavGroup===gi;return `<div class="nav-group ${selected?'current':''} ${opened?'open':''}" data-group="${gi}"><button class="nav-trigger" type="button" title="${g.label}" aria-label="${g.label}" aria-expanded="${opened?'true':'false'}" aria-haspopup="true"><span class="nav-trigger-icon" aria-hidden="true">${g.icon||'•'}</span><span class="nav-trigger-label">${g.label}</span><span class="nav-caret" aria-hidden="true">▾</span></button><div class="nav-dropdown" role="menu">${g.items.map(i=>`<button class="nav-option ${i===active?'active':''}" type="button" role="menuitem" data-module="${i}"><span class="nav-option-icon">${modules[i][1]}</span><span>${modules[i][0]}</span></button>`).join('')}</div></div>`}).join('');nav.querySelectorAll('.nav-trigger').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const gi=Number(b.closest('.nav-group').dataset.group);openNavGroup=openNavGroup===gi?null:gi;renderMenus()}));nav.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>openModule(Number(b.dataset.module))));}
 document.addEventListener('click',e=>{if(openNavGroup!==null&&!e.target.closest('.nav-group')){openNavGroup=null;renderMenus()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openNavGroup!==null){openNavGroup=null;renderMenus()}});
 function openModule(i){active=i;openNavGroup=null;renderMenus();$('#pageTitle').textContent=modules[i][0];$('#pageSubtitle').textContent=modules[i][2];renderModule();window.scrollTo({top:0,behavior:'smooth'})}
 function field(label,id,placeholder='',type='number',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==='number'?'min="0" step="any"':''}></div>`}
@@ -1742,12 +1783,28 @@ function initNubentaAssistant(){
  });
 }
 function initSidebar(){
- const sidebar=$('#erpSidebar'),backdrop=$('#erpSidebarBackdrop'),toggle=$('#mobileMenuToggle');
+ const sidebar=$('#erpSidebar'),shell=document.querySelector('.erp-shell'),backdrop=$('#erpSidebarBackdrop'),toggle=$('#mobileMenuToggle'),collapse=$('#sidebarCollapseToggle');
+ const collapsedKey='nubenta_sidebar_collapsed_v1';
  const setOpen=open=>{sidebar?.classList.toggle('open',open);backdrop?.classList.toggle('show',open);toggle?.setAttribute('aria-expanded',open?'true':'false');toggle?.setAttribute('aria-label',open?'Cerrar navegación':'Abrir navegación')};
+ const applyCollapsed=()=>{
+  const desktop=window.innerWidth>900;
+  const collapsed=desktop&&localStorage.getItem(collapsedKey)==='1';
+  sidebar?.classList.toggle('is-collapsed',collapsed);
+  shell?.classList.toggle('is-sidebar-collapsed',collapsed);
+  if(collapse){collapse.textContent=collapsed?'›':'‹';collapse.setAttribute('aria-expanded',collapsed?'false':'true');collapse.setAttribute('aria-label',collapsed?'Expandir menú lateral':'Contraer menú lateral');collapse.title=collapsed?'Expandir menú lateral':'Contraer menú lateral'}
+  if(!desktop)setOpen(false);
+ };
+ collapse?.addEventListener('click',()=>{
+  const next=!sidebar?.classList.contains('is-collapsed');
+  localStorage.setItem(collapsedKey,next?'1':'0');
+  openNavGroup=null;renderMenus();applyCollapsed();
+ });
  toggle?.addEventListener('click',()=>setOpen(!sidebar.classList.contains('open')));
  backdrop?.addEventListener('click',()=>setOpen(false));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false);if(openNavGroup!==null){openNavGroup=null;renderMenus()}}});
  const nav=$('#topNav');nav?.addEventListener('click',e=>{if(e.target.closest('[data-module]')&&window.innerWidth<=900)setOpen(false)});
+ window.addEventListener('resize',applyCollapsed);
+ applyCollapsed();
 }
 
 const savedTheme=localStorage.getItem('nubenta_theme_v2')||'light';
