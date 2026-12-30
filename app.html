@@ -1566,6 +1566,46 @@ const NUBENTA_SECTOR_CONTROLS={
  personal_services:[['Turnos y servicios','Agenda, servicios prestados y ausencias.','Diario'],['Insumos y materiales','Consumo por servicio, reposición y faltantes.','Semanal'],['Ingresos y gastos','Cobros por medio de pago y gastos operativos.','Semanal']],
  other:[['Ingresos y actividad','Ventas, servicios prestados y evolución de ingresos.','Semanal'],['Gastos y vencimientos','Facturas, pagos pendientes y gastos recurrentes.','Semanal'],['Caja y bancos','Saldos, movimientos y diferencias a conciliar.','Semanal']]
 };
+const NUBENTA_SECTOR_SETUP={
+ commerce_retail:{income:['Ventas mostrador','Ventas mayoristas','Devoluciones y descuentos'],expenses:['Mercadería vendida','Alquiler y servicios','Sueldos y cargas'],purchases:'Reposición por proveedor y producto',stock:'Por producto, depósito y punto de reposición'},
+ commerce_wholesale:{income:['Ventas por cliente','Ventas por canal','Bonificaciones recuperadas'],expenses:['Costo de mercadería','Fletes y distribución','Almacenamiento'],purchases:'Compras por proveedor, lista y condición comercial',stock:'Por depósito, lote y unidad de medida'},
+ ecommerce:{income:['Ventas tienda online','Ventas marketplaces','Envíos cobrados'],expenses:['Comisiones de plataforma','Publicidad digital','Logística y devoluciones'],purchases:'Abastecimiento vinculado a SKU y canal',stock:'Por SKU, depósito y stock comprometido'},
+ gastronomy:{income:['Salón','Delivery y take away','Eventos y catering'],expenses:['Materia prima e insumos','Personal por turno','Comisiones de delivery'],purchases:'Insumos por receta, proveedor y frecuencia',stock:'Por ingrediente, unidad, vencimiento y merma'},
+ manufacturing:{income:['Venta de productos terminados','Servicios de fabricación','Subproductos'],expenses:['Materias primas','Mano de obra directa','Costos indirectos de fábrica'],purchases:'Materias primas, repuestos y órdenes de compra',stock:'Materias primas, producción en proceso y terminados'},
+ construction:{income:['Certificados de obra','Anticipos de clientes','Adicionales de obra'],expenses:['Materiales por obra','Mano de obra y contratistas','Equipos y movilidad'],purchases:'Materiales y servicios imputados a cada obra',stock:'Por obra, depósito, material y equipo'},
+ transport_logistics:{income:['Fletes realizados','Distribución y última milla','Servicios adicionales'],expenses:['Combustible y peajes','Mantenimiento de flota','Viáticos y seguros'],purchases:'Combustible, repuestos y servicios por unidad',stock:'Repuestos, neumáticos y consumibles por depósito'},
+ agriculture:{income:['Venta de granos y producción','Servicios rurales','Otros productos'],expenses:['Semillas y agroquímicos','Labores y contratistas','Combustible y maquinaria'],purchases:'Insumos por campaña, lote y proveedor',stock:'Por insumo, lote, campaña y unidad'},
+ health:{income:['Consultas y prestaciones','Procedimientos','Convenios y coberturas'],expenses:['Insumos médicos','Honorarios profesionales','Equipamiento y mantenimiento'],purchases:'Insumos y descartables con lote y vencimiento',stock:'Por insumo, lote, vencimiento y ubicación'},
+ education:{income:['Matrículas','Cuotas y aranceles','Cursos y actividades'],expenses:['Personal docente','Material didáctico','Servicios e infraestructura'],purchases:'Materiales y servicios por sede o área',stock:'Material didáctico y recursos por sede'},
+ hospitality_tourism:{income:['Alojamiento','Gastronomía y servicios','Eventos y extras'],expenses:['Limpieza y lavandería','Personal y turnos','Comisiones de reservas'],purchases:'Insumos por establecimiento y temporada',stock:'Por ubicación, categoría y vencimiento'},
+ professional_services:{income:['Honorarios por proyecto','Abonos recurrentes','Servicios adicionales'],expenses:['Honorarios externos','Software y licencias','Gastos por proyecto'],purchases:'Servicios profesionales y licencias por cliente/proyecto',stock:'Equipos, licencias y materiales de oficina'},
+ technology_software:{income:['Suscripciones SaaS','Implementaciones','Soporte y consultoría'],expenses:['Infraestructura cloud','Licencias y herramientas','Personal técnico'],purchases:'Nube, licencias y servicios por producto/proyecto',stock:'Equipos, licencias y activos tecnológicos'},
+ real_estate:{income:['Alquileres','Comisiones inmobiliarias','Administración de propiedades'],expenses:['Mantenimiento de inmuebles','Expensas y servicios','Comercialización'],purchases:'Servicios y reparaciones vinculados a cada propiedad',stock:'Inmuebles administrados, llaves y equipamiento'},
+ financial_services:{income:['Comisiones','Honorarios de asesoramiento','Servicios de administración'],expenses:['Servicios profesionales','Plataformas y licencias','Gastos operativos'],purchases:'Servicios y tecnología por unidad de negocio',stock:'Equipos y documentación operativa; sin inventario comercial por defecto'},
+ personal_services:{income:['Servicios individuales','Paquetes y abonos','Venta de productos complementarios'],expenses:['Insumos por servicio','Alquiler y servicios','Personal y comisiones'],purchases:'Insumos y productos por prestación',stock:'Por producto, presentación y consumo estimado'},
+ other:{income:['Ventas','Servicios prestados','Otros ingresos'],expenses:['Compras y costos directos','Gastos administrativos','Servicios y personal'],purchases:'Por proveedor, categoría y centro de costo',stock:'Opcional, según la actividad'}
+};
+function renderSectorSetupPreview(sector){
+ const setup=NUBENTA_SECTOR_SETUP[sector]||NUBENTA_SECTOR_SETUP.other;
+ const groups=[
+  ['Ingresos',setup.income],
+  ['Gastos',setup.expenses]
+ ];
+ return `<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line,#dce5ee)">
+  <span class="eyebrow">BORRADOR DE CONFIGURACIÓN</span>
+  <h4 style="margin:6px 0 4px">Estructura inicial sugerida para este rubro</h4>
+  <p class="muted small" style="margin:0 0 12px">Es una propuesta editable para revisar con tu empresa. Todavía no se aplica al catálogo ni crea movimientos.</p>
+  <div class="home-onboarding-steps">${groups.map((group,i)=>`<div class="home-task"><span class="home-task-mark">${i+1}</span><div><strong>${group[0]}</strong><p>${group[1].map(esc).join(' · ')}</p></div></div>`).join('')}
+   <div class="home-task"><span class="home-task-mark">3</span><div><strong>Compras y proveedores</strong><p>${esc(setup.purchases)}</p></div></div>
+   <div class="home-task"><span class="home-task-mark">4</span><div><strong>Stock y recursos</strong><p>${esc(setup.stock)}</p></div></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+   <button class="btn secondary" type="button" data-module="10">Revisar catálogo de cuentas</button>
+   <button class="btn secondary" type="button" data-module="19">Revisar compras</button>
+   <button class="btn secondary" type="button" data-module="8">Revisar inventario</button>
+  </div>
+ </div>`;
+}
 function renderSectorRecommendations(){
  const sector=currentInvoiceSector();
  if(!sector)return '';
@@ -1598,7 +1638,7 @@ function renderSectorRecommendations(){
   <div style="margin-top:18px"><span class="eyebrow">CONTROLES DE GESTIÓN SUGERIDOS</span><h4 style="margin:6px 0 10px">Qué revisar en tu actividad</h4><div class="home-onboarding-steps">${controls.map((control,i)=>`<div class="home-task"><span class="home-task-mark">${i+1}</span><div><strong>${esc(control[0])}</strong><p>${esc(control[1])}</p></div><span class="badge">${esc(control[2])}</span></div>`).join('')}</div></div>
   <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--surface-soft,rgba(120,140,160,.08))"><strong>Rutina de control sugerida</strong><p class="muted small" style="margin:5px 0 0">1. Reuní comprobantes y datos del período. 2. Compará lo registrado con la operación real. 3. Revisá diferencias y dejá constancia antes de cerrar el período.</p></div>
   <p class="muted small" style="margin:12px 0 0">Frecuencias orientativas. Adaptalas al tamaño y circuito de tu empresa. Esta guía no registra operaciones ni determina obligaciones contables o fiscales.</p>
- </section>`;
+ ${renderSectorSetupPreview(sector)}</section>`;
 }
 function renderOnboardingGuide(){
  const sector=!!currentInvoiceSector(),accounts=get('accounts',[]),journal=get('journal',[]),bank=get('bank',[]),stock=get('stock',[]);
