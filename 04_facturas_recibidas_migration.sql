@@ -178,7 +178,6 @@ using (
 )
 with check (
   public.nubenta_has_company_role(company_id, array['owner','admin','accountant','operator'])
-  and (reviewed_by is null or reviewed_by = auth.uid())
 );
 
 -- El CUIT receptor queda como dato histórico del comprobante. Si la empresa
