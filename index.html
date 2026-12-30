@@ -844,7 +844,7 @@ body.light .solution-task-note{color:#5c7284}
 </style>
 <link rel="stylesheet" href="./nubenta-layout.css?v=20261230">
 </head>
-<body>
+<body class="light">
 <header class="header">
   <div class="shell header-inner">
     <a class="brand" href="./index.html" aria-label="NUBENTA inicio"><span class="brand-symbol"><img src="./nubenta-symbol.svg" alt=""></span><span><span class="brand-name">NUBENTA</span><span class="tagline">Tus números claros. Tu negocio en control.</span></span></a>
@@ -1156,9 +1156,9 @@ function renderHome(){
   '<details><summary>¿Puedo importar mis planillas?</summary><p>Excel Inteligente contempla archivos .xlsx, .xls y .csv, con selección de hoja, relación de columnas y revisión previa a la confirmación.</p></details>'+
   '<details><summary>¿Qué pasa cuando termina la prueba?</summary><p>La propuesta comercial contempla conservar los datos y permitir consulta y exportación hasta activar una suscripción.</p></details>'+
   '<details><summary>¿NUBENTA presenta impuestos directamente en ARCA?</summary><p>Las herramientas fiscales ayudan a organizar y consultar información. Una presentación o integración ante organismos solo debe considerarse disponible cuando esté efectivamente habilitada.</p></details>'+
- '</div></div></section>'+
-
- document.getElementById('mainContent').innerHTML=html;
+ '</div></div></section>';
+ 
+  document.getElementById('mainContent').innerHTML=html;
 }
 function renderPage(title,group){
  const info=copyByTitle[title]||[title+' para empresas argentinas.','Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.',['Procesos organizados','Información centralizada','Seguimiento y control','Reportes para decidir']];
