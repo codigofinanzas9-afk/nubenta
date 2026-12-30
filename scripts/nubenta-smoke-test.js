@@ -44,7 +44,7 @@ check("la portada enlaza las tarjetas y los públicos a páginas de solución re
 check("las páginas de solución redirigen a la vista compartida correcta", () => {
   const expectedRoutes = {
     "activos-fijos-y-presupuestos.html": "activos-y-presupuestos",
-    "activos-y-presupuestos.html": "activos-fijos-y-presupuestos.html",
+    "activos-y-presupuestos.html": "activos-y-presupuestos",
     "compras-y-proveedores.html": "compras-y-proveedores",
     "erp-integral.html": "erp-integral",
     "excel-inteligente.html": "excel-inteligente",
