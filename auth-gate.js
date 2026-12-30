@@ -42,6 +42,10 @@
     return url.origin + url.pathname;
   }
 
+  function authEmailRedirectUrl() {
+    return new URL("./auth-confirm.html", window.location.href).toString();
+  }
+
   function ensurePasswordRecoveryForm() {
     if (recoveryForm) return recoveryForm;
     var card = authGate && authGate.querySelector(".auth-card");
@@ -87,6 +91,7 @@
 
         recoveryMode = false;
         recoverySession = null;
+        try { window.localStorage.removeItem("nubenta_auth_recovery_pending_v1"); } catch (storageError) {}
         recoveryForm.hidden = true;
         if (authForm) authForm.style.display = "";
         var tabs = authGate.querySelector(".auth-tabs");
@@ -117,6 +122,9 @@
       return;
     }
     if (!session || !session.user) {
+      recoveryMode = false;
+      recoverySession = null;
+      try { window.localStorage.removeItem("nubenta_auth_recovery_pending_v1"); } catch (storageError) {}
       showMessage("El enlace de recuperación venció o ya fue utilizado. Solicitá uno nuevo desde «Olvidé mi contraseña».", "error");
       setAuthMode("login");
       return;
@@ -842,7 +850,7 @@
               password: password,
               options: {
                 data: { full_name: fullName, company_name: companyName },
-                emailRedirectTo: authRedirectUrl()
+                emailRedirectTo: authEmailRedirectUrl()
               }
             });
             if (signup.error) throw signup.error;
@@ -850,8 +858,8 @@
               showMessage("Cuenta creada. Estamos preparando tu empresa…", "success");
               await handleSession(signup.data.session);
             } else {
-              showMessage("Te enviamos un correo para confirmar la cuenta. Abrí ese mensaje y verificá tu dirección; después vas a poder ingresar.", "success");
               setAuthMode("login");
+              showMessage("Te enviamos un correo para confirmar la cuenta. Abrí ese mensaje y verificá tu dirección; después vas a poder ingresar.", "success");
             }
           } else {
             var login = await window.NUBENTA_SB.auth.signInWithPassword({ email: email, password: password });
@@ -893,7 +901,7 @@
       setBusy(true, "Enviando enlace…");
       try {
         var result = await window.NUBENTA_SB.auth.resetPasswordForEmail(email, {
-          redirectTo: authRedirectUrl()
+          redirectTo: authEmailRedirectUrl()
         });
         if (result.error) throw result.error;
         showMessage("Si el correo está registrado, vas a recibir un enlace para recuperar tu contraseña.", "success");
@@ -954,6 +962,11 @@
       ensureAccountControls();
       initAuthEvents();
 
+      try {
+        recoveryMode = window.localStorage.getItem("nubenta_auth_recovery_pending_v1") === "1";
+      } catch (storageError) {
+        recoveryMode = false;
+      }
       var recoveryEventSeen = false;
       var authChange = window.NUBENTA_SB.auth.onAuthStateChange(function (event, session) {
         if (event === "PASSWORD_RECOVERY") recoveryEventSeen = true;
