@@ -171,7 +171,8 @@ check("el asistente de puesta en marcha mide avances con registros reales y ofre
   assert.match(source, /data-home-open=/);
   assert.match(source, /completed\/steps\.length/);
 });
-\ncheck("el panel inicial invita a configurar el rubro cuando la empresa aún no lo tiene", () => {
+
+check("el panel inicial invita a configurar el rubro cuando la empresa aún no lo tiene", () => {
   const start = app.indexOf("function homeDashboard()");
   const end = app.indexOf("\nfunction ", start + 20);
   assert.ok(start >= 0 && end > start);
