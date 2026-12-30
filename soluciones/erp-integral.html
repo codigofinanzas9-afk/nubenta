@@ -1674,5 +1674,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeMe
 document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',e=>{const key=btn.dataset.page;if(menuData.soluciones.some(([title])=>slug(title)===key)){e.preventDefault();location.href='/soluciones/'+key+'.html';return}e.preventDefault();closeMenus();document.getElementById('mainNav').classList.remove('mobile-open');document.getElementById('mobileToggle').setAttribute('aria-expanded','false');location.hash=key;routeFromHash();window.scrollTo({top:0,behavior:'smooth'})}));
 document.getElementById('mobileToggle').addEventListener('click',()=>{const nav=document.getElementById('mainNav'),isOpen=nav.classList.toggle('mobile-open');document.getElementById('mobileToggle').setAttribute('aria-expanded',String(isOpen));document.getElementById('mobileToggle').textContent=isOpen?'✕':'☰'});
 </script>
+<script src="../nubenta-apartados.js?v=20261230"></script>
 </body>
 </html>
