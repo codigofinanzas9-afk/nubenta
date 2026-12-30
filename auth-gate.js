@@ -372,6 +372,16 @@
     window.NUBENTA_INVOICE_DB_MESSAGE = "";
   }
 
+  window.NUBENTA_REFRESH_INVOICE_DATA = async function () {
+    if (!window.NUBENTA_SB || !window.NUBENTA_USER_ID || !window.NUBENTA_ACTIVE_COMPANY_ID || !window.NUBENTA_ACTIVE_COMPANY) {
+      window.NUBENTA_INVOICE_DB_READY = false;
+      window.NUBENTA_INVOICE_DB_MESSAGE = "No hay una sesión y empresa activa.";
+      return false;
+    }
+    await loadCompanyInvoices(window.NUBENTA_USER_ID, window.NUBENTA_ACTIVE_COMPANY);
+    return !!window.NUBENTA_INVOICE_DB_READY;
+  };
+
   function setConnectionStatus(text, kind) {
     if (!connectionPill) return;
     connectionPill.textContent = text;
