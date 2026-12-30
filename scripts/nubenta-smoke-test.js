@@ -159,7 +159,19 @@ check("el guardado real valida el CUIT receptor antes de persistir", () => {
   assert.ok(source.indexOf("nubentaValidCuit(receiverCuit)") < source.indexOf("NUBENTA_PERSIST_INVOICE"));
 });
 
-check("el panel inicial invita a configurar el rubro cuando la empresa aún no lo tiene", () => {
+check("el asistente de puesta en marcha mide avances con registros reales y ofrece tres pasos", () => {
+  const start = app.indexOf("function renderOnboardingGuide()");
+  const end = app.indexOf("\nfunction homeDashboard()", start + 20);
+  assert.ok(start >= 0 && end > start);
+  const source = app.slice(start, end);
+  assert.match(source, /currentInvoiceSector\(\)/);
+  assert.match(source, /get\('accounts',\[\]\)/);
+  assert.match(source, /get\('journal',\[\]\)/);
+  assert.match(source, /Dej[aá] NUBENTA lista para tu empresa/);
+  assert.match(source, /data-home-open=/);
+  assert.match(source, /completed\/steps\.length/);
+});
+\ncheck("el panel inicial invita a configurar el rubro cuando la empresa aún no lo tiene", () => {
   const start = app.indexOf("function homeDashboard()");
   const end = app.indexOf("\nfunction ", start + 20);
   assert.ok(start >= 0 && end > start);
