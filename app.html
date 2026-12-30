@@ -928,7 +928,8 @@ const modules=[
 ['Comercio exterior','🌐','Registrá y seguí operaciones de importación y exportación.'],
 ['NUBENTA IA','✧','Asistente contextual; requiere conexión segura a un servicio de IA.'],
 ['Portal de clientes','▣','Organizá el intercambio de documentos y solicitudes con tus clientes.'],
-['Capacitación','▣','Consultá guías y procedimientos para utilizar NUBENTA.'],['Excel Inteligente','▤','Importá, validá y exportá libros Excel para cada módulo y empresa.'],['Google Drive','◫','Conectá Drive de forma opcional para seleccionar y guardar archivos.']
+['Capacitación','▣','Consultá guías y procedimientos para utilizar NUBENTA.'],['Excel Inteligente','▤','Importá, validá y exportá libros Excel para cada módulo y empresa.'],['Google Drive','◫','Conectá Drive de forma opcional para seleccionar y guardar archivos.'],
+['Facturas recibidas','▧','Recibí, organizá y analizá facturas de proveedores asociadas al CUIT de tu empresa.']
 ];
 const $=s=>document.querySelector(s); const fmt=n=>Number(n||0).toLocaleString('es-AR',{maximumFractionDigits:2}); const money=n=>'$ '+fmt(n); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storageKey=k=>{
@@ -977,7 +978,7 @@ const navGroups=[
  {label:'Panel principal',icon:'dashboard',items:[18],single:true},
  {label:'Contabilidad',icon:'book',items:[2,3,10,1]},
  {label:'Finanzas',icon:'chart',items:[0,4,5,7]},
- {label:'Compras y ventas',icon:'briefcase',items:[19,20]},
+ {label:'Compras y ventas',icon:'briefcase',items:[19,20,32]},
  {label:'Operaciones',icon:'boxes',items:[8,21,22,25]},
  {label:'Personas',icon:'users',items:[12,13,14,15,16]},
  {label:'Impuestos',icon:'percent',items:[9,17]},
@@ -1005,7 +1006,7 @@ const navIconPaths={
 const moduleIconNames={
  0:'chart',1:'wallet',2:'book',3:'settings',4:'chart',5:'chart',6:'boxes',7:'wallet',8:'boxes',9:'percent',10:'book',11:'credit',
  12:'users',13:'users',14:'users',15:'wallet',16:'chart',17:'percent',18:'dashboard',19:'briefcase',20:'users',21:'settings',
- 22:'boxes',23:'chart',24:'boxes',25:'boxes',26:'briefcase',27:'sparkles',28:'users',29:'graduation',30:'book',31:'plug'
+ 22:'boxes',23:'chart',24:'boxes',25:'boxes',26:'briefcase',27:'sparkles',28:'users',29:'graduation',30:'book',31:'plug',32:'wallet'
 };
 function navIcon(name){
  return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(navIconPaths[name]||navIconPaths.dashboard)+'</svg>';
@@ -1028,7 +1029,68 @@ function openModule(i){active=i;openNavGroup=null;renderMenus();$('#pageTitle').
 function field(label,id,placeholder='',type='number',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==='number'?'min="0" step="any"':''}></div>`}
 function panel(title,body,extra=''){return `<section class="panel"><div class="panel-head"><h2>${title}</h2>${extra}</div>${body}</section>`}
 function table(headers,rows,empty='Todavía no hay registros.'){return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">${empty}</td></tr>`}</tbody></table></div>`}
-function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
+function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations,receivedInvoices];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
+function invoiceCompanyIdentity(){
+ const activeCompany=window.NUBENTA_ACTIVE_COMPANY||{},profile=window.NUBENTA_PROFILE||{},saved=get('company_profile',{});
+ return {name:activeCompany.name||profile.company_name||'Empresa activa',cuit:saved.cuit||activeCompany.tax_id||activeCompany.cuit||profile.tax_id||profile.cuit||'',id:window.NUBENTA_ACTIVE_COMPANY_ID||activeCompany.id||null,role:window.NUBENTA_ACTIVE_COMPANY_ROLE||'owner'};
+}
+async function saveInvoiceCompanyCuit(){
+ const input=$('#invoiceCompanyCuit'),cuit=String(input?.value||'').replace(/\\D/g,'');
+ if(!nubentaValidCuit(cuit)){toast('Ingresá un CUIT argentino válido de 11 dígitos.');input?.focus();return}
+ const identity=invoiceCompanyIdentity();
+ if(identity.role==='viewer'){toast('Tu rol es de solo consulta. Solicitá al administrador que configure el CUIT.');return}
+ const saved=set('company_profile',{...get('company_profile',{}),cuit:cuit,updatedAt:new Date().toISOString()});
+ if(!saved){toast('No se pudo guardar el CUIT en este espacio.');return}
+ if(window.NUBENTA_SB&&identity.id){
+  if(identity.role!=='owner'&&identity.role!=='admin'){toast('El CUIT quedó en el perfil de trabajo. Solo el propietario o administrador puede actualizar la ficha fiscal de la empresa.');renderModule();return}
+  try{
+   const result=await window.NUBENTA_SB.from('companies').update({tax_id:cuit}).eq('id',identity.id).select('id').maybeSingle();
+   if(result.error)throw result.error;
+   if(window.NUBENTA_ACTIVE_COMPANY){window.NUBENTA_ACTIVE_COMPANY.tax_id=cuit;window.NUBENTA_ACTIVE_COMPANY.cuit=cuit}
+   toast('CUIT guardado en la ficha de la empresa.');
+  }catch(error){console.error('NUBENTA company CUIT:',error);toast('CUIT guardado en el perfil de trabajo. Para sincronizar la ficha de empresa, aplicá 04_facturas_recibidas_migration.sql.')}
+ }else{
+  toast('CUIT guardado en este espacio de trabajo. La ficha multiempresa todavía no está conectada.');
+ }
+ renderModule();
+}
+function openInvoiceExcelImport(){
+ openModule(30);
+ setTimeout(function(){const select=$('#excelTarget');if(select){select.value='supplier_invoices';select.dispatchEvent(new Event('change',{bubbles:true}))}},0);
+}
+function invoiceDate(value){if(!value)return '—';const date=new Date(String(value).slice(0,10)+'T12:00:00');return isNaN(date)?esc(value):date.toLocaleDateString('es-AR')}
+function receivedInvoices(){
+ const company=invoiceCompanyIdentity(),rows=get('supplier_invoices',[]),pending=rows.filter(x=>!['validated','rejected','voided'].includes(x.status)),reviewed=rows.filter(x=>x.status==='validated'),total=rows.reduce((sum,x)=>sum+Number(x.totalAmount||0),0),bySupplier=new Map();
+ rows.forEach(x=>bySupplier.set(x.issuerCuit||x.supplierName,(bySupplier.get(x.issuerCuit||x.supplierName)||0)+Number(x.totalAmount||0)));
+ const topSupplier=[...bySupplier.entries()].sort((a,b)=>b[1]-a[1])[0],statusLabel={pending_review:'Pendiente de revisión',validated:'Validada',needs_review:'Requiere control',rejected:'Rechazada',voided:'Anulada'};
+ return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA debe asociar cada comprobante al CUIT receptor correcto, revisar sus datos fiscales y convertir los importes en información de compras, gastos, IVA y compromisos de pago.</div>
+ <div class="grid">
+  <div class="stat"><div class="label">Facturas registradas</div><div class="value">${fmt(rows.length)}</div><div class="foot">En esta empresa</div></div>
+  <div class="stat"><div class="label">Pendientes de revisión</div><div class="value">${fmt(pending.length)}</div><div class="foot">No contabilizadas automáticamente</div></div>
+  <div class="stat"><div class="label">Importe total registrado</div><div class="value">${money(total)}</div><div class="foot">Suma de comprobantes importados</div></div>
+  <div class="stat"><div class="label">Proveedor de mayor importe</div><div class="value" style="font-size:17px">${esc(topSupplier?.[0]||'—')}</div><div class="foot">${topSupplier?money(topSupplier[1]):'Sin comprobantes'}</div></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <div class="panel-head"><h2>Identificación fiscal de la empresa</h2><span class="badge">${company.cuit?'CUIT configurado':'Configuración pendiente'}</span></div>
+  <div class="hint">Empresa activa: <strong>${esc(company.name)}</strong>. Este CUIT será el receptor al que se asociarán las facturas recibidas. Si la empresa activa cambia, también debe cambiar el CUIT utilizado.</div>
+  <div class="form-grid"><div class="field"><label for="invoiceCompanyCuit">CUIT receptor de la empresa (11 dígitos)</label><input id="invoiceCompanyCuit" type="text" inputmode="numeric" maxlength="13" placeholder="XX-XXXXXXXX-X" value="${esc(company.cuit)}"></div><div class="field"><label>Estado de validación</label><input value="${company.cuit&&nubentaValidCuit(company.cuit)?'CUIT con dígito verificador válido':'Pendiente de configurar / validar'}" disabled></div></div>
+  <div class="actions"><button class="btn secondary" type="button" onclick="saveInvoiceCompanyCuit()">Guardar CUIT de empresa</button><button class="btn" type="button" onclick="openInvoiceExcelImport()">Importar listado de facturas (.xlsx / .csv)</button></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <div class="panel-head"><h2>Recepción automática desde ARCA</h2><span class="badge" style="background:#4b3921;color:#ffd78c">Pendiente de integración y pruebas</span></div>
+  <p class="muted small">La conexión automática todavía no está activa. NUBENTA no consulta ARCA, no usa credenciales fiscales y no descarga comprobantes en segundo plano. No se mostrará como conectada hasta completar autorización por empresa, desarrollo de servidor, homologación y pruebas con comprobantes reales.</p>
+  <div class="grid"><div class="stat"><div class="label">Origen previsto</div><div class="value" style="font-size:18px">ARCA · Portal IVA</div><div class="foot">Consulta autorizada para el CUIT activo</div></div><div class="stat"><div class="label">Control de pertenencia</div><div class="value" style="font-size:18px">CUIT receptor</div><div class="foot">Solo comprobantes de la empresa seleccionada</div></div><div class="stat"><div class="label">Validación fiscal</div><div class="value" style="font-size:18px">Pendiente</div><div class="foot">CAE, emisor, tipo, punto de venta y número</div></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <div class="panel-head"><h2>Del comprobante a la gestión</h2><span class="muted small">Flujo objetivo</span></div>
+  <div class="grid"><div class="stat"><div class="label">01 · Recibir</div><div class="value" style="font-size:17px">Captura centralizada</div><div class="foot">ARCA, correo, Drive o carga controlada</div></div><div class="stat"><div class="label">02 · Interpretar</div><div class="value" style="font-size:17px">Datos del comprobante</div><div class="foot">Proveedor, CUIT, fechas, neto, IVA, total y CAE</div></div><div class="stat"><div class="label">03 · Organizar</div><div class="value" style="font-size:17px">Clasificación sugerida</div><div class="foot">Compras, gastos, inventario, activos o servicios</div></div><div class="stat"><div class="label">04 · Gestionar</div><div class="value" style="font-size:17px">Información útil</div><div class="foot">Vencimientos, cuentas por pagar, costos e indicadores</div></div></div>
+  <div class="hint">La clasificación y los asientos deberán quedar sujetos a revisión y confirmación. Una factura recibida no se contabiliza ni se toma como crédito fiscal automáticamente por el solo hecho de aparecer en ARCA.</div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="panel-head"><h2>Registro de comprobantes</h2><span class="muted small">${fmt(reviewed.length)} validadas · ${fmt(pending.length)} pendientes</span></div>
+  ${table(['Fecha','Proveedor','CUIT emisor','Comprobante','Neto','IVA','Total','Estado'],rows.slice().sort((a,b)=>String(b.issuedAt||'').localeCompare(String(a.issuedAt||''))).map(x=>`<tr><td>${invoiceDate(x.issuedAt)}</td><td>${esc(x.supplierName||'')}</td><td>${esc(x.issuerCuit||'')}</td><td>${esc(x.invoiceType||'')} · ${esc(String(x.pointOfSale||'').padStart(5,'0'))}-${esc(String(x.invoiceNumber||'').padStart(8,'0'))}</td><td>${money(x.netAmount)}</td><td>${money(x.vatAmount)}</td><td><strong>${money(x.totalAmount)}</strong></td><td>${esc(statusLabel[x.status]||x.statusLabel||'Pendiente de revisión')}</td></tr>`),'No hay facturas registradas. Importá un listado de comprobantes para comenzar.') }
+ </div>
+ <div class="hint">Los comprobantes importados desde una planilla quedan pendientes de revisión. Esta pantalla no constituye un libro IVA presentado ni reemplaza los controles profesionales.</div>`);
+}
 function dashboardCards(){return `<div class="grid"><div class="stat"><div class="label">Ingresos del período</div><div class="value">${money(get('kpis',{income:0}).income)}</div><div class="foot">Dato cargado en esta versión</div></div><div class="stat"><div class="label">Gastos del período</div><div class="value">${money(get('kpis',{expense:0}).expense)}</div><div class="foot">Dato cargado en esta versión</div></div><div class="stat"><div class="label">Asientos guardados</div><div class="value">${get('journal',[]).length}</div><div class="foot">Libro Diario</div></div><div class="stat"><div class="label">Productos registrados</div><div class="value">${get('stock',[]).length}</div><div class="foot">Inventarios</div></div></div>`}
 function renderHomeTrendChart(range='monthly'){
  const report=get('financial_diagnostic_last',null);
