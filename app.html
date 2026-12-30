@@ -1394,6 +1394,12 @@ function initReceivedInvoices(){
   };
  });
 }
+async function retryNubentaInvoiceConnection(){
+ if(typeof window.NUBENTA_REFRESH_INVOICE_DATA!=='function'){toast('No está disponible el servicio de conexión.');return}
+ const ready=await window.NUBENTA_REFRESH_INVOICE_DATA();
+ if(ready){toast('Bandeja de facturas conectada. Los comprobantes de esta empresa se actualizaron.');renderModule()}
+ else{toast('La bandeja todavía no está disponible: '+(window.NUBENTA_INVOICE_DB_MESSAGE||'revisá la migración de Supabase.'))}
+}
 function receivedInvoices(){
  const company=invoiceCompanyIdentity(),rows=get('supplier_invoices',[]),pending=rows.filter(x=>!['validated','rejected','voided'].includes(x.status)),reviewed=rows.filter(x=>x.status==='validated'),totalsByCurrency={},bySupplier=new Map(),byCategory=new Map();
  rows.forEach(x=>{
@@ -1408,7 +1414,7 @@ function receivedInvoices(){
   byCategory.set(category,current);
  });
  const totalLabel=invoiceCurrencyTotalsLabel(totalsByCurrency),topSuppliersByCurrency=[...bySupplier.values()].reduce((leaders,item)=>{const current=leaders[item.currency];if(!current||item.total>current.total)leaders[item.currency]=item;return leaders},{}),topSupplierLabel=Object.entries(topSuppliersByCurrency).map(([currency,item])=>currency+': '+item.name+' ('+invoiceMoney(item.total,currency)+')').join(' · '),statusLabel={pending_review:'Pendiente de revisión',validated:'Revisada para gestión',needs_review:'Requiere control',rejected:'Rechazada',voided:'Anulada'};
- return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA asocia cada comprobante al CUIT receptor correcto y adapta la lectura de gestión al rubro de tu negocio. Las categorías son sugerencias administrativas, no asientos ni tratamientos fiscales automáticos.</div>${window.NUBENTA_INVOICE_DB_READY?'<div class="hint" style="border-color:#287c65">Bandeja central conectada a Supabase. Los comprobantes se guardan por empresa y CUIT receptor.</div>':'<div class="notice"><strong>Bandeja central pendiente de conexión.</strong> '+esc(window.NUBENTA_INVOICE_DB_MESSAGE||'Aplicá 04_facturas_recibidas_migration.sql en el proyecto Supabase para habilitar la tabla normalizada de comprobantes. Los registros locales no se consideran sincronizados hasta confirmar esa conexión.')+'</div>'}
+ return panel('Facturas recibidas',`<div class="hint">Centralizá las facturas de proveedores por empresa. NUBENTA asocia cada comprobante al CUIT receptor correcto y adapta la lectura de gestión al rubro de tu negocio. Las categorías son sugerencias administrativas, no asientos ni tratamientos fiscales automáticos.</div>${window.NUBENTA_INVOICE_DB_READY?'<div class="hint" style="border-color:#287c65">Bandeja central conectada a Supabase. Los comprobantes se guardan por empresa y CUIT receptor.</div>':'<div class="notice"><strong>Bandeja central pendiente de conexión.</strong> '+esc(window.NUBENTA_INVOICE_DB_MESSAGE||'Aplicá 04_facturas_recibidas_migration.sql en el proyecto Supabase para habilitar la tabla normalizada de comprobantes. Los registros locales no se consideran sincronizados hasta confirmar esa conexión.')+' <button type="button" class="btn secondary" style="margin-top:9px" onclick="retryNubentaInvoiceConnection()">Reintentar conexión</button></div>'}
  <div class="grid">
   <div class="stat"><div class="label">Facturas registradas</div><div class="value">${fmt(rows.length)}</div><div class="foot">En esta empresa</div></div>
   <div class="stat"><div class="label">Pendientes de revisión</div><div class="value">${fmt(pending.length)}</div><div class="foot">No contabilizadas automáticamente</div></div>
