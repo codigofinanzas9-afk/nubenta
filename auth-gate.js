@@ -298,6 +298,7 @@
     if (Object.prototype.hasOwnProperty.call(changes, "managementCategory")) {
       patch.management_category = changes.managementCategory;
       patch.classification = changes.managementCategory;
+      patch.classification_score = Number(changes.classificationScore == null ? 100 : changes.classificationScore);
     }
     if (Object.prototype.hasOwnProperty.call(changes, "status")) {
       patch.status = changes.status;
