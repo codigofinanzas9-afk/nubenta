@@ -30,9 +30,20 @@ La aplicación ahora utiliza \`auth-gate.js\` para inicializar Supabase y gestio
 - Acceso de solo consulta cuando la prueba de 15 días terminó y no existe una suscripción activa.
 - Las políticas RLS también validan el estado de prueba/suscripción en el servidor mediante `nubenta_user_can_write()`, `nubenta_company_can_write()` y `nubenta_company_admin_can_write()`. El bloqueo no depende únicamente de la interfaz.
 
-En **Authentication → URL Configuration**, configurá la URL del sitio y las URLs de redirección correspondientes al entorno donde esté publicada la aplicación. Para el dominio propio, agregá \`https://nubenta.com.ar/app.html\` solo cuando el dominio esté efectivamente apuntando al sitio publicado. Agregá también la URL de desarrollo que uses.
+En **Authentication → URL Configuration**:
 
-En **Authentication → Providers**, habilitá Email. Para Google, habilitá el proveedor y cargá las credenciales OAuth generadas en Google Cloud. Usá exactamente la URL de callback que informa Supabase en la pantalla del proveedor; no inventes una distinta.
+- Definí **Site URL** con la URL pública real cuando el dominio esté publicado y comprobado. No cargues como productiva una dirección que todavía no esté validada.
+- En **Redirect URLs**, permití la ruta exacta de la aplicación: `https://nubenta.com.ar/app.html`, únicamente cuando el dominio esté operativo. Sumá la URL exacta del entorno de desarrollo que uses.
+- La aplicación limpia los parámetros temporales de la URL y vuelve a `/app.html` después de confirmación, OAuth o recuperación. No agregues comodines amplios en producción.
+
+En **Authentication → Providers**, habilitá Email. Para Google, el proceso es:
+
+1. En Google Cloud Console, configurá la pantalla de consentimiento y creá un **OAuth Client ID** de tipo **Web application**.
+2. En **Authorized JavaScript origins**, agregá el origen donde realmente esté publicada la aplicación (por ejemplo, `https://nubenta.com.ar` una vez validado) y el origen local de desarrollo si lo necesitás.
+3. En **Authorized redirect URIs**, copiá literalmente la URL de callback que aparece en la pantalla **Google provider** de Supabase. Esta dirección pertenece a Supabase; no es `/app.html`.
+4. Guardá el **Client ID** y el **Client Secret** de Google y cargalos en **Supabase → Authentication → Providers → Google**. No los pegues en `app.html`, `auth-gate.js` ni `supabase-config.js`.
+
+El código de NUBENTA ya está preparado para PKCE y para recibir el evento `PASSWORD_RECOVERY`; al volver del enlace, muestra un formulario para establecer y confirmar la contraseña. La activación real de Google sigue pendiente hasta completar las credenciales y probar el circuito en el navegador.
 
 ## 3. Protección de contraseñas pendiente
 
