@@ -230,6 +230,9 @@
     var sb = window.NUBENTA_SB;
     var company = window.NUBENTA_ACTIVE_COMPANY;
     var companyId = window.NUBENTA_ACTIVE_COMPANY_ID;
+    if (window.NUBENTA_READ_ONLY || window.NUBENTA_ACTIVE_COMPANY_ROLE === "viewer") {
+      return { ok: false, message: "Tu acceso está en modo de solo consulta. No podés sincronizar nuevas facturas." };
+    }
     if (!sb || !window.NUBENTA_USER_ID || !companyId || !window.NUBENTA_MULTI_TENANT_READY) {
       return { ok: false, message: "No hay una sesión y empresa activa conectadas a Supabase." };
     }
@@ -356,6 +359,9 @@
     var companyId = window.NUBENTA_ACTIVE_COMPANY_ID;
     var databaseId = invoice && (invoice._dbId || invoice.databaseId);
     if (!databaseId) return { ok: true, skipped: true };
+    if (window.NUBENTA_READ_ONLY || window.NUBENTA_ACTIVE_COMPANY_ROLE === "viewer") {
+      return { ok: false, message: "Tu acceso está en modo de solo consulta. No podés modificar facturas." };
+    }
     if (!sb || !companyId || !window.NUBENTA_MULTI_TENANT_READY) {
       return { ok: false, message: "No hay una empresa conectada para actualizar esta factura." };
     }
