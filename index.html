@@ -841,6 +841,75 @@ body.light .solution-task-result-list span{color:#2f5065}
 body.light .solution-task-note{color:#5c7284}
 @media(max-width:1050px){.solution-task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.solution-task-section{padding:38px 0 42px}.solution-task-grid{grid-template-columns:1fr}.solution-task-card{padding:18px}.solution-task-results{display:block;padding:18px}.solution-task-results-title{margin-bottom:12px}.solution-task-result-list{display:grid;grid-template-columns:1fr;gap:9px}}
+
+/* NUBENTA · jerarquía visual y espaciado de páginas de solución */
+.solution-task-section,
+.solution-benefits,
+.solution-modules,
+.solution-workflow,
+.academy-video-library{
+  padding-top:clamp(58px,6vw,82px);
+  padding-bottom:clamp(58px,6vw,82px);
+}
+.solution-task-heading{max-width:760px;margin:0 auto 34px;text-align:center}
+.solution-task-heading .section-kicker,
+.solution-benefits>.section-kicker,
+.solution-modules>.section-kicker{text-align:center}
+.solution-task-heading h2,
+.solution-benefits>h2,
+.solution-modules>h2{margin:12px auto 16px;text-align:center}
+.solution-task-heading>p,
+.solution-benefits>.solution-section-lead,
+.solution-modules>.solution-section-lead{margin:0 auto;text-align:center}
+.solution-task-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1000px;margin:36px auto 0}
+.solution-task-card{padding:26px 28px;min-height:190px;border-radius:18px;box-shadow:0 8px 24px rgba(10,40,60,.06)}
+.solution-task-number{font-size:11px}
+.solution-task-card h3{font-size:19px;margin:18px 0 10px}
+.solution-task-card p{font-size:14px;line-height:1.75}
+.solution-task-results{max-width:1000px;margin:24px auto 0;padding:23px 26px;gap:28px}
+.solution-task-result-list{gap:14px 26px}
+.solution-task-result-list span{font-size:13px}
+.solution-task-note{max-width:1000px;margin:16px auto 0;text-align:center;font-size:12px}
+.solution-benefits>h2,.solution-modules>h2{max-width:800px}
+.solution-benefit-grid{gap:20px;margin-top:36px}
+.solution-benefit{overflow:hidden;border-radius:18px;min-width:0}
+.solution-benefit-copy{padding:24px 25px 27px}
+.solution-benefit-copy h3{font-size:19px;line-height:1.35}
+.solution-benefit-copy p{font-size:14px;line-height:1.75}
+.solution-module-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.solution-module{border-radius:18px;min-width:0}
+.solution-module-photo{height:170px}
+.solution-module-copy{padding:22px 23px 25px}
+.solution-module-copy h3{font-size:18px;line-height:1.35}
+.solution-module-copy p{font-size:13px;line-height:1.75}
+.solution-workflow{gap:clamp(36px,6vw,76px);padding-top:clamp(62px,7vw,88px);padding-bottom:clamp(62px,7vw,88px)}
+.solution-workflow>div:first-child{max-width:620px}
+.solution-workflow p{font-size:15px;line-height:1.85}
+.solution-steps{gap:14px}
+.solution-steps>div{padding:21px 23px;border-radius:16px}
+.solution-steps strong{font-size:15px}
+.solution-steps small{font-size:13px;line-height:1.6}
+.solution-final-cta{margin-top:18px;padding:38px 42px;gap:32px}
+.solution-final-cta h2{max-width:650px}
+.solution-final-cta p{font-size:14px}
+@media(max-width:1050px){
+ .solution-task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .solution-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .solution-task-section,.solution-benefits,.solution-modules,.solution-workflow,.academy-video-library{padding-top:44px;padding-bottom:44px}
+ .solution-task-heading{margin-bottom:26px}
+ .solution-task-grid,.solution-benefit-grid,.solution-module-grid{grid-template-columns:1fr;gap:14px;margin-top:25px}
+ .solution-task-card{min-height:0;padding:22px}
+ .solution-task-card h3{font-size:18px}
+ .solution-task-results{padding:20px;margin-top:18px}
+ .solution-benefit-copy,.solution-module-copy{padding:20px}
+ .solution-module-photo{height:190px}
+ .solution-workflow{gap:24px}
+ .solution-steps>div{padding:17px}
+ .solution-final-cta{padding:25px 22px}
+}
+
 </style>
 <link rel="stylesheet" href="./nubenta-layout.css?v=20261230">
 </head>
