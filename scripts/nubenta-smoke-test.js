@@ -219,6 +219,23 @@ check("la guía de controles operativos ofrece tres controles para los 17 rubros
   assert.doesNotMatch(renderer, /\bset\s*\(|persistInvoice|persistBatch/);
 });
 
+check("la configuración inicial propone ingresos, gastos, compras y stock para los 17 rubros sin persistir", () => {
+  const start = app.indexOf("const NUBENTA_SECTOR_SETUP=");
+  const end = app.indexOf("function renderSectorRecommendations()", start);
+  assert.ok(start >= 0 && end > start);
+  const source = app.slice(start, end);
+  const mapping = source.match(/const NUBENTA_SECTOR_SETUP=\\{([\\s\\S]*?)\\n\\};/);
+  assert.ok(mapping, "Debe existir un mapa de configuración inicial.");
+  const keys = [...mapping[1].matchAll(/([a-z_]+):\\{income:/g)].map(x => x[1]);
+  assert.equal(keys.length, 17, "Cada rubro debe tener una configuración sugerida.");
+  assert.match(source, /BORRADOR DE CONFIGURACIÓN/);
+  assert.match(source, /Todavía no se aplica/);
+  assert.match(source, /data-module="10"/);
+  assert.match(source, /data-module="19"/);
+  assert.match(source, /data-module="8"/);
+  assert.doesNotMatch(source, /localStorage|\\.from\\s*\\(|\\.insert\\s*\\(|persistInvoice|persistBatch/);
+});
+
 check("la vista distingue la bandeja real del modo de demostración", () => {
   assert.match(app, /Modo demostración/);
   assert.match(app, /Datos ficticios/);
