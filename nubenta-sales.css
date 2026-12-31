@@ -3,3 +3,11 @@
 @keyframes nubentaSalesShimmer{0%{background-position:200% center}100%{background-position:-200% center}}
 .sales-copy h2{background-image:linear-gradient(105deg,#123e50 0%,#123e50 36%,#48cfc7 46%,#ffffff 50%,#15988d 54%,#123e50 66%,#123e50 100%);background-size:240% auto;background-position:200% center;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nubentaSalesShimmer 5.5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.sales-copy h2{animation:none;background-position:center}}
+
+/* Brillo sutil en llamadas a la acción y paneles de demostración */
+@keyframes nubentaSalesButtonLight{0%{background-position:200% center}100%{background-position:-200% center}}
+.sales-actions a:not(.sales-secondary){background-image:linear-gradient(105deg,#147d91 0%,#20a99e 36%,#b9fff2 49%,#fff 51%,#43d7bd 54%,#147d91 70%);background-size:230% auto;animation:nubentaSalesButtonLight 6s ease-in-out infinite;box-shadow:0 9px 22px rgba(20,143,145,.22)}
+.sales-actions a:not(.sales-secondary):hover{box-shadow:0 12px 28px rgba(20,143,145,.32),0 0 18px rgba(67,215,189,.2);transform:translateY(-2px)}
+.sales-showcase{transition:box-shadow .25s,border-color .25s}.sales-showcase:hover{border-color:#a8d9d9;box-shadow:0 22px 58px rgba(18,62,80,.13),0 0 26px rgba(35,174,166,.08)}
+.sales-preview{position:relative;overflow:hidden}.sales-preview:after{content:"";position:absolute;inset:-40% auto -40% -80%;width:38%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(125,245,230,.13),rgba(255,255,255,.18),transparent);transition:left .8s ease;pointer-events:none}.sales-showcase:hover .sales-preview:after{left:140%}
+@media(prefers-reduced-motion:reduce){.sales-actions a:not(.sales-secondary){animation:none;background-position:center}.sales-preview:after{display:none}}
