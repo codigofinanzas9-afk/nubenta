@@ -371,3 +371,126 @@ body.nbt-single-screen-mode>footer{display:none!important}
 @media(max-width:560px){.nbt-tour-compact:after{width:100%;opacity:.09}.nbt-ai-lab{margin-top:6px}.nbt-ai-orb{width:22px;height:22px}.nbt-ai-label b{font-size:8px}.nbt-ai-launch{font-size:7px;padding:6px 8px}.nbt-ai-lab-panel{width:min(300px,calc(100vw - 64px));max-height:34vh;padding:10px}.nbt-ai-answer{font-size:8px}.nbt-play-toggle{width:29px;height:29px}}
 @media(max-height:680px){.nbt-ai-lab{margin-top:6px}.nbt-ai-lab-panel{max-height:32vh}.nbt-ai-label small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.nbt-screen-aura,.nbt-ai-orb,.nbt-tour-slide.is-active .nbt-screen{animation:none!important}.nbt-metric,.nbt-ai-launch,.nbt-ai-lab-panel{transition:none!important}}
+
+
+/* NUBENTA · temas coordinados para las fichas de solución */
+body.nbt-single-screen-mode{transition:background-color .25s ease,color .25s ease}
+html[data-nubenta-theme="light"]{color-scheme:light}
+html[data-nubenta-theme="dark"]{color-scheme:dark}
+body.light.nbt-single-screen-mode{
+  background:
+    radial-gradient(ellipse at 88% 7%,rgba(43,178,179,.12),transparent 30%),
+    radial-gradient(ellipse at 8% 88%,rgba(59,143,185,.08),transparent 34%),
+    linear-gradient(135deg,#f6fafb 0%,#edf5f6 52%,#f8fbfc 100%);
+  color:#173d4d;
+}
+body.light .nbt-tour-compact{
+  color:#173d4d;
+  border:1px solid #d5e6e8;
+  background-color:#f8fcfc;
+  background-image:
+    radial-gradient(circle at 82% 10%,rgba(40,177,174,.10),transparent 32%),
+    linear-gradient(118deg,rgba(255,255,255,.98) 0%,rgba(248,253,253,.96) 58%,rgba(236,248,248,.94) 100%),
+    url("assets/nubenta-ai-workspace.webp");
+  background-size:cover;
+  background-position:center right;
+  box-shadow:0 22px 52px rgba(20,75,86,.10),inset 0 1px 0 rgba(255,255,255,.95);
+}
+body.light .nbt-tour-compact:before{
+  border-color:rgba(31,145,151,.10);
+  box-shadow:0 0 0 25px rgba(49,168,166,.025),0 0 0 55px rgba(49,168,166,.018);
+}
+body.light .nbt-tour-compact:after{opacity:.055;filter:saturate(.82) contrast(.94)}
+body.light .nbt-tour-compact .nbt-tour-kicker{
+  background:linear-gradient(110deg,#e5f6f1,#eaf6fa);
+  border-color:#c9e8e1;
+  color:#147f78;
+}
+body.light .nbt-tour-compact .nbt-tour-kicker:before{
+  background:#23aa8d;box-shadow:0 0 10px rgba(35,170,141,.28);
+}
+body.light .nbt-tour-compact .nbt-tour-head h2{color:#173f50}
+body.light .nbt-tour-compact .nbt-tour-head p{color:#647f88}
+body.light .nbt-tour-compact .nbt-tour-count{
+  background:rgba(255,255,255,.86);border-color:#d5e7e9;color:#4e6b75;
+}
+body.light .nbt-tour-compact .nbt-tour-drag-hint{color:#66838c}
+body.light .nbt-tour-compact .nbt-tour-drag-hint b{
+  border-color:#c7e4e1;color:#14877f;background:#f3fbf9;
+}
+body.light .nbt-tour-compact .nbt-tour-view{
+  background:linear-gradient(110deg,rgba(232,244,245,.82),rgba(244,250,250,.72));
+  border-color:#d6e7e9;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px rgba(22,69,83,.045);
+}
+body.light .nbt-tour-compact .nbt-tour-step{color:#168b82}
+body.light .nbt-tour-compact .nbt-tour-step b{
+  background:#e5f7f2;border-color:#c6e9df;color:#177e75;
+}
+body.light .nbt-tour-compact .nbt-tour-copy h3{color:#173f50}
+body.light .nbt-tour-compact .nbt-tour-copy p{color:#5d7882}
+body.light .nbt-tour-compact .nbt-tour-points li{color:#45636e}
+body.light .nbt-tour-compact .nbt-tour-points li:before{background:#e4f6ef;color:#168b70}
+body.light .nbt-tour-compact .nbt-tour-insight{
+  background:linear-gradient(110deg,rgba(226,247,240,.94),rgba(232,246,250,.94));
+  border-color:#cce9e2;
+  box-shadow:0 6px 17px rgba(20,124,117,.045);
+}
+body.light .nbt-tour-compact .nbt-tour-insight b{color:#157e75}
+body.light .nbt-tour-compact .nbt-tour-insight small{color:#526f78}
+body.light .nbt-tour-compact .nbt-tour-note{color:#718992}
+body.light .nbt-tour-compact .nbt-arrow,
+body.light .nbt-tour-compact .nbt-play-toggle{
+  background:rgba(255,255,255,.9);border-color:#cfe3e5;color:#23616b;
+  box-shadow:0 4px 12px rgba(28,83,94,.07);
+}
+body.light .nbt-tour-compact .nbt-arrow:hover,
+body.light .nbt-tour-compact .nbt-play-toggle:hover{
+  background:#e7f7f3;border-color:#8ed3c7;color:#117d76;
+}
+body.light .nbt-tour-compact .nbt-dot{background:#b6cdd0}
+body.light .nbt-tour-compact .nbt-dot[aria-current="true"]{
+  background:#1eb49c;box-shadow:0 0 10px rgba(30,180,156,.23);
+}
+body.light .nbt-tour-compact .nbt-progress-label{color:#66838c}
+body.light .nbt-tour-compact .nbt-tour-cta{box-shadow:0 7px 18px rgba(20,143,145,.15)}
+body.light .nbt-tour-compact .nbt-screen-wrap:before{background:rgba(52,178,174,.15)}
+body.light .nbt-tour-compact .nbt-screen{
+  border-color:#d6e7e8;
+  box-shadow:0 22px 44px rgba(17,58,71,.18),0 0 0 5px rgba(255,255,255,.78);
+}
+
+/* El oscuro conserva la identidad petróleo con acentos turquesa y verde. */
+body.dark-theme.nbt-single-screen-mode,
+body:not(.light).nbt-single-screen-mode{
+  background:
+    radial-gradient(ellipse at 86% 6%,rgba(30,116,126,.16),transparent 31%),
+    linear-gradient(145deg,#08131b 0%,#0b1b25 55%,#0a2028 100%);
+  color:#edf7f7;
+}
+body.dark-theme .nbt-tour-compact,
+body:not(.light) .nbt-tour-compact{
+  color:#edf7f7;
+  border-color:rgba(92,190,193,.28);
+  background-image:
+    radial-gradient(circle at 80% 10%,rgba(51,199,199,.20),transparent 34%),
+    linear-gradient(115deg,rgba(5,28,44,.98) 0%,rgba(7,43,59,.94) 58%,rgba(7,37,55,.88) 100%),
+    url("assets/nubenta-ai-workspace.webp");
+  box-shadow:0 23px 56px rgba(3,22,32,.27),inset 0 1px 0 rgba(255,255,255,.055);
+}
+body.dark-theme .nbt-tour-compact .nbt-tour-head h2,
+body:not(.light) .nbt-tour-compact .nbt-tour-head h2{color:#f3fbfb}
+body.dark-theme .nbt-tour-compact .nbt-tour-head p,
+body:not(.light) .nbt-tour-compact .nbt-tour-head p{color:#b9d2d8}
+body.dark-theme .nbt-tour-compact .nbt-tour-copy h3,
+body:not(.light) .nbt-tour-compact .nbt-tour-copy h3{color:#f4fbfb}
+body.dark-theme .nbt-tour-compact .nbt-tour-copy p,
+body:not(.light) .nbt-tour-compact .nbt-tour-copy p{color:#c5dce0}
+body.dark-theme .nbt-tour-compact .nbt-tour-points li,
+body:not(.light) .nbt-tour-compact .nbt-tour-points li{color:#d9e9eb}
+body.dark-theme .nbt-tour-compact .nbt-tour-insight b,
+body:not(.light) .nbt-tour-compact .nbt-tour-insight b{color:#a6eee2}
+body.dark-theme .nbt-tour-compact .nbt-tour-insight small,
+body:not(.light) .nbt-tour-compact .nbt-tour-insight small{color:#c0d7dc}
+body.dark-theme .nbt-tour-compact .nbt-tour-note,
+body:not(.light) .nbt-tour-compact .nbt-tour-note{color:#91b0b9}

@@ -11,7 +11,7 @@
     if (!document.querySelector('link[data-nubenta-tour-css]')) {
       const tourCss=document.createElement('link');
       tourCss.rel='stylesheet';
-      tourCss.href=new URL('nubenta-product-tour.css?v=20261231-premium-interactive-1',document.currentScript.src).href;
+      tourCss.href=new URL('nubenta-product-tour.css?v=20261231-theme-coherence-1',document.currentScript.src).href;
       tourCss.dataset.nubentaTourCss='true';
       document.head.appendChild(tourCss);
     }
@@ -92,7 +92,21 @@
  const toggle=document.getElementById("mobileToggle");
  if(toggle)toggle.addEventListener("click",function(){const opened=nav.classList.toggle("mobile-open");toggle.setAttribute("aria-expanded",String(opened));toggle.textContent=opened?"✕":"☰";});
  const theme=document.getElementById("landingThemeBtn");
- function applyTheme(dark,persist){document.body.classList.toggle("dark-theme",dark);if(theme){theme.textContent=dark?"☀ Tema claro":"☾ Tema oscuro";theme.setAttribute("aria-label",dark?"Cambiar a tema claro":"Cambiar a tema oscuro");theme.setAttribute("aria-pressed",String(dark));}if(persist){try{localStorage.setItem("nubenta_theme_v2",dark?"dark":"light");}catch(e){}}}
+ function applyTheme(dark,persist){
+  const body=document.body;
+  body.classList.toggle("dark-theme",dark);
+  body.classList.toggle("light",!dark);
+  document.documentElement.dataset.nubentaTheme=dark?"dark":"light";
+  document.documentElement.style.colorScheme=dark?"dark":"light";
+  const themeColor=document.querySelector('meta[name="theme-color"]');
+  if(themeColor)themeColor.setAttribute("content",dark?"#0b1723":"#f7fbfc");
+  if(theme){
+    theme.textContent=dark?"☀ Tema claro":"☾ Tema oscuro";
+    theme.setAttribute("aria-label",dark?"Cambiar a tema claro":"Cambiar a tema oscuro");
+    theme.setAttribute("aria-pressed",String(dark));
+  }
+  if(persist){try{localStorage.setItem("nubenta_theme_v2",dark?"dark":"light");}catch(e){}}
+}
  let dark=false;try{dark=localStorage.getItem("nubenta_theme_v2")==="dark";}catch(e){}
  applyTheme(dark,false);
  if(theme)theme.addEventListener("click",function(){applyTheme(!document.body.classList.contains("dark-theme"),true);});

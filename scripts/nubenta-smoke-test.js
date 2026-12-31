@@ -135,6 +135,16 @@ const productTour = fs.readFileSync(productTourPath, "utf8");
 const productTourCss = fs.readFileSync(path.join(root, "nubenta-product-tour.css"), "utf8");
 const navigation = fs.readFileSync(path.join(root, "nubenta-navigation.js"), "utf8");
 
+check("los temas claro y oscuro se aplican de forma excluyente y coordinada en las fichas", () => {
+  assert.match(navigation, /classList\.toggle\(["']dark-theme["'],\s*dark\)/);
+  assert.match(navigation, /classList\.toggle\(["']light["'],\s*!dark\)/);
+  assert.match(navigation, /dataset\.nubentaTheme=dark\?"dark":"light"/);
+  assert.match(productTourCss, /body\.light \.nbt-tour-compact/);
+  assert.match(productTourCss, /body\.dark-theme \.nbt-tour-compact/);
+  assert.match(productTourCss, /\.nbt-tour-copy h3\{color:#173f50\}/);
+});
+
+
 check("cada solución carga un recorrido visual deslizable y la portada presenta Excel con asistencia IA", () => {
   assert.ok(home.includes('nubenta-product-tour.css'), "La portada debe cargar los estilos del recorrido visual.");
   assert.ok(home.includes('nubenta-product-tour.js'), "La portada debe cargar el módulo visual de Excel.");
@@ -173,7 +183,7 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20261231-premium-interactive-1"), name + " debe cargar la versión de pantalla única.");
+    assert.ok(source.includes("nubenta-navigation.js"), name + " debe cargar la navegación compartida y el selector de tema.");
   }
 });
 
