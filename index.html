@@ -386,6 +386,16 @@ body.light .trial-point{background:#f5fafb}
 .brand-name,.home-hero h1,.home-hero h1 em,.sales-copy h2{background-image:linear-gradient(105deg,currentColor 0%,currentColor 36%,#8cecf0 46%,#ffffff 50%,#39d5c0 54%,currentColor 66%,currentColor 100%);background-size:240% auto;background-position:200% center;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nubentaShimmer 5.5s ease-in-out infinite}
 .brand-name{--shimmer-base:#edf5ff;background-image:linear-gradient(105deg,#edf5ff 0%,#edf5ff 36%,#8cecf0 46%,#fff 50%,#39d5c0 54%,#edf5ff 66%,#edf5ff 100%)}
 @media(prefers-reduced-motion:reduce){.brand-name,.home-hero h1,.home-hero h1 em,.sales-copy h2{animation:none;background-position:center}}
+
+/* Iluminación premium: botones y tarjetas con destello turquesa */
+@keyframes nubentaButtonLight{0%{background-position:200% center}100%{background-position:-200% center}}
+.btn-primary{background-image:linear-gradient(105deg,#35c5ed 0%,#35c5ed 35%,#b8fff4 48%,#fff 50%,#49dfbd 53%,#35c5ed 70%);background-size:230% auto;animation:nubentaButtonLight 6s ease-in-out infinite;box-shadow:0 8px 24px rgba(53,197,237,.24),0 0 18px rgba(70,213,173,.12)}
+.btn-primary:hover{box-shadow:0 10px 30px rgba(53,197,237,.36),0 0 24px rgba(70,213,173,.24);filter:brightness(1.08)}
+.home-solution-card{position:relative;overflow:hidden}
+.home-solution-card:after{content:"";position:absolute;inset:-40% auto -40% -70%;width:42%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(53,197,237,.16),rgba(255,255,255,.52),transparent);transition:left .7s ease;pointer-events:none}
+.home-solution-card:hover:after{left:135%}
+.home-solution-card:hover{box-shadow:0 14px 34px rgba(26,137,157,.15),0 0 0 1px rgba(53,197,237,.12)}
+@media(prefers-reduced-motion:reduce){.btn-primary{animation:none;background-position:center}.home-solution-card:after{display:none}}
 </style>
 
 <style id="nubenta-visual-upgrade">
