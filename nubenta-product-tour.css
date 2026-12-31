@@ -194,3 +194,22 @@
  .nbt-tour-compact .nbt-tour-screen,.nbt-tour-compact .nbt-tour-cta{transition:none}
  .nbt-tour-compact .nbt-tour-slide.is-active .nbt-screen{transform:none}
 }
+
+/* Reduce la cabecera de las fichas nuevas: el protagonismo pasa al carrusel */
+.nbf-hero.nbf-hero-compact{
+ display:block;margin:0 0 14px;padding:clamp(19px,2.8vw,30px);
+ border-radius:19px;box-shadow:0 13px 34px rgba(18,62,80,.065);
+}
+.nbf-hero-compact .nbf-copy{max-width:980px}
+.nbf-hero-compact .nbf-copy h1{max-width:950px;margin:9px 0 8px;font-size:clamp(26px,3.2vw,39px);line-height:1.09;letter-spacing:-1px}
+.nbf-hero-compact .nbf-copy>p{max-width:900px;font-size:12px;line-height:1.65}
+.nbf-hero-compact .nbf-status{margin-top:11px;padding:9px 12px;font-size:9px}
+.nbf-hero-compact .nbf-actions{margin-top:12px}
+.nbf-hero-compact .nbf-actions a{min-height:36px;padding:8px 12px;font-size:9px}
+@media(max-width:680px){
+ .nbf-hero.nbf-hero-compact{padding:17px 14px;margin-bottom:10px}
+ .nbf-hero-compact .nbf-copy h1{font-size:27px}
+ .nbf-hero-compact .nbf-copy>p{font-size:11px;line-height:1.6}
+ .nbf-hero-compact .nbf-actions{gap:7px}
+ .nbf-hero-compact .nbf-actions a{min-height:34px}
+}
