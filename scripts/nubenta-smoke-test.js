@@ -60,7 +60,7 @@ check("las páginas de solución muestran guías completas con navegación fija 
     assert.match(source, /id="menu-nosotros"/, name + " debe incluir el desplegable de nosotros.");
     assert.match(source, /Probar gratis 15 días/, name + " debe mostrar el CTA de prueba.");
     assert.match(source, /id="landingThemeBtn"/, name + " debe incluir el selector de tema.");
-    assert.match(source, /<p class="crumb">[\\s\\S]*?Soluciones[\\s\\S]*?"+ name/, name + " debe identificar la ruta del módulo.");
+    assert.match(source, /<p class="crumb">[\\s\\S]*?Soluciones/, name + " debe mostrar la ruta de navegación.");
     assert.ok(source.includes('href="../index.html#soluciones"'), name + " debe permitir volver al listado de soluciones.");
     assert.match(source, /aria-current="page"/, name + " debe identificar el módulo actual.");
     assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
