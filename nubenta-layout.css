@@ -1089,3 +1089,106 @@ body:not(.light) .home-pricing-foot p b{color:#c0d7df}
  .home-pricing-trial{align-items:flex-start;display:grid;grid-template-columns:1fr 1fr;padding:13px}
  .home-pricing-trial .home-trial-highlight{grid-column:1/-1}
 }
+
+
+/* NUBENTA — iluminación comercial de tarjetas de precios */
+.home-price-card{
+ isolation:isolate;
+ overflow:hidden;
+ background:
+  radial-gradient(ellipse at 94% 2%,rgba(85,202,213,.13),transparent 43%),
+  linear-gradient(155deg,#fff 0%,#fbfdfe 65%,#f4fafb 100%);
+ box-shadow:0 12px 30px rgba(14,54,73,.055),0 2px 7px rgba(18,67,82,.035);
+}
+.home-price-card::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(ellipse at 0% 100%,rgba(95,202,207,.09),transparent 48%);
+ opacity:.85;
+}
+.home-price-card.is-featured{
+ transform:translateY(-5px);
+ border:1px solid rgba(27,144,158,.7);
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(99,223,226,.28),transparent 46%),
+  radial-gradient(ellipse at 0% 100%,rgba(63,174,192,.12),transparent 48%),
+  linear-gradient(150deg,#fff 0%,#f7fcfd 60%,#ecf8fa 100%);
+ box-shadow:0 0 0 3px rgba(48,174,188,.08),0 0 34px rgba(47,177,191,.17),0 24px 55px rgba(17,95,115,.12);
+ animation:nbPriceGlow 5.5s ease-in-out infinite;
+}
+.home-price-card.is-featured::after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ top:-38%;
+ right:-27%;
+ width:75%;
+ height:65%;
+ border-radius:50%;
+ pointer-events:none;
+ background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(180,242,244,.32) 32%,transparent 72%);
+ filter:blur(9px);
+ opacity:.9;
+}
+.home-price-card-top{position:relative}
+.home-price-card.is-featured .home-plan-badge{
+ color:#075f6c;
+ background:linear-gradient(100deg,#d9f8f5,#bdeff0,#e7fbf9);
+ box-shadow:0 3px 12px rgba(25,146,157,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.home-price-card.is-featured .home-price strong{
+ color:#0c6578;
+ text-shadow:0 2px 16px rgba(64,180,190,.13);
+}
+.home-price-cta{position:relative;overflow:hidden}
+.home-price-cta::after{
+ content:"";
+ position:absolute;
+ inset:0 auto 0 -70%;
+ width:45%;
+ transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+ transition:left .65s ease;
+ pointer-events:none;
+}
+.home-price-cta:hover::after{left:135%}
+.home-price-card.is-featured .home-price-cta{
+ background:linear-gradient(105deg,#116d80 0%,#178a98 48%,#24a4a6 100%);
+ box-shadow:0 8px 19px rgba(17,128,145,.22),inset 0 1px 0 rgba(255,255,255,.24);
+}
+.home-price-card.is-featured .home-price-cta:hover{
+ background:linear-gradient(105deg,#0c5f73,#157b8b 50%,#1b9299);
+ box-shadow:0 11px 25px rgba(17,128,145,.29);
+}
+@keyframes nbPriceGlow{
+ 0%,100%{box-shadow:0 0 0 3px rgba(48,174,188,.07),0 0 27px rgba(47,177,191,.13),0 22px 50px rgba(17,95,115,.10)}
+ 50%{box-shadow:0 0 0 4px rgba(48,174,188,.12),0 0 42px rgba(47,177,191,.22),0 25px 59px rgba(17,95,115,.14)}
+}
+body:not(.light) .home-price-card{
+ background:
+  radial-gradient(ellipse at 95% 0%,rgba(47,160,173,.17),transparent 48%),
+  linear-gradient(150deg,#112f45 0%,#102b41 62%,#0d263b 100%);
+}
+body:not(.light) .home-price-card.is-featured{
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(48,179,190,.25),transparent 48%),
+  radial-gradient(ellipse at 0% 100%,rgba(38,126,150,.16),transparent 48%),
+  linear-gradient(145deg,#15394e 0%,#103449 65%,#12394b 100%);
+ box-shadow:0 0 0 3px rgba(70,192,202,.09),0 0 35px rgba(45,178,189,.17),0 25px 60px rgba(0,0,0,.24);
+}
+body:not(.light) .home-price-card.is-featured .home-price strong{color:#a6e9e9}
+body:not(.light) .home-price-card.is-featured .home-price-cta{color:#fff}
+@media(hover:hover){
+ .home-price-card:not(.is-featured):hover{box-shadow:0 0 0 2px rgba(53,165,180,.07),0 20px 43px rgba(14,81,100,.11)}
+}
+@media(max-width:760px){
+ .home-price-card.is-featured{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-price-card.is-featured{animation:none}
+ .home-price-cta::after{display:none}
+ .home-price-card,.home-price-cta{transition:none}
+}
