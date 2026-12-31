@@ -975,7 +975,9 @@ const set=(k,v)=>{
  }
  return true;
 };
-let active=18;let openNavGroup=null;
+const requestedModule=new URLSearchParams(location.search).get('module');
+let active=Number.isInteger(Number(requestedModule))&&requestedModule!==null&&Number(requestedModule)>=0&&Number(requestedModule)<modules.length?Number(requestedModule):18;
+let openNavGroup=null;
 const navGroups=[
  {label:'Panel principal',icon:'dashboard',items:[18],single:true},
  {label:'Contabilidad',icon:'book',items:[2,3,10,1]},
