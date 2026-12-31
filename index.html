@@ -1269,13 +1269,13 @@ function renderHome(){
   {title:'Excel Inteligente',desc:'Importá planillas, relacioná columnas, validá datos y exportá información.',icon:'spreadsheet',tag:'DIFERENCIAL NUBENTA'}
  ];
  const tools=[
-  {title:'Factura electrónica',desc:'Prepará los datos de tus ventas y revisá comprobantes antes de emitir.',icon:'receipt',path:'factura-electronica',state:'ARCA · EN PREPARACIÓN'},
-  {title:'Comprobantes inteligentes',desc:'Ordená facturas y documentos con clasificación asistida y revisión.',icon:'sparkles',path:'comprobantes-inteligentes',state:'LECTURA IA · EN DESARROLLO'},
-  {title:'Conciliación bancaria',desc:'Compará extractos con tus registros e identificá diferencias.',icon:'chart',path:'conciliacion-bancaria',state:'CONEXIÓN BANCARIA · PENDIENTE'},
-  {title:'Integraciones',desc:'Conectá archivos y servicios externos con autorización y control.',icon:'cloud',path:'integraciones',state:'CONECTORES · POR ETAPAS'},
-  {title:'Ajuste por inflación',desc:'Prepará información contable por período y fuente verificable.',icon:'chart',path:'ajuste-por-inflacion',state:'HERRAMIENTA · EN PREPARACIÓN'},
-  {title:'Sueldos',desc:'Organizá legajos y conocé la hoja de ruta de liquidación laboral.',icon:'users',path:'sueldos-y-gestion-laboral',state:'LIQUIDACIÓN · EN DESARROLLO'},
-  {title:'Gestor de tareas',desc:'Visualizá pendientes, responsables y vencimientos del equipo.',icon:'calendar',path:'gestor-de-tareas',state:'TABLERO · EN PREPARACIÓN'}
+  {title:'Factura electrónica',desc:'Prepará los datos de tus ventas y revisá comprobantes antes de emitir.',icon:'receipt',path:'factura-electronica',state:'ARCA · EN PREPARACIÓN',category:'finance'},
+  {title:'Comprobantes inteligentes',desc:'Ordená facturas y documentos con clasificación asistida y revisión.',icon:'sparkles',path:'comprobantes-inteligentes',state:'LECTURA IA · EN DESARROLLO',category:'documents'},
+  {title:'Conciliación bancaria',desc:'Compará extractos con tus registros e identificá diferencias.',icon:'chart',path:'conciliacion-bancaria',state:'CONEXIÓN BANCARIA · PENDIENTE',category:'finance'},
+  {title:'Integraciones',desc:'Conectá archivos y servicios externos con autorización y control.',icon:'cloud',path:'integraciones',state:'CONECTORES · POR ETAPAS',category:'productivity'},
+  {title:'Ajuste por inflación',desc:'Prepará información contable por período y fuente verificable.',icon:'chart',path:'ajuste-por-inflacion',state:'HERRAMIENTA · EN PREPARACIÓN',category:'finance'},
+  {title:'Sueldos',desc:'Organizá legajos y conocé la hoja de ruta de liquidación laboral.',icon:'users',path:'sueldos-y-gestion-laboral',state:'LIQUIDACIÓN · EN DESARROLLO',category:'team'},
+  {title:'Gestor de tareas',desc:'Visualizá pendientes, responsables y vencimientos del equipo.',icon:'calendar',path:'gestor-de-tareas',state:'TABLERO · EN PREPARACIÓN',category:'team'}
  ];
  const html=
  '<section class="home-hero"><div class="shell home-hero-grid">'+
@@ -1299,7 +1299,7 @@ function renderHome(){
  '<section class="home-section home-solutions" id="soluciones-destacadas"><div class="shell"><div class="home-section-heading home-heading-row"><div><div class="home-kicker">UN ECOSISTEMA DE HERRAMIENTAS</div><h2>Las áreas importantes de tu negocio, en un mismo lugar.</h2><p>Explorá las soluciones de NUBENTA. Cada módulo acompaña una parte del trabajo y se integra a una visión más amplia de la gestión.</p></div><a class="home-heading-link" href="#como-funciona">Cómo empezar <span>→</span></a></div>'+
   '<div class="home-solutions-grid">'+solutions.map(function(x,n){return '<a class="home-solution-card" href="./soluciones/'+slug(x.title)+'.html"><div class="home-solution-card-top"><span class="home-line-icon">'+solutionIcon(x.icon)+'</span><small>'+x.tag+'</small></div><h3>'+x.title+'</h3><p>'+x.desc+'</p><span class="home-solution-link">Explorar módulo <b>↗</b></span></a>'}).join('')+'</div>'+
   '<p class="home-availability-note">La disponibilidad de cada funcionalidad depende de su etapa de implementación, configuración y habilitación dentro de NUBENTA.</p></div></section>'+
- '<section class="home-section home-tools" id="herramientas-especializadas"><div class="shell"><div class="home-section-heading"><div class="home-kicker">HERRAMIENTAS PARA EL TRABAJO DIARIO</div><h2>Funciones concretas para resolver tareas reales.</h2><p>Conocé qué hace cada herramienta, cómo te puede ayudar y en qué etapa de disponibilidad se encuentra.</p></div><div class="home-tools-grid">'+tools.map(function(x){return '<a class="home-tool-card" href="./soluciones/'+x.path+'.html"><div class="home-tool-top"><span class="home-line-icon">'+solutionIcon(x.icon)+'</span><small>'+x.state+'</small></div><h3>'+x.title+'</h3><p>'+x.desc+'</p><span class="home-tool-link">Conocer herramienta <b>→</b></span></a>'}).join('')+'</div></div></section>'+
+ '<section class="home-section home-tools" id="herramientas-especializadas"><div class="shell"><div class="home-tools-heading"><div class="home-section-heading"><div class="home-kicker">HERRAMIENTAS PARA EL TRABAJO DIARIO</div><h2>Funciones concretas para resolver tareas reales.</h2><p>Entrá a cada herramienta, descubrí cómo ayuda a tu empresa y conocé qué está disponible o en preparación.</p></div><div class="home-tools-side"><span class="home-tools-orbit"><i></i><b>7</b></span><small>HERRAMIENTAS<br>ESPECIALIZADAS</small></div></div><div class="home-tools-toolbar"><div class="home-tools-filters" role="group" aria-label="Filtrar herramientas"><button type="button" class="home-tools-filter is-active" data-tools-filter="all" aria-pressed="true">Todas <span>7</span></button><button type="button" class="home-tools-filter" data-tools-filter="finance" aria-pressed="false">Finanzas <span>3</span></button><button type="button" class="home-tools-filter" data-tools-filter="documents" aria-pressed="false">Documentos <span>1</span></button><button type="button" class="home-tools-filter" data-tools-filter="team" aria-pressed="false">Personas y equipo <span>2</span></button><button type="button" class="home-tools-filter" data-tools-filter="productivity" aria-pressed="false">Conectividad <span>1</span></button></div><span class="home-tools-counter" aria-live="polite">Mostrando 7 herramientas</span></div><div class="home-tools-grid">'+tools.map(function(x,n){return '<a class="home-tool-card" data-category="'+x.category+'" style="--tool-index:'+n+'" href="./soluciones/'+x.path+'.html"><span class="home-tool-glow"></span><div class="home-tool-top"><span class="home-line-icon">'+solutionIcon(x.icon)+'</span><small>'+x.state+'</small></div><h3>'+x.title+'</h3><p>'+x.desc+'</p><span class="home-tool-link">Descubrir herramienta <b>→</b></span></a>'}).join('')+'</div></div></section>'+
  '<section class="home-excel-section" id="excel-destacado"><div class="shell home-excel-grid"><div class="home-excel-copy"><div class="home-kicker">UN COMIENZO MÁS SIMPLE</div><h2>Tus planillas pueden ser el punto de partida.</h2><p>Con Excel Inteligente podés incorporar información existente sin empezar desde cero: relacioná columnas, revisá observaciones y confirmá la importación cuando estés listo.</p>'+
   '<div class="home-excel-points"><div><span>'+solutionIcon('spreadsheet')+'</span><p><b>Importá tus archivos</b><small>Trabajá con Excel y CSV, y elegí la hoja y el módulo de destino.</small></p></div><div><span>'+solutionIcon('workflow')+'</span><p><b>Relacioná y validá</b><small>Vinculá encabezados y revisá los datos antes de incorporarlos.</small></p></div><div><span>'+solutionIcon('calendar')+'</span><p><b>Consultá el historial</b><small>Revisá los lotes registrados y las opciones de exportación disponibles.</small></p></div></div>'+
   '<a class="btn btn-primary" href="./app.html">Conocer Excel Inteligente <span>→</span></a></div>'+
@@ -1358,6 +1358,29 @@ function renderHome(){
   pricing.querySelectorAll('.home-currency-btn').forEach(function(btn){btn.addEventListener('click',function(){currency=btn.dataset.currency;updatePricing();});});
   pricing.querySelectorAll('.home-cycle-btn').forEach(function(btn){btn.addEventListener('click',function(){cycle=btn.dataset.cycle;updatePricing();});});
   updatePricing();
+ }
+ const toolCatalog=document.querySelector('.home-tools');
+ if(toolCatalog){
+  const cards=Array.from(toolCatalog.querySelectorAll('.home-tool-card'));
+  const filters=Array.from(toolCatalog.querySelectorAll('[data-tools-filter]'));
+  const counter=toolCatalog.querySelector('.home-tools-counter');
+  filters.forEach(function(button){
+   button.addEventListener('click',function(){
+    const selected=button.dataset.toolsFilter;
+    let visible=0;
+    cards.forEach(function(card){
+     const show=selected==='all'||card.dataset.category===selected;
+     card.hidden=!show;
+     if(show)visible++;
+    });
+    filters.forEach(function(item){
+     const active=item===button;
+     item.classList.toggle('is-active',active);
+     item.setAttribute('aria-pressed',String(active));
+    });
+    if(counter)counter.textContent='Mostrando '+visible+' '+(visible===1?'herramienta':'herramientas');
+   });
+  });
  }
 }
 function renderPage(title,group){
