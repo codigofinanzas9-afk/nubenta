@@ -148,10 +148,10 @@ function build(d){
  const slides=d.slides.map((s,i)=>'<article class="nbt-tour-slide'+(i===0?' is-active':'')+'" aria-hidden="'+(i!==0)+'">'+screen(d,s)+'<div class="nbt-tour-copy"><span class="nbt-tour-step"><b>0'+(i+1)+'</b>'+esc(s.eyebrow)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.copy)+'</p><div class="nbt-tour-insight"><span>✦</span><div><b>Una mirada más clara</b><small>'+esc(s.insight)+'</small></div></div></div></article>').join("");
  section.innerHTML='<div class="nbt-tour-head"><div class="nbt-tour-intro"><span class="nbt-tour-kicker">ASÍ SE ORGANIZA EL TRABAJO</span><h2>'+esc(d.title)+'</h2><p>'+esc(d.desc)+'</p></div><div class="nbt-tour-head-side"><span class="nbt-tour-count">01 — 04</span><span class="nbt-tour-drag-hint">DESLIZÁ LA PANTALLA <b>↔</b></span></div></div><div class="nbt-tour-view" aria-label="Carrusel interactivo de pantallas"><div class="nbt-tour-track">'+slides+'</div></div><div class="nbt-tour-controls"><div class="nbt-tour-control-left"><button class="nbt-arrow" type="button" data-prev aria-label="Vista anterior">‹</button><button class="nbt-arrow" type="button" data-next aria-label="Vista siguiente">›</button><div class="nbt-dots-nav">'+d.slides.map((_,i)=>'<button class="nbt-dot" type="button" data-index="'+i+'" aria-label="Ir a la vista '+(i+1)+'" aria-current="'+(i===0?'true':'false')+'"></button>').join("")+'</div></div><span class="nbt-progress-label" aria-live="polite">Etapa 1 de 4</span><a class="nbt-tour-cta" href="../app.html">Conocer NUBENTA <b>→</b></a></div><p class="nbt-tour-note">Pantallas de demostración con datos ficticios. La disponibilidad de cada función depende de su implementación, integraciones y validación; las propuestas de IA son ilustrativas.</p>';
  const main=document.querySelector("main");if(!main)return;
- const hasNbf=!!main.querySelector(".nbf-hero");
- const anchor=main.querySelector(".nbf-hero")||main.querySelector(".hero")||main.querySelector(".demo")||main.querySelector(".dash")||main.firstElementChild;
- if(anchor)anchor.insertAdjacentElement("afterend",section);else main.prepend(section);
- simplifyPage(main,hasNbf);
+ document.documentElement.classList.add("nbt-single-screen-mode");
+ document.body.classList.add("nbt-single-screen-mode");
+ main.classList.add("nbt-single-screen-main");
+ main.replaceChildren(section);
  const track=section.querySelector(".nbt-tour-track"),all=[...section.querySelectorAll(".nbt-tour-slide")],dots=[...section.querySelectorAll(".nbt-dot")],label=section.querySelector(".nbt-progress-label"),count=section.querySelector(".nbt-tour-count"),viewport=section.querySelector(".nbt-tour-view");
  let index=0,timer=null,startX=0,startY=0,paused=false,dragging=false;
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
