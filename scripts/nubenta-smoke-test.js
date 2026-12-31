@@ -41,31 +41,23 @@ check("la portada enlaza las tarjetas y los públicos a páginas de solución re
   assert.doesNotMatch(home, /href="#\'+slug\(x\.title\)\+'"/, "No deben quedar anclas sin destino en las tarjetas.");
 });
 
-check("las páginas de solución redirigen a la vista compartida correcta", () => {
-  const expectedRoutes = {
-    "activos-fijos-y-presupuestos.html": "activos-y-presupuestos",
-    "activos-y-presupuestos.html": "activos-y-presupuestos",
-    "compras-y-proveedores.html": "compras-y-proveedores",
-    "erp-integral.html": "erp-integral",
-    "excel-inteligente.html": "excel-inteligente",
-    "finanzas-y-contabilidad.html": "finanzas-y-contabilidad",
-    "google-drive.html": "google-drive",
-    "impuestos-arca.html": "impuestos-arca",
-    "inventarios-y-logistica.html": "inventarios-y-logistica",
-    "nubenta-estudios.html": "nubenta-estudios",
-    "nubenta-ia.html": "nubenta-ia",
-    "produccion.html": "produccion",
-    "recursos-humanos.html": "recursos-humanos",
-    "ventas-y-crm.html": "ventas-y-crm"
-  };
+check("las páginas de solución muestran guías completas con navegación fija y breadcrumb", () => {
+  const aliases = new Set(["activos-y-presupuestos.html"]);
   for (const name of solutionPages) {
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.match(source, /<meta name="robots" content="noindex">/);
-    assert.match(source, /window\.location\.replace\("\.\.\/index\.html#/);
-    assert.ok(source.includes("../index.html#"), name + " no redirige a la vista compartida.");
-    assert.ok(expectedRoutes[name], "Falta definir la ruta de " + name);
-    assert.ok(source.includes("../index.html#" + expectedRoutes[name]), name + " redirige a una sección incorrecta.");
-    assert.ok(source.length < 1500, name + " todavía duplica la aplicación completa.");
+    if (aliases.has(name)) {
+      assert.match(source, /window\\.location\\.replace\\("\.\.\\/index\\.html#/);
+      continue;
+    }
+    assert.match(source, /<!doctype html>/i, name + " debe ser un documento HTML completo.");
+    assert.match(source, /header[^>]*|<header/i, name + " debe incluir encabezado.");
+    assert.match(source, /position:sticky|position:\\s*sticky/i, name + " debe mantener la navegación fija.");
+    assert.match(source, /<nav class="crumb-nav"/, name + " debe mostrar la ruta NUBENTA / Soluciones / módulo.");
+    assert.match(source, /href="\\.\\.\\/index\\.html#soluciones"/, name + " debe permitir volver al listado de soluciones.");
+    assert.match(source, /aria-current="page"/, name + " debe identificar el módulo actual.");
+    assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
+    assert.match(source, /Índice de procesos/, name + " debe incluir índice de procesos.");
+    assert.ok(source.length > 8000, name + " debe contener una guía desarrollada.");
   }
 });
 
