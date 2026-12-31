@@ -154,6 +154,56 @@ check("el JavaScript del recorrido visual es sintácticamente válido", () => {
   new Function(productTour);
 });
 
+const bankPdfPath = path.join(root, "nubenta-bank-pdf.js");
+const bankPdfSource = fs.readFileSync(bankPdfPath, "utf8");
+const bankPdfCss = fs.readFileSync(path.join(root, "nubenta-bank-pdf.css"), "utf8");
+const bankSolution = fs.readFileSync(path.join(solutionDir, "conciliacion-bancaria.html"), "utf8");
+
+check("la conciliación bancaria permite leer extractos PDF y revisar cruces antes de guardar", () => {
+  assert.ok(app.includes('id="bankPdfBtn"'), "Debe existir el botón para seleccionar un PDF.");
+  assert.ok(app.includes('id="bankPdfFile"'), "Debe existir el selector de archivos PDF.");
+  assert.ok(app.includes('id="bankPdfPreview"'), "Debe existir la vista previa antes de guardar.");
+  assert.ok(app.includes("NUBENTA_BANK_TOOLS"), "El lector debe guardar dentro del espacio de trabajo de NUBENTA.");
+  assert.ok(app.includes("bank_pdf_imports"), "Debe conservarse el historial de extractos importados.");
+  assert.ok(app.includes("data-bank-match"), "Las coincidencias sugeridas deben requerir confirmación.");
+  assert.ok(app.includes("sourceFile"), "Cada movimiento importado debe conservar el nombre del PDF de origen.");
+  assert.match(bankPdfSource, /pdfjs-dist@/);
+  assert.match(bankPdfSource, /MAX_FILE_BYTES/);
+  assert.match(bankPdfSource, /MAX_PAGES/);
+  assert.match(bankPdfSource, /directionUnknown/);
+  assert.match(bankPdfSource, /No se modificó ningún registro/);
+  assert.match(bankPdfSource, /PDF escaneados|PDF escaneado|OCR/);
+  assert.match(bankPdfCss, /bank-pdf-drop/);
+  assert.match(bankPdfCss, /prefers-reduced-motion/);
+  assert.match(bankSolution, /extractos bancarios en PDF/);
+  assert.match(bankSolution, /PDF escaneados necesitan OCR/);
+});
+
+check("el lector PDF interpreta importes y fechas argentinas", () => {
+  const sandboxWindow = {};
+  const sandboxDocument = { readyState: "complete", addEventListener() {}, getElementById() { return null; } };
+  vm.runInNewContext(bankPdfSource, { window: sandboxWindow, document: sandboxDocument, console, Date, Math, Number, String, Set, RegExp, Intl });
+  const utils = sandboxWindow.NUBENTA_BANK_PDF_UTILS;
+  assert.ok(utils, "El lector debe exponer funciones de validación para sus pruebas.");
+  assert.equal(utils.parseAmount("1.234,56"), 1234.56);
+  assert.equal(utils.parseAmount("-1.234,56"), -1234.56);
+  assert.equal(utils.parseAmount("(1,234.56)"), -1234.56);
+  assert.equal(utils.parseDate("31/12/26", 2026), "2026-12-31");
+  assert.equal(utils.parseDate("2026-07-05", 2026), "2026-07-05");
+  const grouped = utils.groupTextItems([
+    { str: "Fecha", transform: [1, 0, 0, 1, 10, 100] },
+    { str: "Importe", transform: [1, 0, 0, 1, 110, 100] },
+    { str: "01/06/2026", transform: [1, 0, 0, 1, 10, 80] },
+    { str: "1.250,00", transform: [1, 0, 0, 1, 110, 80] }
+  ]);
+  assert.equal(grouped.length, 2, "Debe agrupar los textos por renglón.");
+  assert.match(grouped[1].text, /01\/06\/2026/);
+});
+
+check("el JavaScript del lector PDF es sintácticamente válido", () => {
+  new Function(bankPdfSource);
+});
+
 check("app.html contiene un bloque JavaScript inline sintácticamente válido", () => {
   const blocks = [...app.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((match) => match[1])
