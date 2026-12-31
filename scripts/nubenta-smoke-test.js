@@ -61,7 +61,7 @@ check("la portada presenta herramientas especializadas con fichas individuales",
 });
 
 check("el espacio de trabajo usa el nuevo tablero visual premium", () => {
-  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-visual-premium-1"), "La app debe cargar su sistema visual nuevo.");
+  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-visual-premium-2"), "La app debe cargar su sistema visual nuevo.");
   assert.ok(app.includes("class=\"home-hero home-hero-premium nb-app-hero\""), "El panel principal debe tener la nueva portada visual.");
   assert.ok(app.includes("./assets/nubenta-ai-workspace.webp"), "La portada debe usar la imagen de plataforma generada para NUBENTA.");
   assert.ok(app.includes('data-ai-open="true">✦ Explorar NUBENTA IA'), "El panel debe ofrecer acceso visible al asistente.");
