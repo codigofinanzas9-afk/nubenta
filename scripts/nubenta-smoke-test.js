@@ -157,7 +157,7 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20261231-layout-2"), name + " debe cargar la versión del carrusel compacto.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20261231-layout-3"), name + " debe cargar la versión del carrusel compacto.");
   }
 });
 
