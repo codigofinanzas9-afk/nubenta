@@ -1,0 +1,58 @@
+/* NUBENTA · importación y conciliación de extractos PDF */
+.bank-pdf-section{position:relative;margin:18px 0 22px;padding:clamp(17px,2.5vw,25px);border:1px solid rgba(54,174,181,.24);border-radius:17px;background:radial-gradient(circle at 96% 0,rgba(54,190,190,.14),transparent 36%),linear-gradient(135deg,rgba(13,45,64,.96),rgba(9,31,48,.98));box-shadow:0 15px 38px rgba(2,15,30,.14);color:#e9f5f7}
+.bank-pdf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.bank-pdf-head h3{margin:0 0 6px;color:#f2fbfc;font-size:16px;letter-spacing:-.35px}
+.bank-pdf-head p{margin:0;max-width:700px;color:#a9c6d0;font-size:11px;line-height:1.65}
+.bank-pdf-chip{flex:none;padding:6px 9px;border:1px solid rgba(115,219,208,.25);border-radius:30px;background:rgba(32,157,147,.13);color:#9de7da;font-size:8px;font-weight:900;letter-spacing:.7px}
+.bank-pdf-drop{display:flex;align-items:center;gap:14px;padding:17px;border:1px dashed rgba(120,209,214,.42);border-radius:13px;background:rgba(6,26,42,.43);transition:border-color .2s,background .2s,box-shadow .2s}
+.bank-pdf-drop.is-over{border-color:#73e1d2;background:rgba(32,157,147,.13);box-shadow:0 0 0 3px rgba(74,208,194,.1)}
+.bank-pdf-icon{flex:none;display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:linear-gradient(145deg,#187f91,#22ae9d);color:white;font-size:12px;font-weight:950;box-shadow:0 7px 18px rgba(27,168,165,.22)}
+.bank-pdf-drop-copy{min-width:0;flex:1}
+.bank-pdf-drop-copy b{display:block;color:#f1fbfc;font-size:11px}
+.bank-pdf-drop-copy small{display:block;margin-top:4px;color:#9cbcc6;font-size:9px;line-height:1.55}
+.bank-pdf-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.bank-pdf-actions .btn{min-height:38px;padding:9px 13px;font-size:10px}
+.bank-pdf-year{display:flex;align-items:center;gap:8px;margin-top:12px;color:#a9c6d0;font-size:9px}
+.bank-pdf-year input{width:84px;padding:7px 9px;border:1px solid #31586b;border-radius:8px;background:#0b253a;color:#eef8fa}
+.bank-pdf-status{min-height:18px;margin:12px 0 0;color:#a9c6d0;font-size:10px;line-height:1.5}
+.bank-pdf-status[data-kind="success"]{color:#8fe0c4}
+.bank-pdf-status[data-kind="error"]{color:#ffb4a9}
+.bank-pdf-status[data-kind="busy"]{color:#8fe0ee}
+.bank-pdf-preview{margin-top:14px}
+.bank-pdf-preview-card{overflow:hidden;border:1px solid #dce8ec;border-radius:13px;background:#fff;color:#173c4e}
+.bank-pdf-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#f2f8f9;border-bottom:1px solid #e1eaed}
+.bank-pdf-preview-head b{display:block;font-size:11px}
+.bank-pdf-preview-head small{display:block;margin-top:3px;color:#6d8792;font-size:9px}
+.bank-pdf-stats{display:flex;flex-wrap:wrap;gap:7px}
+.bank-pdf-stats span{padding:5px 7px;border-radius:7px;background:#eaf5f5;color:#247b7a;font-size:8px;font-weight:850}
+.bank-pdf-table-wrap{max-height:330px;overflow:auto}
+.bank-pdf-table{width:100%;min-width:640px;border-collapse:collapse;font-size:9px}
+.bank-pdf-table th{position:sticky;top:0;background:#f7fafb;color:#728994;text-align:left;font-size:8px;letter-spacing:.3px;text-transform:uppercase}
+.bank-pdf-table th,.bank-pdf-table td{padding:9px 11px;border-bottom:1px solid #edf2f4}
+.bank-pdf-table td{color:#3d5e6b;vertical-align:middle}
+.bank-pdf-table td b{color:#173f50}
+.bank-pdf-table tr.is-duplicate td{background:#fff9ef;color:#92703b}
+.bank-pdf-table tr.is-unknown td{background:#fff7f3}
+.bank-pdf-label{display:inline-flex;padding:4px 6px;border-radius:20px;background:#e9f6f0;color:#1c876e;font-size:7px;font-weight:900;white-space:nowrap}
+.bank-pdf-label.warn{background:#fff1d9;color:#9a6921}
+.bank-pdf-label.danger{background:#ffebe6;color:#a34c3d}
+.bank-pdf-preview-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:#f6fafb}
+.bank-pdf-preview-foot p{margin:0;color:#6f8791;font-size:9px;line-height:1.5}
+.bank-pdf-preview-foot .btn{min-height:37px;padding:9px 13px;font-size:9px}
+.bank-pdf-privacy{display:flex;align-items:flex-start;gap:7px;margin-top:11px;color:#92b1ba;font-size:8px;line-height:1.55}
+.bank-pdf-privacy b{color:#c5e6e5}
+.bank-pdf-history{margin-top:12px;padding:10px 12px;border:1px solid rgba(127,210,214,.14);border-radius:10px;background:rgba(6,26,42,.32)}
+.bank-pdf-history b{display:block;color:#c9e9ea;font-size:9px}
+.bank-pdf-history p{margin:4px 0 0;color:#95b3bd;font-size:8px;line-height:1.55}
+.bank-pdf-match-cell{max-width:190px;color:#57737f;font-size:8px;line-height:1.4}
+.bank-pdf-match-cell b{display:block;color:#1d806f;font-size:8px}
+@media(max-width:680px){
+ .bank-pdf-head{flex-direction:column;gap:9px}
+ .bank-pdf-drop{align-items:flex-start;flex-wrap:wrap}
+ .bank-pdf-drop-copy{min-width:calc(100% - 60px)}
+ .bank-pdf-drop>.btn{width:100%}
+ .bank-pdf-preview-head{align-items:flex-start;flex-direction:column}
+ .bank-pdf-preview-foot{align-items:stretch;flex-direction:column}
+ .bank-pdf-preview-foot .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.bank-pdf-drop{transition:none}}
