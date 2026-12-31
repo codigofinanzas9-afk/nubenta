@@ -192,6 +192,7 @@ check("el lector PDF interpreta importes y fechas argentinas", () => {
   assert.equal(utils.parseAmount("1.234,56"), 1234.56);
   assert.equal(utils.parseAmount("-1.234,56"), -1234.56);
   assert.equal(utils.parseAmount("(1,234.56)"), -1234.56);
+  assert.equal(utils.parseAmount("1.250,00-"), -1250);
   assert.equal(utils.parseDate("31/12/26", 2026), "2026-12-31");
   assert.equal(utils.parseDate("2026-07-05", 2026), "2026-07-05");
   const grouped = utils.groupTextItems([
@@ -212,7 +213,7 @@ check("el lector PDF interpreta importes y fechas argentinas", () => {
   const debitLine = utils.groupTextItems([
     { str: "06/06/2026", transform: [1, 0, 0, 1, 10, 80] },
     { str: "PAGO PROVEEDOR", transform: [1, 0, 0, 1, 80, 80] },
-    { str: "-1.250,00", transform: [1, 0, 0, 1, 250, 80] },
+    { str: "1.250,00-", transform: [1, 0, 0, 1, 250, 80] },
     { str: "0,00", transform: [1, 0, 0, 1, 350, 80] },
     { str: "5.000,00", transform: [1, 0, 0, 1, 450, 80] }
   ])[0];
