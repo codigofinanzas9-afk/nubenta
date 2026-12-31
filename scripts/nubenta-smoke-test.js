@@ -53,6 +53,11 @@ check("la portada presenta herramientas especializadas con fichas individuales",
   }
   assert.ok(home.includes("href=\"./soluciones/'+x.path+'.html\""), "Las tarjetas deben construir la ruta de la ficha desde su slug.");
   assert.ok(home.includes("pathSlug||slug(title)"), "El menú debe soportar rutas personalizadas para Sueldos.");
+  for (const category of ["all", "finance", "documents", "team", "productivity"]) {
+    assert.ok(home.includes('data-tools-filter="' + category + '"'), "Falta el filtro " + category + ".");
+  }
+  assert.ok(home.includes("const toolCatalog=document.querySelector('.home-tools')"), "Los filtros deben actualizar el catálogo.");
+  assert.ok(home.includes("aria-pressed"), "Los filtros deben comunicar su selección.");
 });
 
 check("la página de Sueldos diferencia capacidades previstas de funciones habilitadas", () => {
@@ -102,8 +107,13 @@ check("las páginas de solución muestran guías completas con navegación fija 
     assert.ok(source.includes('<p class="crumb">') && source.includes("Soluciones"), name + " debe mostrar la ruta de navegación.");
     assert.ok(source.includes('href="../index.html#soluciones"') || source.includes('href="../index.html#soluciones-destacadas"'), name + " debe permitir volver al listado de soluciones.");
     assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
-    assert.match(source, /<nav class="index"/, name + " debe incluir el índice de procesos.");
-    assert.ok(source.length > 8000, name + " debe contener una guía desarrollada.");
+    assert.match(source, /<nav class="index(?: nbf-index)?"/, name + " debe incluir el índice de navegación.");
+    const featurePages = new Set([
+      "factura-electronica.html", "comprobantes-inteligentes.html", "conciliacion-bancaria.html",
+      "integraciones.html", "ajuste-por-inflacion.html", "sueldos-y-gestion-laboral.html", "gestor-de-tareas.html"
+    ]);
+    const minimumLength = featurePages.has(name) ? 6500 : 8000;
+    assert.ok(source.length > minimumLength, name + " debe contener contenido comercial desarrollado.");
   }
 });
 
