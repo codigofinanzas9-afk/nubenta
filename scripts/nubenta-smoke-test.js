@@ -85,12 +85,15 @@ check("el registro solicita los datos del cliente, acepta términos y conserva l
   assert.match(auth, /function setAuthMode\(mode\)/);
   assert.match(auth, /wrappers\.forEach/);
   assert.match(auth, /requiredIds\.forEach/);
-  assert.match(app, /15 días para conocer NUBENTA/);
+  assert.match(app, /Tu negocio en orden\. Vos, enfocado en crecer\./);
+  assert.match(app, /Todo en un mismo lugar/);
+  assert.match(app, /Pensada para tu equipo/);
+  assert.match(app, /Decisiones con contexto/);
+  assert.match(app, /15 días/);
   assert.match(app, /Sin tarjeta, sin pago inicial y sin cobros automáticos/);
-  assert.match(app, /Sin compromiso/);
-  assert.match(app, /Precios transparentes/);
-  assert.match(app, /Conocés qué incluye cada plan y cuánto cuesta antes de contratar/);
-  assert.match(app, /Sin tarjeta de crédito/);
+  assert.match(app, /Después, vos decidís/);
+  assert.match(app, /Vas a conocer el precio y qué incluye cada plan antes de contratar/);
+  assert.doesNotMatch(app, /class="auth-assurance-grid"/, "El registro no debe repetir garantías en cuatro tarjetas.");
   const terms = fs.readFileSync(path.join(root, "terminos.html"), "utf8");
   const privacy = fs.readFileSync(path.join(root, "privacidad.html"), "utf8");
   assert.match(terms, /15 días/);
@@ -101,7 +104,7 @@ check("el registro solicita los datos del cliente, acepta términos y conserva l
 });
 
 check("el espacio de trabajo usa el nuevo tablero visual premium", () => {
-  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-registration-sales-1"), "La app debe cargar el sistema visual con el registro nuevo.");
+  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-registration-conversion-2"), "La app debe cargar el sistema visual con el registro nuevo.");
   assert.ok(app.includes("class=\"home-hero home-hero-premium nb-app-hero\""), "El panel principal debe tener la nueva portada visual.");
   assert.ok(app.includes("./assets/nubenta-ai-workspace.webp"), "La portada debe usar la imagen de plataforma generada para NUBENTA.");
   assert.ok(app.includes('data-ai-open="true">✦ Explorar NUBENTA IA'), "El panel debe ofrecer acceso visible al asistente.");
