@@ -1,0 +1,137 @@
+/* NUBENTA · movimiento e iluminación global
+   Identidad: azul petróleo, turquesa y verde. Animaciones suaves y accesibles. */
+:root{
+  --nb-motion-cyan:#45c9e7;
+  --nb-motion-teal:#23aaa7;
+  --nb-motion-green:#48d4ad;
+  --nb-motion-glow:rgba(49,190,205,.2);
+}
+@keyframes nbMotionShimmer{
+  0%{background-position:210% center}
+  100%{background-position:-210% center}
+}
+@keyframes nbMotionFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes nbMotionPulse{
+  0%,100%{box-shadow:0 8px 24px rgba(22,127,145,.17),0 0 0 rgba(69,201,231,0)}
+  50%{box-shadow:0 10px 28px rgba(22,127,145,.23),0 0 20px rgba(69,201,231,.13)}
+}
+@keyframes nbMotionSweep{
+  0%,58%{background-position:220% center}
+  100%{background-position:-220% center}
+}
+
+/* Navegación: reflejo fino y estados más vivos */
+.header{
+  box-shadow:0 8px 28px rgba(13,53,72,.055),0 1px 0 rgba(255,255,255,.55);
+}
+.header::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(69,201,231,.5),rgba(72,212,173,.45),transparent);
+  background-size:220% 100%;animation:nbMotionSweep 9s linear infinite;
+}
+.brand-symbol{filter:drop-shadow(0 5px 11px rgba(34,155,181,.17));transition:filter .25s,transform .25s}
+.brand:hover .brand-symbol{filter:drop-shadow(0 7px 17px rgba(35,177,184,.32));transform:translateY(-1px)}
+.nav-trigger{transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.nav-trigger:hover,.nav-trigger[aria-expanded="true"]{
+  background:linear-gradient(120deg,rgba(35,170,167,.09),rgba(69,201,231,.12));
+  box-shadow:inset 0 0 0 1px rgba(35,170,167,.12);transform:translateY(-1px)
+}
+.nav-dropdown{box-shadow:0 22px 55px rgba(8,40,57,.18),0 0 0 1px rgba(69,201,231,.10)}
+
+/* Llamadas a la acción: brillo que pasa de manera pausada */
+.header-actions .btn-primary,.home-hero-actions .btn-primary,.sales-actions a:not(.sales-secondary),.nbf-final a{
+  background-size:230% 100%;
+  animation:nbMotionShimmer 7s ease-in-out infinite;
+  box-shadow:0 9px 23px rgba(22,127,145,.2),0 0 15px rgba(69,201,231,.08);
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.header-actions .btn-primary:hover,.home-hero-actions .btn-primary:hover,.sales-actions a:not(.sales-secondary):hover,.nbf-final a:hover{
+  transform:translateY(-2px);filter:brightness(1.06);
+  box-shadow:0 13px 30px rgba(22,127,145,.28),0 0 22px rgba(69,201,231,.16)
+}
+
+/* Iluminación elegante en títulos y paneles de presentación */
+.home-section-heading h2,.home-heading-row h2,.nbf-copy h1{
+  background-image:linear-gradient(105deg,currentColor 0%,currentColor 37%,#71dce4 47%,#fff 50%,#46c9ae 53%,currentColor 66%,currentColor 100%);
+  background-size:240% auto;background-position:210% center;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:nbMotionShimmer 8s ease-in-out infinite;
+}
+.home-product-window,.nbf-visual,.sales-preview{
+  box-shadow:0 22px 48px rgba(8,35,53,.19),0 0 24px rgba(48,174,188,.08);
+  transition:transform .25s,box-shadow .25s;
+}
+.home-product-window:hover,.nbf-visual:hover,.sales-preview:hover{
+  transform:translateY(-3px);box-shadow:0 27px 58px rgba(8,35,53,.22),0 0 28px rgba(48,174,188,.14)
+}
+.home-product-stage .home-product-window{animation:nbMotionFloat 8s ease-in-out infinite}
+
+/* Soluciones, herramientas y beneficios: profundidad y respuesta al cursor */
+.home-solution-card,.home-tool-card,.home-audience-card,.home-industry-card,.nbf-benefit,.nbf-step{
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,filter .24s ease;
+}
+.home-solution-card:hover,.home-tool-card:hover,.home-audience-card:hover,.home-industry-card:hover,.nbf-benefit:hover,.nbf-step:hover{
+  border-color:rgba(42,170,178,.52);
+  box-shadow:0 17px 38px rgba(13,76,94,.12),0 0 0 1px rgba(69,201,231,.08),0 0 22px rgba(35,170,167,.08);
+}
+.home-solution-card-top svg,.home-tool-top svg,.home-tool-top .home-line-icon,.nbf-benefit>span{
+  transition:transform .24s,filter .24s;
+}
+.home-solution-card:hover .home-solution-card-top svg,.home-tool-card:hover .home-line-icon,.nbf-benefit:hover>span{
+  transform:translateY(-2px) scale(1.04);filter:drop-shadow(0 4px 9px rgba(35,170,167,.28));
+}
+.home-tool-card:hover{transform:translateY(-5px)}
+.sales-showcase{transition:box-shadow .25s,border-color .25s}
+.sales-showcase:hover{border-color:rgba(35,170,167,.48);box-shadow:0 24px 60px rgba(18,62,80,.14),0 0 28px rgba(35,170,167,.09)}
+
+/* Plataforma de gestión: reflejos en navegación, paneles y módulos */
+.app .topbar{
+  box-shadow:0 8px 30px rgba(2,14,30,.18),inset 0 -1px 0 rgba(69,201,231,.16);
+}
+.app .logo{filter:drop-shadow(0 5px 13px rgba(48,184,214,.25));animation:nbMotionPulse 7s ease-in-out infinite}
+.app .module-card,.app .stat,.app .panel,.app .plan,.app .welcome,.app .result{
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;
+}
+.app .module-card:hover,.app .stat:hover,.app .plan:hover{
+  transform:translateY(-3px);border-color:rgba(69,201,231,.48)!important;
+  box-shadow:0 15px 34px rgba(2,18,36,.17),0 0 18px rgba(69,201,231,.09);
+}
+.app .menu-item{transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.app .menu-item:hover{transform:translateX(2px);box-shadow:inset 3px 0 0 rgba(69,201,231,.55)}
+.app .menu-item.active{box-shadow:inset 3px 0 0 #39c5d9,0 0 20px rgba(35,170,167,.08)}
+.app .btn:not(.secondary):not(.ghost):not(.danger):not(:disabled){
+  background-image:linear-gradient(105deg,#2c9fb9 0%,#24a99f 38%,#b8fff0 49%,#fff 51%,#46d4b2 54%,#258eaa 72%);
+  background-size:240% 100%;animation:nbMotionShimmer 7s ease-in-out infinite;
+  box-shadow:0 8px 22px rgba(36,169,170,.18);
+}
+.app .btn:not(:disabled):hover{filter:brightness(1.07);box-shadow:0 11px 27px rgba(36,169,170,.26)}
+.app .field input:focus,.app .field select:focus,.app .field textarea:focus{
+  box-shadow:0 0 0 3px rgba(69,201,231,.13),0 5px 16px rgba(18,93,115,.06);
+}
+.app .pill{transition:border-color .2s,box-shadow .2s}
+.app .pill:hover{border-color:rgba(69,201,231,.42);box-shadow:0 0 14px rgba(69,201,231,.09)}
+
+/* Herramientas independientes de NUBENTA */
+.glass,.drop{transition:border-color .22s,box-shadow .22s,transform .22s}
+.glass:hover,.drop:hover{border-color:rgba(35,170,167,.42);box-shadow:0 16px 38px rgba(16,57,76,.11),0 0 18px rgba(69,201,231,.08)}
+.btn:not(:disabled){transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.04)}
+
+/* Temas y accesibilidad */
+body.light .app .module-card:hover,body.light .app .stat:hover,body.light .app .plan:hover{
+  box-shadow:0 14px 32px rgba(12,61,82,.10),0 0 18px rgba(35,170,167,.08)
+}
+@media(hover:none){
+  .home-product-window,.nbf-visual,.sales-preview{animation:none}
+}
+@media(max-width:760px){
+  .header::after{animation-duration:12s}
+  .home-product-stage .home-product-window{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .home-solution-card:hover,.home-tool-card:hover,.home-audience-card:hover,.home-industry-card:hover,.nbf-benefit:hover,.nbf-step:hover,.app .module-card:hover,.app .stat:hover,.app .plan:hover{transform:none}
+}
