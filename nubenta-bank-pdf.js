@@ -108,14 +108,14 @@ function moneyTokens(row){
  const re=new RegExp(AMOUNT_RE.source,"g");
  let m;while((m=re.exec(textWithoutDate))!==null){
   const value=parseAmount(m[0]);
-  if(value!==null)items.push({raw:m[0],x:row.items[0]?.x||0,value,index:m.index});
+  if(value!==null)items.push({raw:m[0],x:null,value,index:m.index,approx:true});
  }
  return items;
 }
 function classifyDirection(row,token,header,tokens){
  const raw=String(token.raw||"");
  if(/^\s*-/.test(raw)||/^\s*\(/.test(raw))return "debit";
- if(header.debit!==undefined&&header.credit!==undefined&&token.x!==undefined){
+ if(header.debit!==undefined&&header.credit!==undefined&&token.x!==undefined&&token.x!==null){
   const debitDist=Math.abs(token.x-header.debit),creditDist=Math.abs(token.x-header.credit);
   if(debitDist<creditDist&&debitDist<85)return "debit";
   if(creditDist<debitDist&&creditDist<85)return "credit";
@@ -155,8 +155,10 @@ function parseTransactionLine(row,header,year,page){
  }
  if(!token&&header.debit!==undefined&&header.credit!==undefined&&tokens.length>=2){
   const first=tokens[0],second=tokens[1];
-  if(Math.abs(first.value)>0.005){token=first;direction="debit"}
-  else if(Math.abs(second.value)>0.005){token=second;direction="credit"}
+  if(tokens.length>=3&&Math.abs(first.value)>0.005){token=first;direction="debit"}
+  else if(tokens.length>=3&&Math.abs(second.value)>0.005){token=second;direction="credit"}
+  else if(Math.abs(first.value)<0.005&&Math.abs(second.value)>0.005){token=second;direction="credit"}
+  else if(Math.abs(second.value)<0.005&&Math.abs(first.value)>0.005){token=first;direction="debit"}
  }
  if(!token){
   const nonzero=tokens.filter(t=>Math.abs(t.value)>0.005);
