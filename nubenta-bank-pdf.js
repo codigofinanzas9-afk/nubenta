@@ -33,7 +33,7 @@ function parseAmount(raw){
  let s=String(raw||"").trim().replace(/[\s$]/g,"");
  let negative=false;
  if(/^\(.*\)$/.test(s)){negative=true;s=s.slice(1,-1)}
- if(s.startsWith("-")){negative=true;s=s.slice(1)}
+ if(s.startsWith("-")||s.endsWith("-")){negative=true;s=s.startsWith("-")?s.slice(1):s.slice(0,-1)}
  if(s.startsWith("+"))s=s.slice(1);
  if(s.includes(",")&&s.includes(".")){
   if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
@@ -82,11 +82,11 @@ function columnHeader(rows){
  const header={};
  for(const row of rows){
   const n=normalized(row.text);
-  if(!/fecha/.test(n)||!/(debito|credito|saldo|importe|monto|movimiento)/.test(n))continue;
+  if(!/fecha/.test(n)||!/(debito|credito|debe|haber|saldo|importe|monto|movimiento)/.test(n))continue;
   for(const item of row.items){
    const t=normalized(item.str);
-   if(/debito|cargo|retiro|extraccion/.test(t))header.debit=item.x;
-   else if(/credito|abono|acreditacion/.test(t))header.credit=item.x;
+   if(/debito|cargo|retiro|extraccion|debe/.test(t))header.debit=item.x;
+   else if(/credito|abono|acreditacion|haber/.test(t))header.credit=item.x;
    else if(/saldo/.test(t))header.balance=item.x;
    else if(/importe|monto|valor/.test(t))header.amount=item.x;
   }
