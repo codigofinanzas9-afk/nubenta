@@ -56,7 +56,7 @@ check("las páginas de solución muestran guías completas con navegación fija 
     assert.ok(source.includes('href="../index.html#soluciones"'), name + " debe permitir volver al listado de soluciones.");
     assert.match(source, /aria-current="page"/, name + " debe identificar el módulo actual.");
     assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
-    assert.match(source, /Índice de procesos/, name + " debe incluir índice de procesos.");
+    assert.match(source, /<nav class="index"/, name + " debe incluir el índice de procesos.");
     assert.ok(source.length > 8000, name + " debe contener una guía desarrollada.");
   }
 });
