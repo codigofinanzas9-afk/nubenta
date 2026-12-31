@@ -183,7 +183,7 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js"), name + " debe cargar la navegación compartida y el selector de tema.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20261231-theme-coherence-1"), name + " debe cargar la navegación compartida con temas coordinados.");
   }
 });
 
