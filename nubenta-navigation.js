@@ -14,7 +14,14 @@
    ["NUBENTA Estudios","Gestión para estudios contables.","nubenta-estudios.html"],
    ["NUBENTA IA","Asistencia contextual.","nubenta-ia.html"],
    ["Excel Inteligente","Importación y exportación de planillas.","excel-inteligente.html"],
-   ["Google Drive","Conexión opcional de documentos.","google-drive.html"]
+   ["Google Drive","Conexión opcional de documentos.","google-drive.html"],
+   ["Factura electrónica","Comprobantes y datos fiscales para ventas.","factura-electronica.html"],
+   ["Comprobantes inteligentes","Organización asistida de facturas y documentos.","comprobantes-inteligentes.html"],
+   ["Conciliación bancaria","Comparación de extractos y movimientos internos.","conciliacion-bancaria.html"],
+   ["Integraciones","Conectá datos y archivos de tu empresa.","integraciones.html"],
+   ["Ajuste por inflación","Análisis contable por período y fuente.","ajuste-por-inflacion.html"],
+   ["Sueldos","Legajos, novedades y hoja de ruta de liquidación.","sueldos-y-gestion-laboral.html"],
+   ["Gestor de tareas","Pendientes, responsables y vencimientos.","gestor-de-tareas.html"]
   ],
   industrias:[
    ["Comercio minorista","Ventas, compras, caja e inventarios.","comercio-minorista"],
