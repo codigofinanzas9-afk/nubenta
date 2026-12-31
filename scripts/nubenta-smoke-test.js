@@ -60,8 +60,35 @@ check("la portada presenta herramientas especializadas con fichas individuales",
   assert.ok(home.includes("aria-pressed"), "Los filtros deben comunicar su selección.");
 });
 
+check("el registro solicita los datos del cliente, acepta términos y conserva la prueba de 15 días", () => {
+  assert.match(app, /id="authCountry"/);
+  assert.match(app, /id="authPhone"/);
+  assert.match(app, /id="authAccountType"/);
+  assert.match(app, /id="authPromoCode"/);
+  assert.match(app, /id="authTerms"[^>]*required/);
+  assert.match(app, /id="authPrivacy"[^>]*required/);
+  assert.match(app, /href="\.\/terminos\.html"/);
+  assert.match(app, /href="\.\/privacidad\.html"/);
+  assert.match(app, /id="authTabSignup"/);
+  assert.match(app, /id="authGoogle"/);
+  assert.match(auth, /country_code: countryCode/);
+  assert.match(auth, /account_type: accountType/);
+  assert.match(auth, /terms_accepted_at/);
+  assert.match(auth, /privacy_accepted_at/);
+  assert.match(auth, /function setAuthMode\(mode\)/);
+  assert.match(auth, /wrappers\.forEach/);
+  assert.match(auth, /requiredIds\.forEach/);
+  assert.match(app, /15 días de acceso gratis/);
+  const terms = fs.readFileSync(path.join(root, "terminos.html"), "utf8");
+  const privacy = fs.readFileSync(path.join(root, "privacidad.html"), "utf8");
+  assert.match(terms, /15 días/);
+  assert.match(terms, /No se realizan cobros automáticos/);
+  assert.match(privacy, /Google Drive/);
+  assert.match(privacy, /datos personales/);
+});
+
 check("el espacio de trabajo usa el nuevo tablero visual premium", () => {
-  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-visual-premium-2"), "La app debe cargar su sistema visual nuevo.");
+  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-registration-1"), "La app debe cargar el sistema visual con el registro nuevo.");
   assert.ok(app.includes("class=\"home-hero home-hero-premium nb-app-hero\""), "El panel principal debe tener la nueva portada visual.");
   assert.ok(app.includes("./assets/nubenta-ai-workspace.webp"), "La portada debe usar la imagen de plataforma generada para NUBENTA.");
   assert.ok(app.includes('data-ai-open="true">✦ Explorar NUBENTA IA'), "El panel debe ofrecer acceso visible al asistente.");

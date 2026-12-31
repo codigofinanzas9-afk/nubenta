@@ -813,25 +813,56 @@ body:not(.light) .erp-sidebar>.primary-nav::-webkit-scrollbar-thumb{background:#
 
 </style><link rel="stylesheet" href="./nubenta-migration-experience.css?v=20261230"><script defer src="./nubenta-migration-experience.js?v=20261230-rubro-facturas"></script>
 <link rel="stylesheet" href="./nubenta-motion.css?v=20261230-fullpage-1">
-<link rel="stylesheet" href="./nubenta-app-experience.css?v=20261231-visual-premium-2">
+<link rel="stylesheet" href="./nubenta-app-experience.css?v=20261231-registration-1">
 <link rel="stylesheet" href="./nubenta-bank-pdf.css?v=20261230-pdf-1">
 </head>
 <body class="light">
-<section class="auth-gate" id="authGate" aria-label="Acceso a NUBENTA">
- <div class="auth-card">
-  <div class="auth-brand"><span class="brand-symbol auth-brand-symbol"><img src="./nubenta-symbol.svg" alt=""></span><div class="brand-copy"><div class="brandname">NUBENTA</div><div class="tagline">Tus números claros. Tu negocio en control.</div></div></div>
-  <h1 class="auth-title" id="authHeading">Bienvenido a NUBENTA</h1>
-  <p class="auth-muted" id="authIntro">Creá tu cuenta y empezá tus 15 días de acceso completo gratis, sin tarjeta ni pago inicial.</p>
-  <div class="auth-tabs"><button id="authTabSignup" class="active" type="button">Crear cuenta</button><button id="authTabLogin" type="button">Iniciar sesión</button></div>
-  <form class="auth-form" id="authForm">
-   <div id="authNameWrap"><label for="authName">Nombre y apellido</label><input id="authName" autocomplete="name" maxlength="120" placeholder="Tu nombre" required></div>
-   <div id="authCompanyWrap"><label for="authCompany">Empresa</label><input id="authCompany" autocomplete="organization" maxlength="160" placeholder="Nombre de tu empresa" required></div>
-   <div><label for="authEmail">Correo electrónico</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="nombre@empresa.com" required></div>
-   <div><label for="authPassword">Contraseña</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required></div>
-   <div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Crear cuenta gratis</button><button class="btn secondary" type="button" id="authGoogle">Continuar con Google</button><button class="btn ghost" type="button" id="authForgot">Olvidé mi contraseña</button></div>
-  </form>
-  <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
-  <p class="auth-foot">15 días de acceso completo. Después elegís Esencial, Pro o Estudios. No se realizan cobros automáticos. Al usar la prueba, aceptás que se procesen los datos de tu cuenta de acuerdo con la política de privacidad de NUBENTA.</p>
+<section class="auth-gate" id="authGate" aria-label="Registro y acceso a NUBENTA">
+ <div class="auth-shell">
+  <aside class="auth-showcase">
+   <a class="auth-brand" href="./index.html" aria-label="NUBENTA inicio">
+    <span class="brand-symbol auth-brand-symbol"><img src="./nubenta-symbol.svg" alt=""></span>
+    <span class="brand-copy"><span class="brandname">NUBENTA</span><span class="tagline">Todo tu negocio, en un solo lugar.</span></span>
+   </a>
+   <div class="auth-showcase-copy">
+    <span class="auth-showcase-kicker"><i></i> GESTIÓN PARA EMPRESAS Y ESTUDIOS</span>
+    <h2>Empezá a gestionar con más claridad.</h2>
+    <p>Reuní la información de tu empresa en un solo espacio y avanzá a tu ritmo.</p>
+    <div class="auth-showcase-points">
+     <div><b>01</b><span><strong>Todo conectado</strong><small>Una experiencia para organizar la gestión diaria.</small></span></div>
+     <div><b>02</b><span><strong>Para pymes y estudios</strong><small>Elegí el tipo de cuenta que mejor describe tu actividad.</small></span></div>
+     <div><b>03</b><span><strong>Tu información, bajo control</strong><small>Empezá con una configuración inicial simple.</small></span></div>
+    </div>
+   </div>
+   <div class="auth-trial-highlight"><span class="auth-trial-icon">✦</span><div><strong>15 días de acceso gratis</strong><small>Sin tarjeta de crédito ni cobros automáticos.</small></div><span class="auth-trial-tag">PRUEBA GRATUITA</span></div>
+   <div class="auth-showcase-art"><img src="./assets/nubenta-ai-workspace.webp" alt="Vista ilustrativa del espacio de trabajo NUBENTA"><span>EXPERIENCIA NUBENTA · VISTA ILUSTRATIVA</span></div>
+   <div class="auth-showcase-footer">Argentina · Español e inglés · Pesos y dólares</div>
+  </aside>
+  <div class="auth-card">
+   <div class="auth-card-heading">
+    <span class="auth-card-eyebrow">TU ESPACIO DE TRABAJO</span>
+    <h1 class="auth-title" id="authHeading">Creá tu cuenta gratis</h1>
+    <p class="auth-muted" id="authIntro">Completá tus datos para comenzar los 15 días de prueba de NUBENTA.</p>
+   </div>
+   <div class="auth-tabs"><button id="authTabSignup" class="active" type="button">Crear cuenta</button><button id="authTabLogin" type="button">Iniciar sesión</button></div>
+   <form class="auth-form" id="authForm">
+    <div class="auth-field" id="authNameWrap"><label for="authName">Nombre y apellido <em>*</em></label><input id="authName" autocomplete="name" maxlength="120" placeholder="Ej. María González" required></div>
+    <div class="auth-field" id="authCompanyWrap"><label for="authCompany">Empresa o estudio <em>*</em></label><input id="authCompany" autocomplete="organization" maxlength="160" placeholder="Nombre de tu organización" required></div>
+    <div class="auth-field" id="authCountryWrap"><label for="authCountry">País <em>*</em></label><select id="authCountry" required><option value="AR" selected>Argentina</option><option value="UY">Uruguay</option><option value="CL">Chile</option><option value="PY">Paraguay</option><option value="BO">Bolivia</option><option value="BR">Brasil</option><option value="OTHER">Otro país</option></select></div>
+    <div class="auth-field" id="authPhoneWrap"><label for="authPhone">Teléfono <em>*</em></label><input id="authPhone" type="tel" autocomplete="tel" maxlength="32" placeholder="+54 9 11 1234-5678" required></div>
+    <div class="auth-field" id="authAccountTypeWrap"><label for="authAccountType">Tipo de cuenta <em>*</em></label><select id="authAccountType" required><option value="" selected disabled>Seleccioná una opción</option><option value="empresa">PyME o empresa</option><option value="estudio_contable">Estudio contable</option><option value="profesional_independiente">Profesional independiente</option><option value="otro">Otro</option></select></div>
+    <div class="auth-field" id="authPromoWrap"><label for="authPromoCode">Código promocional <span>(opcional)</span></label><input id="authPromoCode" maxlength="40" placeholder="Ingresá tu código"></div>
+    <div class="auth-field" id="authEmailWrap"><label for="authEmail">Correo electrónico <em>*</em></label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="nombre@empresa.com" required></div>
+    <div class="auth-field" id="authPasswordWrap"><label for="authPassword">Contraseña <em>*</em></label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required></div>
+    <div class="auth-consents" id="authConsentWrap">
+     <label class="auth-consent"><input id="authTerms" type="checkbox" required><span>Acepto los <a href="./terminos.html" target="_blank" rel="noopener">Términos de Uso</a> de NUBENTA.</span></label>
+     <label class="auth-consent"><input id="authPrivacy" type="checkbox" required><span>Leí y acepto la <a href="./privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a> y el tratamiento de mis datos.</span></label>
+    </div>
+    <div class="auth-actions"><button class="btn" id="authSubmit" type="submit">Crear mi cuenta gratis <span aria-hidden="true">→</span></button><div class="auth-divider"><span>o también podés</span></div><button class="btn secondary" type="button" id="authGoogle"><span class="auth-google-mark">G</span> Continuar con Google</button><button class="btn ghost" type="button" id="authForgot">Olvidé mi contraseña</button></div>
+   </form>
+   <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+   <p class="auth-foot" id="authFoot">No necesitás una tarjeta para empezar. Al finalizar los 15 días, elegís si continuás con un plan mensual o anual.</p>
+  </div>
  </div>
 </section>
 <div class="app" id="nubentaApp">

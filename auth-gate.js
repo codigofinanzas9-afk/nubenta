@@ -174,30 +174,36 @@
   function setAuthMode(mode) {
     authMode = mode === "login" ? "login" : "signup";
     var signup = authMode === "signup";
-    var nameWrap = $("#authNameWrap");
-    var companyWrap = $("#authCompanyWrap");
-    var name = $("#authName");
-    var company = $("#authCompany");
+    var wrappers = ["authNameWrap","authCompanyWrap","authCountryWrap","authPhoneWrap","authAccountTypeWrap","authPromoWrap","authConsentWrap"];
+    var requiredIds = ["authName","authCompany","authCountry","authPhone","authAccountType","authTerms","authPrivacy"];
+    wrappers.forEach(function (id) {
+      var element = document.getElementById(id);
+      if (element) element.style.display = signup ? "" : "none";
+    });
+    requiredIds.forEach(function (id) {
+      var element = document.getElementById(id);
+      if (element) element.required = signup;
+    });
     var password = $("#authPassword");
     var heading = $("#authHeading");
     var intro = $("#authIntro");
     var submit = $("#authSubmit");
     var tabSignup = $("#authTabSignup");
     var tabLogin = $("#authTabLogin");
-
-    if (nameWrap) nameWrap.style.display = signup ? "" : "none";
-    if (companyWrap) companyWrap.style.display = signup ? "" : "none";
-    if (name) name.required = signup;
-    if (company) company.required = signup;
+    var google = $("#authGoogle");
+    var forgot = $("#authForgot");
     if (password) {
       password.autocomplete = signup ? "new-password" : "current-password";
       password.placeholder = signup ? "Mínimo 8 caracteres" : "Tu contraseña";
+      password.minLength = signup ? 8 : 0;
     }
-    if (heading) heading.textContent = signup ? "Bienvenido a NUBENTA" : "Ingresá a tu espacio";
+    if (heading) heading.textContent = signup ? "Creá tu cuenta gratis" : "Ingresá a tu espacio";
     if (intro) intro.textContent = signup
-      ? "Creá tu cuenta y empezá tus 15 días de acceso completo gratis, sin tarjeta ni pago inicial."
+      ? "Completá tus datos para comenzar los 15 días de prueba de NUBENTA."
       : "Ingresá con tu correo y contraseña para continuar trabajando.";
-    if (submit) submit.textContent = signup ? "Crear cuenta gratis" : "Iniciar sesión";
+    if (submit) submit.innerHTML = signup ? 'Crear mi cuenta gratis <span aria-hidden="true">→</span>' : "Iniciar sesión";
+    if (google) google.style.display = "";
+    if (forgot) forgot.style.display = signup ? "none" : "";
     if (tabSignup) tabSignup.classList.toggle("active", signup);
     if (tabLogin) tabLogin.classList.toggle("active", !signup);
     if (authMessage) authMessage.classList.remove("visible", "auth-error");
@@ -726,6 +732,11 @@
         email: user.email || "",
         full_name: profile.full_name || user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name) || "",
         company_name: profile.company_name || "",
+        country_code: user.user_metadata && user.user_metadata.country_code || "AR",
+        country_name: user.user_metadata && user.user_metadata.country_name || "Argentina",
+        phone: user.user_metadata && user.user_metadata.phone || "",
+        account_type: user.user_metadata && user.user_metadata.account_type || "",
+        promo_code: user.user_metadata && user.user_metadata.promo_code || "",
         trial_started_at: profile.trial_started_at || null,
         trial_ends_at: profile.trial_ends_at || null,
         subscription_status: profile.subscription_status || "trial",
@@ -833,12 +844,24 @@
         var password = $("#authPassword") && $("#authPassword").value || "";
         var fullName = ($("#authName") && $("#authName").value || "").trim();
         var companyName = ($("#authCompany") && $("#authCompany").value || "").trim();
+        var countrySelect = $("#authCountry");
+        var countryCode = countrySelect ? countrySelect.value : "AR";
+        var countryName = countrySelect && countrySelect.selectedOptions && countrySelect.selectedOptions[0] ? countrySelect.selectedOptions[0].textContent.trim() : "Argentina";
+        var phone = ($("#authPhone") && $("#authPhone").value || "").trim();
+        var accountType = ($("#authAccountType") && $("#authAccountType").value || "").trim();
+        var promoCode = ($("#authPromoCode") && $("#authPromoCode").value || "").trim();
+        var termsAccepted = !!($("#authTerms") && $("#authTerms").checked);
+        var privacyAccepted = !!($("#authPrivacy") && $("#authPrivacy").checked);
         if (!email || !password || password.length < 8) {
           showMessage("Ingresá un correo válido y una contraseña de al menos 8 caracteres.", "error");
           return;
         }
-        if (authMode === "signup" && (!fullName || !companyName)) {
-          showMessage("Completá tu nombre y el nombre de la empresa.", "error");
+        if (authMode === "signup" && (!fullName || !companyName || !countryCode || !phone || phone.replace(/\D/g, "").length < 8 || !accountType)) {
+          showMessage("Completá nombre, empresa, país, teléfono y tipo de cuenta para continuar.", "error");
+          return;
+        }
+        if (authMode === "signup" && (!termsAccepted || !privacyAccepted)) {
+          showMessage("Para crear tu cuenta, aceptá los Términos de Uso y la Política de Privacidad.", "error");
           return;
         }
 
@@ -849,7 +872,7 @@
               email: email,
               password: password,
               options: {
-                data: { full_name: fullName, company_name: companyName },
+                data: { full_name: fullName, company_name: companyName, country_code: countryCode, country_name: countryName, phone: phone, account_type: accountType, promo_code: promoCode, terms_accepted_at: new Date().toISOString(), privacy_accepted_at: new Date().toISOString(), consent_version: "2026-12-31" },
                 emailRedirectTo: authEmailRedirectUrl()
               }
             });
