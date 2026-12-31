@@ -42,6 +42,28 @@ check("la portada enlaza las tarjetas y los públicos a páginas de solución re
   assert.doesNotMatch(home, /href="#\'+slug\(x\.title\)\+'"/, "No deben quedar anclas sin destino en las tarjetas.");
 });
 
+check("la portada presenta herramientas especializadas con fichas individuales", () => {
+  assert.ok(home.includes('id="herramientas-especializadas"'), "Debe existir el catálogo de herramientas.");
+  for (const slug of [
+    "factura-electronica", "comprobantes-inteligentes", "conciliacion-bancaria",
+    "integraciones", "ajuste-por-inflacion", "sueldos-y-gestion-laboral", "gestor-de-tareas"
+  ]) {
+    assert.ok(solutionPages.has(slug + ".html"), "Falta la ficha individual " + slug + ".");
+    assert.ok(home.includes("./soluciones/" + slug + ".html"), "La portada debe enlazar " + slug + ".");
+  }
+  assert.ok(home.includes("pathSlug||slug(title)"), "El menú debe soportar rutas personalizadas para Sueldos.");
+});
+
+check("la página de Sueldos diferencia capacidades previstas de funciones habilitadas", () => {
+  const source = fs.readFileSync(path.join(solutionDir, "sueldos-y-gestion-laboral.html"), "utf8");
+  assert.match(source, /Módulo en desarrollo/);
+  assert.match(source, /Convenios y categorías/);
+  assert.match(source, /Libro de Sueldos Digital/);
+  assert.match(source, /Retenciones de cuarta categoría/);
+  assert.match(source, /no están habilitadas/);
+  assert.match(source, /NO ES UNA LIQUIDACIÓN REAL/);
+});
+
 check("la portada presenta planes comerciales con selectores ARS/USD y mensual/anual", () => {
   assert.ok(home.includes('id="planes"'), "La portada debe incluir la sección de planes.");
   for (const plan of ["essential", "management", "integral"]) {
