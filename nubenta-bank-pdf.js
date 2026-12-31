@@ -369,6 +369,6 @@ function bind(){
   event.preventDefault();drop.classList.remove("is-over");readFile(event.dataTransfer&&event.dataTransfer.files&&event.dataTransfer.files[0]);
  });
 }
-window.NUBENTA_BANK_PDF_UTILS={parseAmount,parseDate,groupTextItems,findSuggestedMatch};
+window.NUBENTA_BANK_PDF_UTILS={parseAmount,parseDate,groupTextItems,columnHeader,parseTransactionLine,findSuggestedMatch,duplicateIn};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
 })();
