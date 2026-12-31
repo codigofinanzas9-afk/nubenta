@@ -168,6 +168,9 @@ check("la conciliación bancaria permite leer extractos PDF y revisar cruces ant
   assert.ok(app.includes('id="bankPdfDrop"'), "Debe permitir arrastrar y soltar el extracto.");
   assert.ok(app.includes('id="bankPdfYear"'), "Debe permitir indicar el año para fechas abreviadas.");
   assert.ok(app.includes("requestedModule"), "La aplicación debe admitir acceso directo a un módulo.");
+  assert.ok(app.includes('id="b_direction"'), "Los movimientos manuales deben distinguir débitos y créditos.");
+  assert.match(bankPdfSource, /MAX_MOVEMENTS/);
+  assert.match(bankPdfSource, /normalizeDateForMatch/);
   assert.ok(bankSolution.includes("../app.html?module=1"), "La página comercial debe abrir directamente Conciliación Bancaria.");
   assert.ok(app.includes("data-bank-match"), "Las coincidencias sugeridas deben requerir confirmación.");
   assert.ok(app.includes("sourceFile"), "Cada movimiento importado debe conservar el nombre del PDF de origen.");
