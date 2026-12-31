@@ -60,6 +60,19 @@ check("la portada presenta herramientas especializadas con fichas individuales",
   assert.ok(home.includes("aria-pressed"), "Los filtros deben comunicar su selección.");
 });
 
+check("el espacio de trabajo usa el nuevo tablero visual premium", () => {
+  assert.ok(app.includes("nubenta-app-experience.css?v=20261231-visual-premium-1"), "La app debe cargar su sistema visual nuevo.");
+  assert.ok(app.includes("class=\"home-hero home-hero-premium nb-app-hero\""), "El panel principal debe tener la nueva portada visual.");
+  assert.ok(app.includes("./assets/nubenta-ai-workspace.webp"), "La portada debe usar la imagen de plataforma generada para NUBENTA.");
+  assert.ok(app.includes('data-ai-open="true">✦ Explorar NUBENTA IA'), "El panel debe ofrecer acceso visible al asistente.");
+  const visualCss = fs.readFileSync(path.join(root, "nubenta-app-experience.css"), "utf8");
+  assert.ok(visualCss.includes(".nb-app-hero-art"), "La portada debe tener un área visual propia.");
+  assert.ok(visualCss.includes(".home-kpis-premium"), "Los indicadores deben tener una presentación destacada.");
+  assert.ok(visualCss.includes(".home-dashboard-grid"), "El tablero debe ordenar los paneles analíticos.");
+  assert.ok(visualCss.includes("prefers-reduced-motion"), "Las animaciones deben respetar accesibilidad.");
+  assert.ok(fs.existsSync(path.join(root, "assets", "nubenta-ai-workspace.webp")), "Debe existir la imagen de la plataforma.");
+});
+
 check("la página de Sueldos diferencia capacidades previstas de funciones habilitadas", () => {
   const source = fs.readFileSync(path.join(solutionDir, "sueldos-y-gestion-laboral.html"), "utf8");
   assert.match(source, /Módulo en desarrollo/);
