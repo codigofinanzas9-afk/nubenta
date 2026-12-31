@@ -133,16 +133,6 @@ function screen(d,s){
  const bars=[34,52,67,48,84,63,94];
  return '<div class="nbt-screen-wrap"><div class="nbt-screen"><div class="nbt-chrome"><span class="nbt-dots"><i></i><i></i><i></i></span><span class="nbt-address">app.nubenta.com.ar / '+esc(d.name.toLowerCase().replace(/\s+/g,"-"))+'</span><span class="nbt-maqueta">VISTA DEMO</span></div><div class="nbt-screen-body"><div class="nbt-screen-top"><div><small>NUBENTA · '+esc(d.name.toUpperCase())+'</small><strong>'+esc(s.screen)+'</strong></div><span class="nbt-screen-action">'+esc(s.state)+'</span></div><div class="nbt-metrics">'+s.kpis.map(x=>'<div class="nbt-metric"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><em>Dato de ejemplo</em></div>').join("")+'</div><div class="nbt-screen-lower"><div class="nbt-screen-panel"><div class="nbt-panel-head"><span>DETALLE DE GESTIÓN</span><span>VER TODO ↗</span></div><div class="nbt-screen-rows">'+s.rows.map(x=>'<div class="nbt-screen-row"><span><i></i>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div></div><div class="nbt-screen-panel"><div class="nbt-panel-head"><span>ACTIVIDAD</span><span>PERÍODO</span></div><div class="nbt-bars">'+bars.map((v,i)=>'<i style="height:'+Math.min(96,v+(i%3)*3)+'%"></i>').join("")+'</div></div></div><div class="nbt-ai"><span class="nbt-ai-icon">✦</span><span><strong>ESTADO DEL PROCESO</strong><p>Datos ilustrativos de esta etapa. Confirmá cada dato antes de registrar.</p><small>Panel demostrativo · datos ficticios.</small></span></div></div></div></div>';
 }
-function simplifyPage(main,hasNbf){
- if(hasNbf){
-  const hero=main.querySelector(".nbf-hero");
-  if(hero){hero.classList.add("nbf-hero-compact");hero.querySelector(".nbf-visual")?.remove()}
- }
- const selectors=hasNbf
-  ?[".nbf-index",".nbf-section",".nbf-disclaimer",".nbf-final"]
-  :[".sales-showcase",".index",".section-head",".sectiontitle",".process",".proc",".notice",".demo",".dash",".bottom-nav",".bottom"];
- selectors.forEach(selector=>main.querySelectorAll(selector).forEach(node=>node.remove()));
-}
 function build(d){
  const section=document.createElement("section");section.className="nbt-tour nbt-tour-compact";section.id="recorrido-visual";section.setAttribute("aria-label","Recorrido visual de "+d.name);
  const slides=d.slides.map((s,i)=>'<article class="nbt-tour-slide'+(i===0?' is-active':'')+'" aria-hidden="'+(i!==0)+'">'+screen(d,s)+'<div class="nbt-tour-copy"><span class="nbt-tour-step"><b>0'+(i+1)+'</b>'+esc(s.eyebrow)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.copy)+'</p><div class="nbt-tour-insight"><span>✦</span><div><b>Una mirada más clara</b><small>'+esc(s.insight)+'</small></div></div></div></article>').join("");
