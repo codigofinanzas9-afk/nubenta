@@ -165,6 +165,10 @@ check("la conciliación bancaria permite leer extractos PDF y revisar cruces ant
   assert.ok(app.includes('id="bankPdfPreview"'), "Debe existir la vista previa antes de guardar.");
   assert.ok(app.includes("NUBENTA_BANK_TOOLS"), "El lector debe guardar dentro del espacio de trabajo de NUBENTA.");
   assert.ok(app.includes("bank_pdf_imports"), "Debe conservarse el historial de extractos importados.");
+  assert.ok(app.includes('id="bankPdfDrop"'), "Debe permitir arrastrar y soltar el extracto.");
+  assert.ok(app.includes('id="bankPdfYear"'), "Debe permitir indicar el año para fechas abreviadas.");
+  assert.ok(app.includes("requestedModule"), "La aplicación debe admitir acceso directo a un módulo.");
+  assert.ok(bankSolution.includes("../app.html?module=1"), "La página comercial debe abrir directamente Conciliación Bancaria.");
   assert.ok(app.includes("data-bank-match"), "Las coincidencias sugeridas deben requerir confirmación.");
   assert.ok(app.includes("sourceFile"), "Cada movimiento importado debe conservar el nombre del PDF de origen.");
   assert.match(bankPdfSource, /pdfjs-dist@/);
