@@ -11,13 +11,13 @@
     if (!document.querySelector('link[data-nubenta-tour-css]')) {
       const tourCss=document.createElement('link');
       tourCss.rel='stylesheet';
-      tourCss.href=new URL('nubenta-product-tour.css?v=20261231-single-screen-5',document.currentScript.src).href;
+      tourCss.href=new URL('nubenta-product-tour.css?v=20261231-premium-interactive-1',document.currentScript.src).href;
       tourCss.dataset.nubentaTourCss='true';
       document.head.appendChild(tourCss);
     }
     if (!document.querySelector('script[data-nubenta-tour-js]')) {
       const tourJs=document.createElement('script');
-      tourJs.src=new URL('nubenta-product-tour.js?v=20261231-single-screen-5',document.currentScript.src).href;
+      tourJs.src=new URL('nubenta-product-tour.js?v=20261231-premium-interactive-1',document.currentScript.src).href;
       tourJs.dataset.nubentaTourJs='true';
       tourJs.async=false;
       document.head.appendChild(tourJs);
