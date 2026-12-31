@@ -56,3 +56,6 @@
  .bank-pdf-preview-foot .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.bank-pdf-drop{transition:none}}
+
+.bank-pdf-direction{display:block;max-width:130px;margin-top:5px;padding:5px 7px;border:1px solid #ead4a9;border-radius:7px;background:#fffaf0;color:#805f2a;font-size:8px;font-weight:800}
+.bank-pdf-direction:focus{outline:2px solid rgba(54,174,181,.35);outline-offset:2px}
