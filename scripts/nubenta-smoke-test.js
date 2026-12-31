@@ -30,6 +30,7 @@ function check(name, fn) {
 
 
 check("la portada enlaza las tarjetas y los públicos a páginas de solución reales", () => {
+  assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La portada debe mostrar el eslogan oficial.");
   assert.ok(home.includes('href="./soluciones/\'+slug(x.title)+\'.html"'), "Las tarjetas de soluciones deben abrir su página propia.");
   assert.ok(home.includes('href="./soluciones/\'+x.target+\'.html"'), "Los accesos para cada público deben abrir su solución.");
   assert.ok(home.includes('href="./soluciones/\'+slug(title)+\'.html"'), "El menú de soluciones debe usar rutas relativas.");
@@ -53,7 +54,8 @@ check("las páginas de solución muestran guías completas con navegación fija 
     assert.match(source, /header[^>]*|<header/i, name + " debe incluir encabezado.");
     assert.ok(source.includes("position:sticky") || source.includes("position: sticky"), name + " debe mantener la navegación fija.");
     assert.match(source, /<nav class="nav" id="mainNav"/, name + " debe incluir el menú comercial compartido.");
-    assert.ok(source.includes("Tus números claros. Tu negocio en control."), name + " debe mostrar el eslogan.");
+    assert.ok(source.includes("Todo tu negocio, en un solo lugar."), name + " debe mostrar el eslogan oficial.");
+    assert.ok(!source.includes("Tus números claros. Tu negocio en control."), name + " no debe conservar el eslogan anterior.");
     assert.match(source, /id="menu-soluciones"/, name + " debe incluir el desplegable de soluciones.");
     assert.match(source, /id="menu-industrias"/, name + " debe incluir el desplegable de industrias.");
     assert.match(source, /id="menu-recursos"/, name + " debe incluir el desplegable de recursos.");
