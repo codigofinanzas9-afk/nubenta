@@ -7,7 +7,7 @@ let pdfModulePromise=null;
 let pendingImport=null;
 const MAX_FILE_BYTES=25*1024*1024;
 const MAX_PAGES=120;
-const MAX_PREVIEW_ROWS=100;
+const MAX_MOVEMENTS=2000;
 
 function store(){return window.NUBENTA_BANK_TOOLS||null}
 function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -195,6 +195,7 @@ async function extractPdf(file){
    if(tx)transactions.push(tx);
   }
  }
+ if(transactions.length>MAX_MOVEMENTS)throw new Error("El PDF contiene más de "+MAX_MOVEMENTS+" movimientos. Dividí el extracto en períodos más cortos.");
  if(textChars<20)throw new Error("Este PDF no contiene texto seleccionable. Puede ser un escaneo o una imagen. En esta versión necesitás un PDF con texto o exportar el extracto a CSV/Excel; el OCR para escaneos todavía no está habilitado.");
  if(!transactions.length)throw new Error("Pudimos leer el PDF, pero no reconocer movimientos con fecha e importe. Probá exportar el extracto en CSV/Excel o revisá el formato del banco.");
  return {transactions,pages:doc.numPages,textChars};
@@ -259,7 +260,7 @@ function preparePreview(file,result){
 function renderPreview(){
  const root=document.getElementById("bankPdfPreview");if(!root||!pendingImport)return;
  const rows=pendingImport.movements;
- const visible=rows.slice(0,MAX_PREVIEW_ROWS);
+ const visible=rows;
  const selected=rows.filter(x=>x.include).length;
  const duplicates=rows.filter(x=>x.duplicate).length;
  const suggested=rows.filter(x=>x.suggestion.status==="suggested").length;
@@ -269,7 +270,7 @@ function renderPreview(){
   const suggestion=tx.suggestion.status==="suggested"?esc(tx.suggestion.desc):tx.suggestion.status==="ambiguous"?"Hay más de un registro posible":"Se revisará después de importar";
   return '<tr class="'+(tx.duplicate?'is-duplicate':tx.directionUnknown?'is-unknown':'')+'"><td><input type="checkbox" data-bank-pdf-include="'+tx.index+'" '+ (tx.include?'checked':'')+' aria-label="Incluir movimiento"></td><td>'+esc(tx.date)+'</td><td>'+esc(tx.desc)+'</td><td><b>'+esc(Number(tx.amount).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}))+'</b>'+(tx.directionUnknown?'<select class="bank-pdf-direction" data-bank-pdf-direction="'+tx.index+'" aria-label="Tipo de movimiento"><option value="">Elegí signo</option><option value="credit">Crédito (+)</option><option value="debit">Débito (−)</option></select>':'')+'</td><td>'+status+'</td><td class="bank-pdf-match-cell"><b>'+ (tx.suggestion.status==="suggested"?"Registro interno sugerido":"Resultado") +'</b>'+suggestion+'</td></tr>';
  }).join("");
- root.innerHTML = `<div class="bank-pdf-preview-card"><div class="bank-pdf-preview-head"><div><b>${esc(pendingImport.fileName)}</b><small>${rows.length} movimientos · ${pendingImport.pages} páginas · vista previa sin guardar</small></div><div class="bank-pdf-stats"><span>${selected} para importar</span><span>${suggested} sugerencias</span><span>${duplicates} duplicados</span></div></div><div class="bank-pdf-table-wrap"><table class="bank-pdf-table"><thead><tr><th>Incluir</th><th>Fecha</th><th>Movimiento</th><th>Importe</th><th>Estado</th><th>Cruce sugerido</th></tr></thead><tbody>${rowHtml}</tbody></table></div><div class="bank-pdf-preview-foot"><p>${rows.length>MAX_PREVIEW_ROWS?`Se muestran los primeros ${MAX_PREVIEW_ROWS} movimientos; los demás también están seleccionados si no son duplicados. `:""}${unknown} movimiento(s) necesitan confirmar el signo. Las coincidencias todavía no están confirmadas.</p><div class="actions"><button type="button" class="btn secondary" id="bankPdfCancel">Cancelar</button><button type="button" class="btn" id="bankPdfConfirm">Incorporar ${selected} movimientos</button></div></div></div>`;
+ root.innerHTML = `<div class="bank-pdf-preview-card"><div class="bank-pdf-preview-head"><div><b>${esc(pendingImport.fileName)}</b><small>${rows.length} movimientos · ${pendingImport.pages} páginas · vista previa sin guardar</small></div><div class="bank-pdf-stats"><span>${selected} para importar</span><span>${suggested} sugerencias</span><span>${duplicates} duplicados</span></div></div><div class="bank-pdf-table-wrap"><table class="bank-pdf-table"><thead><tr><th>Incluir</th><th>Fecha</th><th>Movimiento</th><th>Importe</th><th>Estado</th><th>Cruce sugerido</th></tr></thead><tbody>${rowHtml}</tbody></table></div><div class="bank-pdf-preview-foot"><p>${unknown} movimiento(s) necesitan confirmar el signo. Los posibles duplicados quedan desmarcados; podés incluirlos si confirmás que son operaciones distintas. Las coincidencias todavía no están confirmadas.</p><div class="actions"><button type="button" class="btn secondary" id="bankPdfCancel">Cancelar</button><button type="button" class="btn" id="bankPdfConfirm">Incorporar ${selected} movimientos</button></div></div></div>`;
  root.querySelectorAll("[data-bank-pdf-include]").forEach(input=>input.addEventListener("change",()=>{
   const item=rows[Number(input.dataset.bankPdfInclude)];if(item)item.include=input.checked;
   renderPreview();
