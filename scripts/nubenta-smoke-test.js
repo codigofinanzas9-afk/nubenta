@@ -29,6 +29,13 @@ function check(name, fn) {
 }
 
 
+check("el isotipo NUBENTA del encabezado principal tiene el brillo animado de marca", () => {
+  assert.ok(home.includes('class="brand-symbol brand-symbol-glow"'), "El logo de la portada debe usar el efecto luminoso.");
+  assert.ok(home.includes('id="nubenta-home-brand-glow"'), "La portada debe cargar los estilos del isotipo animado.");
+  assert.ok(home.includes("nubentaHomeLogoOrbit"), "El isotipo debe tener una animación orbital.");
+  assert.ok(home.includes("prefers-reduced-motion:reduce"), "La animación debe respetar la preferencia de movimiento reducido.");
+});
+
 check("la portada enlaza las tarjetas y los públicos a páginas de solución reales", () => {
   assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La portada debe mostrar el eslogan oficial.");
   assert.ok(home.includes('href="./soluciones/\'+slug(x.title)+\'.html"'), "Las tarjetas de soluciones deben abrir su página propia.");
