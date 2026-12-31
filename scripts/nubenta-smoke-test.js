@@ -148,6 +148,17 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   assert.match(productTour, /data-next/);
   assert.match(productTour, /setInterval/);
   assert.match(productTourCss, /prefers-reduced-motion/);
+  assert.ok(productTour.includes("ASÍ SE ORGANIZA EL TRABAJO"), "Cada ficha debe usar el encabezado visual común.");
+  assert.ok(productTour.includes("screen(d,s)+'<div class=\"nbt-tour-copy\""), "La pantalla del producto debe aparecer antes del texto.");
+  assert.ok(productTour.includes("simplifyPage(main,hasNbf)"), "Las fichas deben compactarse y retirar secciones repetidas.");
+  assert.ok(productTour.includes(".nbf-hero-compact"), "Las cabeceras con maqueta fija deben compactarse.");
+  assert.match(productTourCss, /\.nbt-tour-compact \.nbt-tour-slide\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(250px,\.75fr\)/);
+  assert.match(productTourCss, /DESLIZÁ LA PANTALLA/);
+  for (const name of solutionPages) {
+    if (name === "activos-y-presupuestos.html") continue;
+    const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
+    assert.ok(source.includes("nubenta-navigation.js?v=20261231-layout-2"), name + " debe cargar la versión del carrusel compacto.");
+  }
 });
 
 check("el JavaScript del recorrido visual es sintácticamente válido", () => {
