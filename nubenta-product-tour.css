@@ -61,3 +61,18 @@
 @media(max-width:850px){.nbt-tour-head{align-items:flex-start;flex-direction:column;gap:12px}.nbt-tour-slide{grid-template-columns:1fr;gap:20px}.nbt-tour-screen-wrap{padding:4px 4px 8px}.nbt-screen-body{padding:14px}.nbt-tour-screen{transform:none}.nbt-metric b{font-size:17px}}
 @media(max-width:520px){.nbt-tour{padding:19px 14px;margin:25px 0 34px;border-radius:20px}.nbt-tour-head h2{font-size:25px}.nbt-tour-head p{font-size:11px}.nbt-tour-slide{padding:17px 13px;gap:15px}.nbt-tour-copy h3{font-size:23px}.nbt-tour-copy p{font-size:11px}.nbt-screen-body{padding:10px}.nbt-metrics{gap:5px}.nbt-metric{padding:8px 7px}.nbt-metric b{font-size:13px}.nbt-screen-lower{grid-template-columns:1fr}.nbt-tour-screen-wrap{padding-inline:0}.nbt-tour-controls{gap:8px}.nbt-progress-label{font-size:8px}.nbt-arrow{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.nbt-tour-track,.nbt-tour-screen,.nbt-arrow,.nbt-dot{transition:none}.nbt-tour-screen{transform:none!important}}
+
+/* Bloque de IA dentro del ejemplo de Excel Inteligente en portada */
+.home-excel-ai-panel{position:relative;display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;padding:12px;border:1px solid rgba(40,167,155,.25);border-radius:12px;background:linear-gradient(110deg,#eefaf7,#f5fbfc);box-shadow:0 8px 22px rgba(22,127,145,.08);overflow:hidden}
+.home-excel-ai-panel:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:38%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:nbtAiSweep 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes nbtAiSweep{0%,58%{left:-70%;opacity:0}68%{opacity:1}100%{left:140%;opacity:0}}
+.home-excel-ai-icon{flex:none;display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(140deg,#137f91,#24b59e);color:#fff;font-size:13px;box-shadow:0 5px 12px rgba(24,147,148,.2)}
+.home-excel-ai-panel>div{min-width:0;flex:1}
+.home-excel-ai-panel small{display:block;color:#168b83;font-size:7px;font-weight:950;letter-spacing:.75px}
+.home-excel-ai-panel b{display:block;margin-top:4px;color:#173f50;font-size:10px}
+.home-excel-ai-panel p{margin:4px 0;color:#365d6a;font-size:10px}
+.home-excel-ai-panel em{display:block;color:#83979e;font-size:8px;font-style:normal}
+.home-excel-ai-state{flex:none;padding:5px 7px;border:1px solid #d0e6df;border-radius:30px;background:#fafffd;color:#198b7d;font-size:7px;font-weight:950;letter-spacing:.45px}
+.home-excel-footnote{line-height:1.55}
+@media(max-width:520px){.home-excel-ai-panel{gap:8px;padding:10px}.home-excel-ai-state{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.home-excel-ai-panel:after{display:none}}
