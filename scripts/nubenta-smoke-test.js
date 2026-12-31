@@ -198,6 +198,41 @@ check("el lector PDF interpreta importes y fechas argentinas", () => {
   ]);
   assert.equal(grouped.length, 2, "Debe agrupar los textos por renglón.");
   assert.match(grouped[1].text, /01\/06\/2026/);
+  const header = utils.columnHeader(utils.groupTextItems([
+    { str: "Fecha", transform: [1, 0, 0, 1, 10, 100] },
+    { str: "Concepto", transform: [1, 0, 0, 1, 80, 100] },
+    { str: "Débito", transform: [1, 0, 0, 1, 250, 100] },
+    { str: "Crédito", transform: [1, 0, 0, 1, 350, 100] },
+    { str: "Saldo", transform: [1, 0, 0, 1, 450, 100] }
+  ]));
+  const debitLine = utils.groupTextItems([
+    { str: "06/06/2026", transform: [1, 0, 0, 1, 10, 80] },
+    { str: "PAGO PROVEEDOR", transform: [1, 0, 0, 1, 80, 80] },
+    { str: "-1.250,00", transform: [1, 0, 0, 1, 250, 80] },
+    { str: "0,00", transform: [1, 0, 0, 1, 350, 80] },
+    { str: "5.000,00", transform: [1, 0, 0, 1, 450, 80] }
+  ])[0];
+  const debit = utils.parseTransactionLine(debitLine, header, 2026, 1);
+  assert.equal(debit.date, "2026-06-06");
+  assert.equal(debit.desc, "PAGO PROVEEDOR");
+  assert.equal(debit.amount, -1250);
+  assert.equal(debit.direction, "debit");
+  const creditLine = utils.groupTextItems([
+    { str: "07/06/2026", transform: [1, 0, 0, 1, 10, 70] },
+    { str: "TRANSFERENCIA RECIBIDA", transform: [1, 0, 0, 1, 80, 70] },
+    { str: "0,00", transform: [1, 0, 0, 1, 250, 70] },
+    { str: "1.250,00", transform: [1, 0, 0, 1, 350, 70] },
+    { str: "6.250,00", transform: [1, 0, 0, 1, 450, 70] }
+  ])[0];
+  const credit = utils.parseTransactionLine(creditLine, header, 2026, 1);
+  assert.equal(credit.amount, 1250);
+  assert.equal(credit.direction, "credit");
+  const match = utils.findSuggestedMatch(
+    { date: "2026-06-06", desc: "Pago proveedor", amount: -1250, directionUnknown: false },
+    [{ origin: "Contabilidad", date: "2026-06-06", desc: "Pago proveedor", amount: -1250, done: false }]
+  );
+  assert.equal(match.status, "suggested");
+  assert.equal(match.index, 0);
 });
 
 check("el JavaScript del lector PDF es sintácticamente válido", () => {
