@@ -200,9 +200,14 @@ async function extractPdf(file){
  if(!transactions.length)throw new Error("Pudimos leer el PDF, pero no reconocer movimientos con fecha e importe. Probá exportar el extracto en CSV/Excel o revisá el formato del banco.");
  return {transactions,pages:doc.numPages,textChars};
 }
+function normalizeDateForMatch(value){
+ const raw=String(value||"").trim();
+ if(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw;
+ return parseDate(raw,new Date().getFullYear());
+}
 function dateDistance(a,b){
  if(!a||!b)return 99;
- const x=Date.parse(a+"T00:00:00Z"),y=Date.parse(b+"T00:00:00Z");
+ const x=Date.parse(normalizeDateForMatch(a)+"T00:00:00Z"),y=Date.parse(normalizeDateForMatch(b)+"T00:00:00Z");
  return Number.isFinite(x)&&Number.isFinite(y)?Math.abs(x-y)/86400000:99;
 }
 function descSimilarity(a,b){
@@ -225,7 +230,8 @@ function findSuggestedMatch(tx,existing){
   if(difference>.01)return;
   const days=dateDistance(tx.date,row.date);
   if(days>5)return;
-  if(!tx.directionUnknown&&Math.sign(amount)!==Math.sign(tx.amount)&&Math.abs(amount)>.005)return;
+  const internalDirection=row.direction||((amount<0)?"debit":null);
+  if(!tx.directionUnknown&&internalDirection&&Math.sign(amount)!==Math.sign(tx.amount)&&Math.abs(amount)>.005)return;
   const similarity=descSimilarity(tx.desc,row.desc);
   const score=(days===0?5:days<=1?4:days<=3?3:1)+(similarity>=.5?3:similarity>=.2?2:0);
   candidates.push({index,row,score,days,similarity});
