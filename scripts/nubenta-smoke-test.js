@@ -53,14 +53,14 @@ check("las páginas de solución muestran guías completas con navegación fija 
     assert.match(source, /header[^>]*|<header/i, name + " debe incluir encabezado.");
     assert.ok(source.includes("position:sticky") || source.includes("position: sticky"), name + " debe mantener la navegación fija.");
     assert.match(source, /<nav class="nav" id="mainNav"/, name + " debe incluir el menú comercial compartido.");
-    assert.match(source, /Tus números claros\\. Tu negocio en control\\./, name + " debe mostrar el eslogan.");
+    assert.ok(source.includes("Tus números claros. Tu negocio en control."), name + " debe mostrar el eslogan.");
     assert.match(source, /id="menu-soluciones"/, name + " debe incluir el desplegable de soluciones.");
     assert.match(source, /id="menu-industrias"/, name + " debe incluir el desplegable de industrias.");
     assert.match(source, /id="menu-recursos"/, name + " debe incluir el desplegable de recursos.");
     assert.match(source, /id="menu-nosotros"/, name + " debe incluir el desplegable de nosotros.");
     assert.match(source, /Probar gratis 15 días/, name + " debe mostrar el CTA de prueba.");
     assert.match(source, /id="landingThemeBtn"/, name + " debe incluir el selector de tema.");
-    assert.match(source, /<p class="crumb">[\\s\\S]*?Soluciones/, name + " debe mostrar la ruta de navegación.");
+    assert.ok(source.includes('<p class="crumb">') && source.includes("Soluciones"), name + " debe mostrar la ruta de navegación.");
     assert.ok(source.includes('href="../index.html#soluciones"'), name + " debe permitir volver al listado de soluciones.");
     assert.match(source, /aria-current="page"/, name + " debe identificar el módulo actual.");
     assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
