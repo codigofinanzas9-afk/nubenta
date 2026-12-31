@@ -65,7 +65,7 @@ function isoDate(y,m,d){
  return dt.toISOString().slice(0,10);
 }
 const DATE_RE=/\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[/. -]\d{1,2}(?:[/. -]\d{2,4})?)\b/;
-const AMOUNT_RE=/-?\s*\(?\$?\s*(?:\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2}|\.\d{2}))(?:\s*\))?/g;
+const AMOUNT_RE=/-?\s*\(?\$?\s*(?:\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2}|\.\d{2}))-?(?:\s*\))?/g;
 function groupTextItems(items){
  const usable=items.filter(x=>x&&typeof x.str==="string"&&x.str.trim()).map(x=>({str:x.str.trim(),x:Number(x.transform&&x.transform[4])||0,y:Number(x.transform&&x.transform[5])||0}));
  usable.sort((a,b)=>b.y-a.y||a.x-b.x);
@@ -98,7 +98,7 @@ function moneyTokens(row){
  const items=[];
  for(const item of row.items){
   const raw=item.str.trim();
-  if(/^-?\s*\(?\$?\s*\d[\d.,]*(?:\s*\))?$/.test(raw)&&(/[,.]\d{2}\)?$/.test(raw)||raw.includes("$")||raw.startsWith("-")||raw.startsWith("("))){
+  if(/^-?\s*\(?\$?\s*\d[\d.,]*-?(?:\s*\))?$/.test(raw)&&(/[,.]\d{2}\)?$/.test(raw)||raw.includes("$")||raw.startsWith("-")||raw.startsWith("("))){
    const value=parseAmount(raw);
    if(value!==null)items.push({raw,x:item.x,value});
   }
