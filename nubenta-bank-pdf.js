@@ -98,7 +98,7 @@ function moneyTokens(row){
  const items=[];
  for(const item of row.items){
   const raw=item.str.trim();
-  if(/^-?\s*\(?\$?\s*\d[\d.,]*-?(?:\s*\))?$/.test(raw)&&(/[,.]\d{2}\)?$/.test(raw)||raw.includes("$")||raw.startsWith("-")||raw.startsWith("("))){
+  if(/^-?\s*\(?\$?\s*\d[\d.,]*-?(?:\s*\))?$/.test(raw)&&(/[,.]\d{2}-?\)?$/.test(raw)||raw.includes("$")||raw.startsWith("-")||raw.startsWith("("))){
    const value=parseAmount(raw);
    if(value!==null)items.push({raw,x:item.x,value});
   }
