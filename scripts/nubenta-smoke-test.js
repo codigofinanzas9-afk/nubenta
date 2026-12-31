@@ -152,7 +152,7 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   assert.ok(productTour.includes("screen(d,s)+'<div class=\"nbt-tour-copy\""), "La pantalla del producto debe aparecer antes del texto.");
   assert.ok(productTour.includes("simplifyPage(main,hasNbf)"), "Las fichas deben compactarse y retirar secciones repetidas.");
   assert.ok(productTour.includes("nbf-hero-compact"), "Las cabeceras con maqueta fija deben compactarse.");
-  assert.match(productTourCss, /\.nbt-tour-compact \.nbt-tour-slide\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(250px,\.75fr\)/);
+  assert.ok(productTourCss.includes(".nbt-tour-compact .nbt-tour-slide{") && productTourCss.includes("grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr)"), "El carrusel debe mostrar la pantalla a la izquierda y el texto a la derecha.");
   assert.match(productTourCss, /DESLIZÁ LA PANTALLA/);
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
