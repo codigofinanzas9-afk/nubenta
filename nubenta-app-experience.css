@@ -387,3 +387,56 @@ body:not(.light) .auth-message.auth-error{background:#321e24;border-color:#78424
  .auth-showcase-art{display:none}
 }
 @media(prefers-reduced-motion:reduce){.auth-field input,.auth-field select,.auth-tabs button{transition:none!important}}
+
+
+/* NUBENTA · marca luminosa para el acceso y registro */
+.auth-showcase{
+ background:
+  radial-gradient(ellipse at 16% 8%,rgba(112,245,226,.25),transparent 29%),
+  radial-gradient(ellipse at 82% 18%,rgba(76,196,231,.14),transparent 36%),
+  linear-gradient(148deg,#10445a 0%,#145268 53%,#0d3b50 100%);
+}
+body:not(.light) .auth-showcase{
+ background:
+  radial-gradient(ellipse at 16% 8%,rgba(104,230,220,.22),transparent 29%),
+  radial-gradient(ellipse at 82% 18%,rgba(76,196,231,.13),transparent 36%),
+  linear-gradient(148deg,#103e52 0%,#12495e 53%,#0d3549 100%);
+}
+.auth-showcase .auth-brand{
+ position:relative;isolation:isolate;width:max-content;max-width:100%;
+}
+.auth-showcase .auth-brand:before{
+ content:"";position:absolute;z-index:-1;left:-23px;top:-18px;width:min(330px,calc(100vw - 70px));height:94px;
+ pointer-events:none;background:radial-gradient(ellipse at 28% 52%,rgba(79,229,220,.24),rgba(65,182,220,.09) 42%,transparent 73%);
+ filter:blur(12px);animation:auth-brand-aura 5.8s ease-in-out infinite alternate;
+}
+.auth-showcase .brandname{
+ color:#fff!important;text-shadow:0 0 7px rgba(175,255,247,.36),0 0 20px rgba(79,220,224,.24);
+}
+.auth-showcase .tagline{
+ color:#d7f3f2!important;text-shadow:0 0 10px rgba(103,228,221,.2);
+}
+.auth-showcase .auth-brand-symbol{
+ position:relative;isolation:isolate;overflow:visible;
+ border:1px solid rgba(169,255,245,.42)!important;
+ background:radial-gradient(circle at 48% 45%,rgba(131,255,239,.22),rgba(42,175,208,.12) 53%,rgba(9,50,68,.16) 78%)!important;
+ box-shadow:0 0 13px rgba(68,226,225,.20),inset 0 0 14px rgba(108,244,236,.13);
+}
+.auth-showcase .auth-brand-symbol:before{
+ content:"";position:absolute;inset:-6px;border:1px solid rgba(127,236,236,.24);
+ border-top-color:#c2fff3;border-right-color:rgba(95,223,255,.9);border-radius:17px;
+ box-shadow:0 0 9px rgba(102,240,231,.35),0 0 19px rgba(71,194,235,.16);
+ transform-origin:center;animation:auth-logo-orbit 8s linear infinite;pointer-events:none;
+}
+.auth-showcase .auth-brand-symbol img{
+ position:relative;z-index:1;filter:brightness(1.48) saturate(1.34) drop-shadow(0 0 5px rgba(101,240,244,.82)) drop-shadow(0 0 13px rgba(67,185,255,.38));
+}
+@keyframes auth-logo-orbit{to{transform:rotate(360deg)}}
+@keyframes auth-brand-aura{from{opacity:.64;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+body:not(.light) .auth-gate.visible{
+ background:radial-gradient(ellipse at 10% 8%,rgba(49,157,167,.19),transparent 31%),linear-gradient(135deg,#101d25,#112a35 57%,#102c36);
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-showcase .auth-brand:before{animation:none!important}
+ .auth-showcase .auth-brand-symbol:before{animation:none!important}
+}
