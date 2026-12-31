@@ -52,7 +52,6 @@ check("la portada presenta herramientas especializadas con fichas individuales",
     assert.ok(home.includes("path:'" + slug + "'"), "La portada debe incluir la ruta de " + slug + " en su catálogo.");
   }
   assert.ok(home.includes("href=\"./soluciones/'+x.path+'.html\""), "Las tarjetas deben construir la ruta de la ficha desde su slug.");
-  }
   assert.ok(home.includes("pathSlug||slug(title)"), "El menú debe soportar rutas personalizadas para Sueldos.");
 });
 
