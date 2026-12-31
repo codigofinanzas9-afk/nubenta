@@ -813,6 +813,7 @@ body:not(.light) .erp-sidebar>.primary-nav::-webkit-scrollbar-thumb{background:#
 
 </style><link rel="stylesheet" href="./nubenta-migration-experience.css?v=20261230"><script defer src="./nubenta-migration-experience.js?v=20261230-rubro-facturas"></script>
 <link rel="stylesheet" href="./nubenta-motion.css?v=20261230-fullpage-1">
+<link rel="stylesheet" href="./nubenta-app-experience.css?v=20261231-visual-premium-1">
 <link rel="stylesheet" href="./nubenta-bank-pdf.css?v=20261230-pdf-1">
 </head>
 <body class="light">
@@ -1699,7 +1700,7 @@ function homeDashboard(){
  if(!recommendations.length)recommendations.push('No se detectan pendientes operativos en los registros básicos disponibles.');
 
  return `${trialBanner()}
- <section class="home-hero home-hero-premium"><div class="home-hero-copy"><div class="eyebrow">CENTRO DE OPERACIONES · ARGENTINA</div><h2>${hello}${name?', '+esc(name):''}.</h2><p>Tu actividad empresarial, organizada en un solo lugar. Consultá los indicadores, revisá pendientes y accedé a tus herramientas.</p>${company?`<span class="home-company-chip">Empresa activa · ${esc(company)}</span>`:''}</div><div class="home-hero-actions"><button class="btn" type="button" data-home-open="30">↑ Subir Excel</button><button class="btn secondary" type="button" onclick="excelExportFinancialReport()">Descargar informe financiero</button><button class="btn ghost" type="button" data-home-open="0">Ver diagnóstico</button></div></section>
+ <section class="home-hero home-hero-premium nb-app-hero"><div class="nb-app-hero-copy"><div class="nb-app-hero-kicker"><i></i>NUBENTA · TU CENTRO DE CONTROL</div><h2>${hello}${name?', '+esc(name):''}.</h2><p>Tu empresa en movimiento. Finanzas, operaciones, personas y administración conectadas en una experiencia más clara para decidir y avanzar.</p><div class="nb-app-hero-meta"><span><i></i> Gestión integrada</span><span><i></i> Argentina · ARS / USD</span>${company?`<span class="home-company-chip">Empresa activa · ${esc(company)}</span>`:''}</div><div class="home-hero-actions"><button class="btn" type="button" data-home-open="30">↑ Importar Excel</button><button class="btn secondary" type="button" onclick="excelExportFinancialReport()">Descargar informe</button><button class="btn ghost" type="button" data-home-open="0">Diagnóstico financiero</button><button class="btn ghost" type="button" data-ai-open="true">✦ Explorar NUBENTA IA</button></div></div><div class="nb-app-hero-art" aria-hidden="true"><img src="./assets/nubenta-ai-workspace.webp" alt=""><span class="nb-app-art-chip">NUBENTA · VISIÓN 360°<span>Finanzas · Operaciones · Equipo</span></span><span class="nb-app-art-orbit"></span></div></section>
  ${renderOnboardingGuide()}
  ${renderSectorRecommendations()}
  <div class="home-kpis home-kpis-premium">
