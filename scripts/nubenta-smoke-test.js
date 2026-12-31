@@ -33,7 +33,7 @@ check("la portada enlaza las tarjetas y los públicos a páginas de solución re
   assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La portada debe mostrar el eslogan oficial.");
   assert.ok(home.includes('href="./soluciones/\'+slug(x.title)+\'.html"'), "Las tarjetas de soluciones deben abrir su página propia.");
   assert.ok(home.includes('href="./soluciones/\'+x.target+\'.html"'), "Los accesos para cada público deben abrir su solución.");
-  assert.ok(home.includes('href="./soluciones/\'+slug(title)+\'.html"'), "El menú de soluciones debe usar rutas relativas.");
+  assert.ok(home.includes('href="./soluciones/\'+(pathSlug||slug(title))+\'.html"'), "El menú de soluciones debe usar rutas relativas y permitir slugs personalizados.");
   for (const page of [
     "erp-integral.html", "finanzas-y-contabilidad.html", "compras-y-proveedores.html",
     "ventas-y-crm.html", "inventarios-y-logistica.html", "impuestos-arca.html",
@@ -100,7 +100,7 @@ check("las páginas de solución muestran guías completas con navegación fija 
     assert.match(source, /Probar gratis 15 días/, name + " debe mostrar el CTA de prueba.");
     assert.match(source, /id="landingThemeBtn"/, name + " debe incluir el selector de tema.");
     assert.ok(source.includes('<p class="crumb">') && source.includes("Soluciones"), name + " debe mostrar la ruta de navegación.");
-    assert.ok(source.includes('href="../index.html#soluciones"'), name + " debe permitir volver al listado de soluciones.");
+    assert.ok(source.includes('href="../index.html#soluciones"') || source.includes('href="../index.html#soluciones-destacadas"'), name + " debe permitir volver al listado de soluciones.");
     assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
     assert.match(source, /<nav class="index"/, name + " debe incluir el índice de procesos.");
     assert.ok(source.length > 8000, name + " debe contener una guía desarrollada.");
