@@ -1,0 +1,66 @@
+
+(function(){
+ const groups={
+  soluciones:[
+   ["ERP integral","Gestión conectada para tu empresa.","erp-integral.html"],
+   ["Finanzas y contabilidad","Registros, caja, bancos e indicadores.","finanzas-y-contabilidad.html"],
+   ["Compras y proveedores","Pedidos, recepciones y pagos.","compras-y-proveedores.html"],
+   ["Ventas y CRM","Clientes, oportunidades y cobranzas.","ventas-y-crm.html"],
+   ["Inventarios y logística","Stock, depósitos y entregas.","inventarios-y-logistica.html"],
+   ["Producción","Órdenes, materiales y costos.","produccion.html"],
+   ["Recursos Humanos","Legajos y gestión laboral.","recursos-humanos.html"],
+   ["Impuestos ARCA","Control fiscal argentino.","impuestos-arca.html"],
+   ["Activos fijos y presupuestos","Bienes y control presupuestario.","activos-fijos-y-presupuestos.html"],
+   ["NUBENTA Estudios","Gestión para estudios contables.","nubenta-estudios.html"],
+   ["NUBENTA IA","Asistencia contextual.","nubenta-ia.html"],
+   ["Excel Inteligente","Importación y exportación de planillas.","excel-inteligente.html"],
+   ["Google Drive","Conexión opcional de documentos.","google-drive.html"]
+  ],
+  industrias:[
+   ["Comercio minorista","Ventas, compras, caja e inventarios.","comercio-minorista"],
+   ["Manufactura e industria","Materiales, fabricación y costos.","manufactura"],
+   ["Agroindustria","Operaciones y costos del sector.","agroindustria"],
+   ["Construcción y proyectos","Presupuestos y seguimiento de obras.","construccion"],
+   ["Distribuidores y mayoristas","Pedidos, depósitos y logística.","distribucion"],
+   ["Droguerías y laboratorios","Lotes, vencimientos y trazabilidad.","laboratorios"],
+   ["Hotelería y turismo","Operación, reservas e ingresos.","hoteleria"],
+   ["Empresas de servicios","Clientes, proyectos y rentabilidad.","servicios"],
+   ["Estudios contables","Cartera, obligaciones e informes.","estudios-contables"],
+   ["Corporaciones y PyMEs","Procesos y datos consolidados.","pymes"],
+   ["Educación y formación","Administración de instituciones.","educacion"]
+  ],
+  recursos:[
+   ["Centro de ayuda","Orientación para comenzar.","centro-ayuda"],
+   ["Tutoriales de uso","Recorridos prácticos paso a paso.","tutoriales"],
+   ["Capacitación","Formación para tu equipo.","capacitacion"],
+   ["Guías contables y fiscales","Temas argentinos y fuentes oficiales.","guias"],
+   ["Actualidad empresarial","Novedades con contexto y fuentes.","actualidad"],
+   ["Preguntas frecuentes","Prueba, planes y funcionamiento.","preguntas"]
+  ],
+  nosotros:[
+   ["Quiénes somos","La visión de NUBENTA.","quienes-somos"],
+   ["Por qué elegir NUBENTA","Gestión modular y conectada.","por-que"],
+   ["Empresas que eligen NUBENTA","Una propuesta para pymes y estudios.","empresas"],
+   ["Contacto","Hablemos sobre tu empresa.","contacto"]
+  ]
+ };
+ const nav=document.getElementById("mainNav");
+ if(!nav)return;
+ Object.keys(groups).forEach(function(key){
+  const box=document.getElementById("menu-"+key); if(!box)return;
+  box.innerHTML=groups[key].map(function(item){
+   const href=key==="soluciones"?item[2]:"../index.html#"+item[2];
+   return '<a class="drop-item" role="menuitem" href="'+href+'"><span class="drop-icon" aria-hidden="true">◈</span><span class="drop-text"><strong>'+item[0]+'</strong><small>'+item[1]+'</small></span></a>';
+  }).join("");
+ });
+ function closeMenus(){document.querySelectorAll(".nav-group").forEach(function(g){g.classList.remove("open");const b=g.querySelector(".nav-trigger");if(b)b.setAttribute("aria-expanded","false");});}
+ document.querySelectorAll(".nav-trigger").forEach(function(btn){btn.addEventListener("click",function(e){e.stopPropagation();const group=btn.closest(".nav-group"),open=group.classList.contains("open");closeMenus();if(!open){group.classList.add("open");btn.setAttribute("aria-expanded","true");}});});
+ document.addEventListener("click",closeMenus);
+ const toggle=document.getElementById("mobileToggle");
+ if(toggle)toggle.addEventListener("click",function(){const opened=nav.classList.toggle("mobile-open");toggle.setAttribute("aria-expanded",String(opened));toggle.textContent=opened?"✕":"☰";});
+ const theme=document.getElementById("landingThemeBtn");
+ function applyTheme(dark,persist){document.body.classList.toggle("dark-theme",dark);if(theme){theme.textContent=dark?"☀ Tema claro":"☾ Tema oscuro";theme.setAttribute("aria-label",dark?"Cambiar a tema claro":"Cambiar a tema oscuro");theme.setAttribute("aria-pressed",String(dark));}if(persist){try{localStorage.setItem("nubenta_theme_v2",dark?"dark":"light");}catch(e){}}}
+ let dark=false;try{dark=localStorage.getItem("nubenta_theme_v2")==="dark";}catch(e){}
+ applyTheme(dark,false);
+ if(theme)theme.addEventListener("click",function(){applyTheme(!document.body.classList.contains("dark-theme"),true);});
+})();
