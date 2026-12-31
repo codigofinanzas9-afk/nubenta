@@ -19,3 +19,34 @@ body:not(.light) .nbf-index,body.dark-theme .nbf-index,body:not(.light) .nbf-ben
 @media(max-width:920px){.nbf-hero{grid-template-columns:1fr;gap:26px}.nbf-copy{max-width:760px}.nbf-visual{max-width:700px;width:100%;margin-inline:auto}}
 @media(max-width:680px){.nbf-page{padding:23px 0 50px}.nbf-hero{padding:22px;border-radius:19px}.nbf-copy h1{font-size:clamp(34px,9vw,45px);letter-spacing:-1.3px}.nbf-copy>p{font-size:12px}.nbf-visual{padding:13px}.nbf-benefits,.nbf-steps{grid-template-columns:1fr}.nbf-index{margin-bottom:32px}.nbf-final{align-items:flex-start;flex-direction:column;padding:23px}.nbf-final a{width:100%}}
 @media(prefers-reduced-motion:reduce){.nbf-actions a{transition:none}}
+
+/* NUBENTA — producto visual con profundidad y movimiento sutil */
+.nbf-hero{position:relative;isolation:isolate}
+.nbf-hero:after{content:"";position:absolute;z-index:-1;top:-36%;right:22%;width:300px;height:300px;border-radius:50%;background:rgba(59,186,195,.10);filter:blur(54px);pointer-events:none;animation:nbfAmbient 9s ease-in-out infinite alternate}
+.nbf-visual{isolation:isolate;overflow:hidden;animation:nbfVisualFloat 8s ease-in-out infinite}
+.nbf-visual:after{content:"";position:absolute;z-index:0;top:-40%;left:-85%;width:55%;height:170%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(138,232,225,.11),transparent);pointer-events:none;animation:nbfVisualSweep 8s ease-in-out infinite}
+.nbf-visual-head,.nbf-visual-title,.nbf-visual-fields,.nbf-visual-total,.nbf-visual-status,.nbf-visual-note{z-index:1}
+.nbf-visual-field{transition:transform .2s,border-color .2s,background .2s}
+.nbf-visual-field:hover{transform:translateY(-2px);border-color:rgba(107,218,213,.38);background:rgba(255,255,255,.1)}
+.nbf-benefit,.nbf-step{transition:transform .22s,border-color .22s,box-shadow .22s}
+.nbf-benefit:hover,.nbf-step:hover{transform:translateY(-3px);border-color:#a4ced5;box-shadow:0 15px 30px rgba(15,69,86,.075)}
+.nbf-benefit>span{box-shadow:0 4px 12px rgba(22,137,151,.09)}
+.nbf-index a{transition:background .18s,color .18s,transform .18s}
+.nbf-index a:hover{transform:translateY(-1px)}
+.nbf-final a{transition:transform .2s,box-shadow .2s}
+.nbf-final a:hover{transform:translateY(-2px);box-shadow:0 14px 27px rgba(30,157,157,.27)}
+@keyframes nbfAmbient{from{transform:translate3d(0,-5px,0) scale(.92);opacity:.55}to{transform:translate3d(24px,16px,0) scale(1.12);opacity:1}}
+@keyframes nbfVisualFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes nbfVisualSweep{0%,55%{left:-85%;opacity:0}66%{opacity:1}88%,100%{left:145%;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .nbf-hero:after,.nbf-visual,.nbf-visual:after{animation:none}
+ .nbf-benefit,.nbf-step,.nbf-index a,.nbf-final a{transition:none}
+ .nbf-benefit:hover,.nbf-step:hover,.nbf-final a:hover{transform:none}
+}
+
+/* Recibo de sueldo de muestra: valores inventados, no liquidación */
+.nbs-payroll-lines{position:relative;display:grid;gap:0;margin-top:10px;padding:5px 12px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:rgba(255,255,255,.055)}
+.nbs-payroll-lines>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.nbs-payroll-lines>div:last-child{border-bottom:0}
+.nbs-payroll-lines span{color:#adcbd2;font-size:8px;line-height:1.4}
+.nbs-payroll-lines b{color:#f1fbfb;font-size:9px;white-space:nowrap}
