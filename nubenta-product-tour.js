@@ -131,7 +131,7 @@ S("04 · Decisión","Convertí información en acciones.","Consultá indicadores
 ]});
 function screen(d,s){
  const bars=[34,52,67,48,84,63,94];
- return '<div class="nbt-screen-wrap"><div class="nbt-screen"><div class="nbt-chrome"><span class="nbt-dots"><i></i><i></i><i></i></span><span class="nbt-address">app.nubenta.com.ar / '+esc(d.name.toLowerCase().replace(/\s+/g,"-"))+'</span><span class="nbt-maqueta">VISTA DEMO</span></div><div class="nbt-screen-body"><div class="nbt-screen-top"><div><small>NUBENTA · '+esc(d.name.toUpperCase())+'</small><strong>'+esc(s.screen)+'</strong></div><span class="nbt-screen-action">'+esc(s.state)+'</span></div><div class="nbt-metrics">'+s.kpis.map(x=>'<div class="nbt-metric"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><em>Dato de ejemplo</em></div>').join("")+'</div><div class="nbt-screen-lower"><div class="nbt-screen-panel"><div class="nbt-panel-head"><span>DETALLE DE GESTIÓN</span><span>VER TODO ↗</span></div><div class="nbt-screen-rows">'+s.rows.map(x=>'<div class="nbt-screen-row"><span><i></i>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div></div><div class="nbt-screen-panel"><div class="nbt-panel-head"><span>ACTIVIDAD</span><span>PERÍODO</span></div><div class="nbt-bars">'+bars.map((v,i)=>'<i style="height:'+Math.min(96,v+(i%3)*3)+'%"></i>').join("")+'</div></div></div><div class="nbt-ai"><span class="nbt-ai-icon">✦</span><span><strong>ESTADO DEL PROCESO</strong><p>Datos ilustrativos de esta etapa. Confirmá cada dato antes de registrar.</p><small>Panel demostrativo · datos ficticios.</small></span></div></div></div></div>';
+ return '<div class="nbt-screen-wrap"><div class="nbt-screen-aura" aria-hidden="true"></div><div class="nbt-screen"><div class="nbt-chrome"><span class="nbt-dots"><i></i><i></i><i></i></span><span class="nbt-address">app.nubenta.com.ar / '+esc(d.name.toLowerCase().replace(/\s+/g,"-"))+'</span><span class="nbt-maqueta">VISTA DEMO</span></div><div class="nbt-screen-body"><div class="nbt-screen-top"><div><small>NUBENTA · '+esc(d.name.toUpperCase())+'</small><strong>'+esc(s.screen)+'</strong></div><span class="nbt-screen-action">'+esc(s.state)+'</span></div><div class="nbt-metrics">'+s.kpis.map((x,i)=>'<button type="button" class="nbt-metric" data-metric="'+i+'" aria-label="Explorar indicador '+esc(x[0])+'"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><em>Explorar ↗</em></button>').join("")+'</div><div class="nbt-screen-lower"><div class="nbt-screen-panel"><div class="nbt-panel-head"><span>DETALLE DE GESTIÓN</span><span>VISTA DEMO</span></div><div class="nbt-screen-rows">'+s.rows.map(x=>'<div class="nbt-screen-row"><span><i></i>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div></div><div class="nbt-screen-panel"><div class="nbt-panel-head"><span>ACTIVIDAD</span><span>PERÍODO</span></div><div class="nbt-bars">'+bars.map((v,i)=>'<i style="height:'+Math.min(96,v+(i%3)*3)+'%"></i>').join("")+'</div></div></div><div class="nbt-ai"><span class="nbt-ai-icon">✦</span><span><strong>ESTADO DEL PROCESO</strong><p>Datos ilustrativos de esta etapa. Confirmá cada dato antes de registrar.</p><small>Panel demostrativo · datos ficticios.</small></span></div></div></div></div>';
 }
 function build(d){
  const section=document.createElement("section");section.className="nbt-tour nbt-tour-compact";section.id="recorrido-visual";section.setAttribute("aria-label","Recorrido visual de "+d.name);
@@ -143,14 +143,50 @@ function build(d){
  main.classList.add("nbt-single-screen-main");
  main.replaceChildren(section);
  const track=section.querySelector(".nbt-tour-track"),all=[...section.querySelectorAll(".nbt-tour-slide")],dots=[...section.querySelectorAll(".nbt-dot")],label=section.querySelector(".nbt-progress-label"),count=section.querySelector(".nbt-tour-count"),viewport=section.querySelector(".nbt-tour-view");
- let index=0,timer=null,startX=0,startY=0,paused=false,dragging=false;
+ all.forEach((slide,i)=>{
+  const lab=document.createElement("div");
+  lab.className="nbt-ai-lab";
+  lab.innerHTML='<div class="nbt-ai-lab-top"><span class="nbt-ai-orb" aria-hidden="true">✦</span><span class="nbt-ai-label"><small>NUBENTA IA · DEMO INTERACTIVA</small><b>Preguntá sobre esta etapa</b></span><button class="nbt-ai-launch" type="button" data-ai-toggle aria-expanded="false">Probar IA <span>↗</span></button></div><div class="nbt-ai-lab-panel" data-ai-panel hidden><div class="nbt-ai-quick"><button type="button" data-ai-prompt="summary">Resumime</button><button type="button" data-ai-prompt="review">Qué revisar</button><button type="button" data-ai-prompt="next">Próximo paso</button></div><div class="nbt-ai-answer" data-ai-answer aria-live="polite">Elegí una consulta para ver una respuesta de ejemplo.</div><small class="nbt-ai-footnote">Simulación interactiva con información ficticia. No consulta datos ni ejecuta acciones.</small></div></div>';
+  slide.querySelector(".nbt-tour-copy").appendChild(lab);
+ });
+ const playBtn=document.createElement("button");
+ playBtn.className="nbt-play-toggle";playBtn.type="button";playBtn.dataset.play="";
+ playBtn.setAttribute("aria-label","Pausar recorrido");playBtn.textContent="Ⅱ";
+ section.querySelector(".nbt-tour-control-left").appendChild(playBtn);
+
+ let index=0,timer=null,startX=0,startY=0,paused=false,dragging=false,playing=true;
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function go(n){index=(n+all.length)%all.length;track.style.transform="translate3d(-"+(index*100)+"%,0,0)";all.forEach((el,i)=>{el.classList.toggle("is-active",i===index);el.setAttribute("aria-hidden",String(i!==index))});dots.forEach((el,i)=>el.setAttribute("aria-current",String(i===index)));label.textContent="Etapa "+(index+1)+" de "+all.length;count.textContent="0"+(index+1)+" — 0"+all.length}
+ function go(n){index=(n+all.length)%all.length;track.style.transform="translate3d(-"+(index*100)+"%,0,0)";all.forEach((el,i)=>{el.classList.toggle("is-active",i===index);el.setAttribute("aria-hidden",String(i!==index));const panel=el.querySelector("[data-ai-panel]"),toggle=el.querySelector("[data-ai-toggle]");if(panel)panel.hidden=true;if(toggle)toggle.setAttribute("aria-expanded","false")});dots.forEach((el,i)=>el.setAttribute("aria-current",String(i===index)));label.textContent="Etapa "+(index+1)+" de "+all.length;count.textContent="0"+(index+1)+" — 0"+all.length}
  function stop(){if(timer){clearInterval(timer);timer=null}}
- function play(){stop();if(!reduce&&!paused&&!document.hidden)timer=setInterval(()=>go(index+1),7200)}
+ function play(){stop();if(playing&&!reduce&&!paused&&!document.hidden)timer=setInterval(()=>go(index+1),8800);if(playBtn){playBtn.textContent=playing?"Ⅱ":"▶";playBtn.setAttribute("aria-label",playing?"Pausar recorrido":"Reproducir recorrido");playBtn.setAttribute("aria-pressed",String(!playing))}}
  section.querySelector("[data-prev]").addEventListener("click",()=>{go(index-1);play()});
  section.querySelector("[data-next]").addEventListener("click",()=>{go(index+1);play()});
  dots.forEach(el=>el.addEventListener("click",()=>{go(Number(el.dataset.index));play()}));
+ playBtn.addEventListener("click",()=>{playing=!playing;if(playing){paused=false;play()}else{stop();play()}});
+ section.addEventListener("click",e=>{
+  const toggle=e.target.closest("[data-ai-toggle]");
+  if(toggle){
+   const article=toggle.closest(".nbt-tour-slide"),panel=article.querySelector("[data-ai-panel]");
+   panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden));
+   if(!panel.hidden){paused=true;stop();article.querySelector("[data-ai-answer]").textContent="Elegí una consulta rápida. La respuesta es una simulación para mostrar cómo podría ayudarte NUBENTA IA."}
+   return;
+  }
+  const prompt=e.target.closest("[data-ai-prompt]");
+  if(prompt){
+   const article=prompt.closest(".nbt-tour-slide"),i=all.indexOf(article),s=d.slides[i],answer=article.querySelector("[data-ai-answer]");
+   const messages={summary:s.copy,review:s.insight,next:"Próximo paso sugerido: revisá "+s.rows[0][0]+" y confirmá su origen, período y consistencia antes de avanzar."};
+   article.querySelectorAll("[data-ai-prompt]").forEach(b=>b.classList.toggle("is-selected",b===prompt));
+   answer.textContent=messages[prompt.dataset.aiPrompt]||s.insight;return;
+  }
+  const metric=e.target.closest("[data-metric]");
+  if(metric){
+   const article=metric.closest(".nbt-tour-slide"),i=all.indexOf(article),kpi=d.slides[i].kpis[Number(metric.dataset.metric)],panel=article.querySelector("[data-ai-panel]"),answer=article.querySelector("[data-ai-answer]");
+   panel.hidden=false;article.querySelector("[data-ai-toggle]").setAttribute("aria-expanded","true");
+   answer.textContent=kpi[0]+": "+kpi[1]+". Es un dato ficticio de demostración. Para interpretarlo, confirmá empresa, período, moneda y fuente antes de compararlo o tomar una decisión.";
+   article.querySelectorAll("[data-metric]").forEach(b=>b.classList.toggle("is-selected",b===metric));paused=true;stop();
+  }
+ });
+
  section.addEventListener("mouseenter",()=>{paused=true;stop()});section.addEventListener("mouseleave",()=>{paused=false;play()});
  section.addEventListener("focusin",stop);section.addEventListener("focusout",()=>{paused=false;play()});
  viewport.addEventListener("pointerdown",e=>{startX=e.clientX;startY=e.clientY;dragging=true;viewport.classList.add("is-dragging");stop()});
