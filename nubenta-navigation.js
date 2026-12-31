@@ -1,5 +1,17 @@
 
 (function(){
+  try {
+    if (!document.querySelector('link[data-nubenta-motion]')) {
+      const link=document.createElement('link');
+      link.rel='stylesheet';
+      link.href=new URL('nubenta-motion.css?v=20261230-fullpage-1',document.currentScript.src).href;
+      link.dataset.nubentaMotion='true';
+      document.head.appendChild(link);
+    }
+  } catch (_) {}
+})();
+
+(function(){
  const groups={
   soluciones:[
    ["ERP integral","Gestión conectada para tu empresa.","erp-integral.html"],
