@@ -148,16 +148,19 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   assert.match(productTour, /data-next/);
   assert.match(productTour, /setInterval/);
   assert.match(productTourCss, /prefers-reduced-motion/);
+  assert.ok(productTourCss.includes("body.nbt-single-screen-mode"), "El modo de solución debe controlar la altura de la ventana.");
+  assert.ok(productTourCss.includes("overflow:hidden"), "La ficha no debe exigir desplazamiento vertical.");
+  assert.ok(productTourCss.includes("max-height:680px"), "La vista debe adaptarse a pantallas de poca altura.");
   assert.ok(productTour.includes("ASÍ SE ORGANIZA EL TRABAJO"), "Cada ficha debe usar el encabezado visual común.");
   assert.ok(productTour.includes("screen(d,s)+'<div class=\"nbt-tour-copy\""), "La pantalla del producto debe aparecer antes del texto.");
   assert.ok(productTour.includes("simplifyPage(main,hasNbf)"), "Las fichas deben compactarse y retirar secciones repetidas.");
-  assert.ok(productTour.includes("nbf-hero-compact"), "Las cabeceras con maqueta fija deben compactarse.");
+  assert.ok(productTour.includes("nbt-single-screen-mode") && productTour.includes("main.replaceChildren(section)"), "Cada solución debe reemplazar el contenido largo por una sola pantalla.");
   assert.ok(productTourCss.includes(".nbt-tour-compact .nbt-tour-slide{") && productTourCss.includes("grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr)"), "El carrusel debe mostrar la pantalla a la izquierda y el texto a la derecha.");
   assert.ok(productTour.includes("DESLIZÁ LA PANTALLA"), "El carrusel debe indicar que la pantalla se puede deslizar.");
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20261231-layout-3"), name + " debe cargar la versión del carrusel compacto.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20261231-layout-4"), name + " debe cargar la versión de pantalla única.");
   }
 });
 
