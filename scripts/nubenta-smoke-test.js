@@ -117,6 +117,43 @@ check("las páginas de solución muestran guías completas con navegación fija 
   }
 });
 
+const productTourPath = path.join(root, "nubenta-product-tour.js");
+const productTour = fs.readFileSync(productTourPath, "utf8");
+const productTourCss = fs.readFileSync(path.join(root, "nubenta-product-tour.css"), "utf8");
+const navigation = fs.readFileSync(path.join(root, "nubenta-navigation.js"), "utf8");
+
+check("cada solución carga un recorrido visual deslizable y la portada presenta Excel con asistencia IA", () => {
+  assert.ok(home.includes('nubenta-product-tour.css'), "La portada debe cargar los estilos del recorrido visual.");
+  assert.ok(home.includes('nubenta-product-tour.js'), "La portada debe cargar el módulo visual de Excel.");
+  assert.ok(home.includes("NUBENTA IA · ASISTENCIA INTELIGENTE"), "Excel Inteligente debe presentar la asistencia IA.");
+  assert.ok(home.includes("propuestas de IA se habilitarán"), "La portada debe aclarar el estado previsto de la IA.");
+  assert.ok(navigation.includes("nubenta-product-tour.css"), "La navegación debe cargar el estilo común en las soluciones.");
+  assert.ok(navigation.includes("nubenta-product-tour.js"), "La navegación debe cargar el carrusel común en las soluciones.");
+  for (const name of solutionPages) {
+    if (name === "activos-y-presupuestos.html") continue;
+    const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
+    assert.ok(source.includes("nubenta-navigation.js"), name + " debe cargar la navegación común y el recorrido.");
+  }
+  for (const slug of [
+    "factura-electronica", "sueldos-y-gestion-laboral", "excel-inteligente",
+    "erp-integral", "finanzas-y-contabilidad", "compras-y-proveedores",
+    "ventas-y-crm", "inventarios-y-logistica", "produccion", "recursos-humanos",
+    "impuestos-arca", "activos-fijos-y-presupuestos", "nubenta-estudios",
+    "nubenta-ia", "google-drive", "conciliacion-bancaria",
+    "comprobantes-inteligentes", "integraciones", "ajuste-por-inflacion", "gestor-de-tareas"
+  ]) {
+    assert.ok(productTour.includes('"' + slug + '"'), "Falta el recorrido del módulo " + slug + ".");
+  }
+  assert.match(productTour, /data-prev/);
+  assert.match(productTour, /data-next/);
+  assert.match(productTour, /setInterval/);
+  assert.match(productTourCss, /prefers-reduced-motion/);
+});
+
+check("el JavaScript del recorrido visual es sintácticamente válido", () => {
+  new Function(productTour);
+});
+
 check("app.html contiene un bloque JavaScript inline sintácticamente válido", () => {
   const blocks = [...app.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((match) => match[1])
