@@ -276,7 +276,11 @@ function renderPreview(){
  }));
  root.querySelectorAll("[data-bank-pdf-direction]").forEach(select=>select.addEventListener("change",()=>{
   const item=rows[Number(select.dataset.bankPdfDirection)];
-  if(item&&select.value){item.amount=Math.abs(item.amount)*(select.value==="debit"?-1:1);item.direction=select.value;item.directionUnknown=false}
+  if(item&&select.value){
+   item.amount=Math.abs(item.amount)*(select.value==="debit"?-1:1);item.direction=select.value;item.directionUnknown=false;
+   const api=store(),existing=api?(api.get("bank",[])||[]):[];
+   item.suggestion=findSuggestedMatch(item,existing);
+  }
   renderPreview();
  }));
 }
