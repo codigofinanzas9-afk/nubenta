@@ -265,15 +265,16 @@ function renderPreview(){
  const rowHtml=visible.map(tx=>{
   const status=tx.duplicate?'<span class="bank-pdf-label danger">Posible duplicado</span>':tx.directionUnknown?'<span class="bank-pdf-label warn">Revisar signo</span>':tx.suggestion.status==="suggested"?'<span class="bank-pdf-label">Coincidencia sugerida</span>':tx.suggestion.status==="ambiguous"?'<span class="bank-pdf-label warn">Varias opciones</span>':'<span class="bank-pdf-label warn">Sin coincidencia</span>';
   const suggestion=tx.suggestion.status==="suggested"?esc(tx.suggestion.desc):tx.suggestion.status==="ambiguous"?"Hay más de un registro posible":"Se revisará después de importar";
-  return '<tr class="'+(tx.duplicate?'is-duplicate':tx.directionUnknown?'is-unknown':'')+'"><td><input type="checkbox" data-bank-pdf-include="'+tx.index+'" '+(tx.include&&!tx.duplicate?'checked':'')+(tx.duplicate?' disabled':'')+' aria-label="Incluir movimiento"></td><td>'+esc(tx.date)+'</td><td>'+esc(tx.desc)+'</td><td><b>'+esc(Number(tx.amount).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}))+'</b>'+(tx.directionUnknown?'<button type="button" class="bank-pdf-flip" data-bank-pdf-flip="'+tx.index+'">Invertir signo</button>':'')+'</td><td>'+status+'</td><td class="bank-pdf-match-cell"><b>'+ (tx.suggestion.status==="suggested"?"Registro interno sugerido":"Resultado") +'</b>'+suggestion+'</td></tr>';
+  return '<tr class="'+(tx.duplicate?'is-duplicate':tx.directionUnknown?'is-unknown':'')+'"><td><input type="checkbox" data-bank-pdf-include="'+tx.index+'" '+(tx.include&&!tx.duplicate?'checked':'')+(tx.duplicate?' disabled':'')+' aria-label="Incluir movimiento"></td><td>'+esc(tx.date)+'</td><td>'+esc(tx.desc)+'</td><td><b>'+esc(Number(tx.amount).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2}))+'</b>'+(tx.directionUnknown?'<select class="bank-pdf-direction" data-bank-pdf-direction="'+tx.index+'" aria-label="Tipo de movimiento"><option value="">Elegí signo</option><option value="credit">Crédito (+)</option><option value="debit">Débito (−)</option></select>':'')+'</td><td>'+status+'</td><td class="bank-pdf-match-cell"><b>'+ (tx.suggestion.status==="suggested"?"Registro interno sugerido":"Resultado") +'</b>'+suggestion+'</td></tr>';
  }).join("");
  root.innerHTML='<div class="bank-pdf-preview-card"><div class="bank-pdf-preview-head"><div><b>'+esc(pendingImport.fileName)+'</b><small>'+rows.length+' movimientos · '+pendingImport.pages+' páginas · vista previa sin guardar</small></div><div class="bank-pdf-stats"><span>'+selected+' para importar</span><span>'+suggested+' sugerencias</span><span>'+duplicates+' duplicados</span></div></div><div class="bank-pdf-table-wrap"><table class="bank-pdf-table"><thead><tr><th>Incluir</th><th>Fecha</th><th>Movimiento</th><th>Importe</th><th>Estado</th><th>Cruce sugerido</th></tr></thead><tbody>'+rowHtml+'</tbody></table></div><div class="bank-pdf-preview-foot"><p>'+ (rows.length>MAX_PREVIEW_ROWS?"Se muestran los primeros "+MAX_PREVIEW_ROWS+" movimientos; los demás también están seleccionados si no son duplicados. ":"") +unknown+" movimiento(s) necesitan confirmar el signo. Las coincidencias todavía no están confirmadas.</p><div class="actions"><button type="button" class="btn secondary" id="bankPdfCancel">Cancelar</button><button type="button" class="btn" id="bankPdfConfirm">Incorporar "+selected+" movimientos</button></div></div></div>';
  root.querySelectorAll("[data-bank-pdf-include]").forEach(input=>input.addEventListener("change",()=>{
   const item=rows[Number(input.dataset.bankPdfInclude)];if(item)item.include=input.checked;
   renderPreview();
  }));
- root.querySelectorAll("[data-bank-pdf-flip]").forEach(button=>button.addEventListener("click",()=>{
-  const item=rows[Number(button.dataset.bankPdfFlip)];if(item){item.amount=-item.amount;item.directionUnknown=false;item.direction=item.amount<0?"debit":"credit"}
+ root.querySelectorAll("[data-bank-pdf-direction]").forEach(select=>select.addEventListener("change",()=>{
+  const item=rows[Number(select.dataset.bankPdfDirection)];
+  if(item&&select.value){item.amount=Math.abs(item.amount)*(select.value==="debit"?-1:1);item.direction=select.value;item.directionUnknown=false}
   renderPreview();
  }));
 }
@@ -298,6 +299,8 @@ function confirmImport(){
  if(!pendingImport)return;
  const selected=pendingImport.movements.filter(x=>x.include&&!x.duplicate);
  if(!selected.length){setStatus("No hay movimientos seleccionados para incorporar.", "error");return}
+ const unknown=selected.filter(x=>x.directionUnknown);
+ if(unknown.length){setStatus("Antes de importar, indicá si cada importe sin signo es un crédito o un débito.", "error");return}
  const oldRows=api.get("bank",[])||[];
  const importId=makeId(),now=new Date().toISOString();
  const added=selected.map(tx=>({
