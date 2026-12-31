@@ -160,7 +160,7 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20261231-layout-5"), name + " debe cargar la versión de pantalla única.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20261231-premium-interactive-1"), name + " debe cargar la versión de pantalla única.");
   }
 });
 
