@@ -82,7 +82,8 @@ check("el registro solicita los datos del cliente, acepta términos y conserva l
   const terms = fs.readFileSync(path.join(root, "terminos.html"), "utf8");
   const privacy = fs.readFileSync(path.join(root, "privacidad.html"), "utf8");
   assert.match(terms, /15 días/);
-  assert.match(terms, /No se realizan cobros automáticos/);
+  assert.match(terms, /No se solicita tarjeta/);
+  assert.match(terms, /cobro automático/);
   assert.match(privacy, /Google Drive/);
   assert.match(privacy, /datos personales/);
 });
