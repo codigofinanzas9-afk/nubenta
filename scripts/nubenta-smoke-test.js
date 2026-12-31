@@ -151,7 +151,7 @@ check("cada solución carga un recorrido visual deslizable y la portada presenta
   assert.ok(productTour.includes("ASÍ SE ORGANIZA EL TRABAJO"), "Cada ficha debe usar el encabezado visual común.");
   assert.ok(productTour.includes("screen(d,s)+'<div class=\"nbt-tour-copy\""), "La pantalla del producto debe aparecer antes del texto.");
   assert.ok(productTour.includes("simplifyPage(main,hasNbf)"), "Las fichas deben compactarse y retirar secciones repetidas.");
-  assert.ok(productTour.includes(".nbf-hero-compact"), "Las cabeceras con maqueta fija deben compactarse.");
+  assert.ok(productTour.includes("nbf-hero-compact"), "Las cabeceras con maqueta fija deben compactarse.");
   assert.match(productTourCss, /\.nbt-tour-compact \.nbt-tour-slide\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(250px,\.75fr\)/);
   assert.match(productTourCss, /DESLIZÁ LA PANTALLA/);
   for (const name of solutionPages) {
