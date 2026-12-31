@@ -46,14 +46,14 @@ check("las páginas de solución muestran guías completas con navegación fija 
   for (const name of solutionPages) {
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
     if (aliases.has(name)) {
-      assert.match(source, /window\\.location\\.replace\\("\.\.\\/index\\.html#/);
+      assert.ok(source.includes('window.location.replace("../index.html#'), name + " debe conservar la redirección del alias.");
       continue;
     }
     assert.match(source, /<!doctype html>/i, name + " debe ser un documento HTML completo.");
     assert.match(source, /header[^>]*|<header/i, name + " debe incluir encabezado.");
-    assert.match(source, /position:sticky|position:\\s*sticky/i, name + " debe mantener la navegación fija.");
+    assert.ok(source.includes("position:sticky") || source.includes("position: sticky"), name + " debe mantener la navegación fija.");
     assert.match(source, /<nav class="crumb-nav"/, name + " debe mostrar la ruta NUBENTA / Soluciones / módulo.");
-    assert.match(source, /href="\\.\\.\\/index\\.html#soluciones"/, name + " debe permitir volver al listado de soluciones.");
+    assert.ok(source.includes('href="../index.html#soluciones"'), name + " debe permitir volver al listado de soluciones.");
     assert.match(source, /aria-current="page"/, name + " debe identificar el módulo actual.");
     assert.match(source, /Recorrido visual ilustrativo/, name + " debe aclarar que la demostración es ilustrativa.");
     assert.match(source, /Índice de procesos/, name + " debe incluir índice de procesos.");
