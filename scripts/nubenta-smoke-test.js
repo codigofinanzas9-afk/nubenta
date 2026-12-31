@@ -42,6 +42,20 @@ check("la portada enlaza las tarjetas y los públicos a páginas de solución re
   assert.doesNotMatch(home, /href="#\'+slug\(x\.title\)\+'"/, "No deben quedar anclas sin destino en las tarjetas.");
 });
 
+check("la portada presenta planes comerciales con selectores ARS/USD y mensual/anual", () => {
+  assert.ok(home.includes('id="planes"'), "La portada debe incluir la sección de planes.");
+  for (const plan of ["essential", "management", "integral"]) {
+    assert.ok(home.includes('data-plan="' + plan + '"'), "Falta la tarjeta del plan " + plan + ".");
+  }
+  for (const price of ["$29.900", "$59.900", "$99.900", "US$ 19", "US$ 39", "US$ 65"]) {
+    assert.ok(home.includes(price), "Falta el precio " + price + ".");
+  }
+  assert.ok(home.includes("home-currency-btn"), "Debe existir el selector de moneda.");
+  assert.ok(home.includes("home-cycle-btn"), "Debe existir el selector mensual/anual.");
+  assert.ok(home.includes("2 meses bonificados"), "Debe explicar el beneficio del pago anual.");
+  assert.ok(home.includes("15 días gratis"), "Debe comunicar la prueba gratuita.");
+});
+
 check("las páginas de solución muestran guías completas con navegación fija y breadcrumb", () => {
   const aliases = new Set(["activos-y-presupuestos.html"]);
   for (const name of solutionPages) {
