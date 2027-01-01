@@ -2362,10 +2362,10 @@ const moduleCards=modules.map((x)=>{const photo=isERP?erpModulePhotos[x[1]]:null
   const helpItems=[...document.querySelectorAll('[data-help-item]')];
   const helpEmpty=document.getElementById('helpSearchEmpty');
   helpSearch?.addEventListener('input',()=>{
-   const query=helpSearch.value.toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+   const query=helpSearch.value.toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
    let visible=0;
    helpItems.forEach(item=>{
-    const haystack=(item.textContent+' '+(item.dataset.helpKeywords||'')).toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+    const haystack=(item.textContent+' '+(item.dataset.helpKeywords||'')).toLocaleLowerCase('es-AR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const match=!query||haystack.includes(query);
     item.hidden=!match;
     if(match)visible++;
