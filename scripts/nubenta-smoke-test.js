@@ -793,4 +793,19 @@ check("el menú de Soluciones presenta un mega menú por áreas con vista contex
   assert.match(home, /function buildMenus\(\)[\s\S]*?solutionGroups/);
 });
 
+
+check("Recursos presenta las seis tarjetas desplegables a la izquierda y el contenido visual a la derecha", () => {
+  const resourceJs = fs.readFileSync(path.join(root, "nubenta-resource-experience.js"), "utf8");
+  const resourceCss = fs.readFileSync(path.join(root, "nubenta-resource-experience.css"), "utf8");
+  for (const label of ["Centro de ayuda","Tutoriales de uso","Capacitación","Guías contables y fiscales","Actualidad empresarial","Preguntas frecuentes"])
+    assert.ok(resourceJs.includes(label), "Falta la tarjeta lateral " + label + ".");
+  for (const token of ["resource-side-navigation","resource-side-list","resource-side-card","resource-bi-panel","resourceSlugs","aria-current"])
+    assert.ok(resourceJs.includes(token), "Falta la estructura lateral " + token + ".");
+  for (const token of [".resource-experience-layout{grid-template-columns:minmax(270px,.39fr) minmax(0,1fr)",".resource-side-navigation",".resource-side-card.is-active","@media(max-width:820px)"])
+    assert.ok(resourceCss.includes(token), "Falta el diseño lateral responsive " + token + ".");
+  assert.doesNotMatch(resourceJs, /resource-experience-tabs/);
+  assert.doesNotMatch(resourceJs, /class="resource-light-card"/);
+  assert.doesNotThrow(() => new Function(resourceJs), "El renderizador lateral debe compilar.");
+});
+
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
