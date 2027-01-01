@@ -215,7 +215,7 @@ check("los temas claro y oscuro se aplican de forma excluyente y coordinada en l
   assert.match(navigation, /dataset\.nubentaTheme=dark\?"dark":"light"/);
   assert.match(productTourCss, /body\.light \.nbt-tour-compact/);
   assert.match(productTourCss, /body\.dark-theme \.nbt-tour-compact/);
-  assert.match(productTourCss, /nubenta-solutions-banner\\.webp/);
+  assert.match(productTourCss, /nubenta-solutions-banner\.webp/);
   assert.match(productTourCss, /nbtBannerSweep/);
   assert.match(productTourCss, /\.nbt-tour-copy h3\{color:#173f50\}/);
 });
