@@ -36,7 +36,7 @@ check("el isotipo NUBENTA del encabezado principal tiene el brillo animado de ma
   assert.ok(home.includes("prefers-reduced-motion:reduce"), "La animación debe respetar la preferencia de movimiento reducido.");
 });
 
-check("la portada es una única pantalla comercial y no contiene secciones duplicadas", () => {
+check("la portada presenta un recorrido comercial claro y sin bloques repetidos", () => {
   const mainMarkup = home.match(/<main id="mainContent"[^>]*>([\s\S]*?)<\/main>/);
   assert.ok(mainMarkup, "Debe existir un único contenedor principal.");
   assert.match(mainMarkup[0], /home-loading/, "La portada debe tener un único estado inicial de carga.");
@@ -70,7 +70,11 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
   assert.match(home, /home-sales-slide\[hidden\]/);
   assert.match(home, /home-sales-caption-controls/);
   assert.match(renderer, /Maqueta ilustrativa · Datos ficticios/, "La vista de producto debe identificarse como demostrativa.");
-  assert.doesNotMatch(renderer, /home-pricing|home-tools|home-audience|home-how|home-faq/, "La portada no debe convertirse en una página de desplazamiento largo.");
+  for (const id of ["para-quien","soluciones-destacadas","como-funciona","planes"]) assert.ok(renderer.includes('id="' + id + '"'), "Falta el destino comercial " + id + ".");
+  assert.equal((renderer.match(/class="home-daily-card"/g)||[]).length, 6, "La portada debe presentar seis soluciones cotidianas, sin repetir tarjetas.");
+  const nicheAt=renderer.indexOf('id="para-quien"'), solutionsAt=renderer.indexOf('id="soluciones-destacadas"'), howAt=renderer.indexOf('id="como-funciona"'), trialAt=renderer.indexOf('id="planes"');
+  assert.ok(nicheAt < solutionsAt && solutionsAt < howAt && howAt < trialAt, "El recorrido debe avanzar de rubro a soluciones, uso y prueba.");
+  for (const route of ["erp-integral.html","finanzas-y-contabilidad.html","impuestos-arca.html","excel-inteligente.html","nubenta-estudios.html","conciliacion-bancaria.html"]) assert.ok(renderer.includes(route), "Falta el acceso a " + route + ".");
   assert.match(home, /body\.nubenta-home-screen-mode \.footer\{display:none\}/, "La portada no debe sumar un pie de página fuera de pantalla.");
   assert.match(home, /<body class="light nubenta-home-screen-mode">/, "El pie debe estar oculto desde el primer render, sin saltos.");
   assert.match(home, /home-sales-window-body\{grid-template-columns:66px minmax\(0,1fr\);min-height:210px\}/, "La vista debe compactarse en teléfonos.");
@@ -799,7 +803,7 @@ check("Recursos presenta las seis tarjetas desplegables a la izquierda y el cont
   const resourceCss = fs.readFileSync(path.join(root, "nubenta-resource-experience.css"), "utf8");
   for (const label of ["Centro de ayuda","Tutoriales de uso","Capacitación","Guías contables y fiscales","Actualidad empresarial","Preguntas frecuentes"])
     assert.ok(resourceJs.includes(label), "Falta la tarjeta lateral " + label + ".");
-  for (const token of ["resource-side-navigation","resource-side-list","resource-side-card","resource-side-card-expanded","SECCIÓN ABIERTA","EXPLORAR CONTENIDO","resource-bi-panel","resourceSlugs","aria-current"])
+  for (const token of ["resource-side-navigation","resource-side-list","resource-side-card","resource-side-card-expanded","SECCIÓN SELECCIONADA","VER CONTENIDO","resource-bi-panel","resourceSlugs","aria-current"])
     assert.ok(resourceJs.includes(token), "Falta la estructura lateral " + token + ".");
   for (const token of [".resource-experience-layout{grid-template-columns:minmax(270px,.39fr) minmax(0,1fr)",".resource-side-navigation",".resource-side-card.is-active","@media(max-width:820px)"])
     assert.ok(resourceCss.includes(token), "Falta el diseño lateral responsive " + token + ".");
