@@ -199,11 +199,12 @@ check("los temas claro y oscuro se aplican de forma excluyente y coordinada en l
 });
 
 
-check("cada solución carga un recorrido visual deslizable y la portada presenta Excel con asistencia IA", () => {
+check("cada solución carga su recorrido visual y Excel mantiene una ficha individual", () => {
   assert.ok(home.includes('nubenta-product-tour.css'), "La portada debe cargar los estilos del recorrido visual.");
   assert.ok(home.includes('nubenta-product-tour.js'), "La portada debe cargar el módulo visual de Excel.");
-  assert.ok(home.includes("NUBENTA IA · ASISTENCIA INTELIGENTE"), "Excel Inteligente debe presentar la asistencia IA.");
-  assert.ok(home.includes("propuestas de IA se habilitarán"), "La portada debe aclarar el estado previsto de la IA.");
+  const excelPage = fs.readFileSync(path.join(solutionDir, "excel-inteligente.html"), "utf8");
+  assert.match(excelPage, /<title>Excel Inteligente \| NUBENTA<\/title>/);
+  assert.ok(productTour.includes('"excel-inteligente"'), "Excel debe conservar su recorrido visual individual.");
   assert.ok(navigation.includes("nubenta-product-tour.css"), "La navegación debe cargar el estilo común en las soluciones.");
   assert.ok(navigation.includes("nubenta-product-tour.js"), "La navegación debe cargar el carrusel común en las soluciones.");
   for (const name of solutionPages) {
