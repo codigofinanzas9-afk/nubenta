@@ -1974,6 +1974,7 @@ body.light .section-preview-caption{color:#668195}
 <link rel="stylesheet" href="./nubenta-industry-experience.css?v=20270101-industry-slider-1">
 <link rel="stylesheet" href="./nubenta-resource-experience.css?v=20270101-resource-bi-1">
 <link rel="stylesheet" href="./nubenta-about-experience.css?v=20270101-about-bi-1">
+<link rel="stylesheet" href="./nubenta-brand-system.css?v=20270101-brand-system-1">
 </head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
@@ -2349,6 +2350,35 @@ function renderHome(){
      </div>
     </div>
    </div>
+  </section>
+  <section class="home-niche-section" aria-labelledby="homeNicheTitle">
+   <div class="shell home-niche-inner">
+    <header class="home-niche-heading"><span class="home-niche-kicker">NUBENTA SE ADAPTA A TU ACTIVIDAD</span><h2 id="homeNicheTitle">Tu negocio es único.<br>Tu gestión también debería serlo.</h2><p>Elegí tu sector y descubrí cómo conectar las tareas que más importan: desde la operación diaria hasta los indicadores que ayudan a decidir.</p></header>
+    <div class="home-niche-layout">
+     <nav class="home-niche-tabs" aria-label="Explorar soluciones por sector">
+      <button class="home-niche-tab" type="button" data-niche="comercio" aria-pressed="true"><i>▣</i><span><b>Comercio</b><small>Ventas y stock</small></span></button>
+      <button class="home-niche-tab" type="button" data-niche="estudios" aria-pressed="false"><i>▥</i><span><b>Estudios contables</b><small>Multiempresa</small></span></button>
+      <button class="home-niche-tab" type="button" data-niche="industria" aria-pressed="false"><i>⚙</i><span><b>Industria</b><small>Costos y producción</small></span></button>
+      <button class="home-niche-tab" type="button" data-niche="agro" aria-pressed="false"><i>♧</i><span><b>Agroindustria</b><small>Campaña y costos</small></span></button>
+      <button class="home-niche-tab" type="button" data-niche="construccion" aria-pressed="false"><i>⌂</i><span><b>Construcción</b><small>Obras y presupuestos</small></span></button>
+      <button class="home-niche-tab" type="button" data-niche="servicios" aria-pressed="false"><i>◇</i><span><b>Servicios</b><small>Proyectos y rentabilidad</small></span></button>
+     </nav>
+     <article class="home-niche-detail" aria-live="polite">
+      <div class="home-niche-detail-head"><div><small data-niche-kicker>COMERCIO MINORISTA · CONTROL COMERCIAL</small><h3 data-niche-title>Vendé con claridad. Controlá cada movimiento.</h3></div><span class="home-niche-detail-icon" data-niche-icon>▣</span></div>
+      <p data-niche-text>Conectá ventas, compras, caja y existencias para entender qué se mueve, qué necesitás reponer y cómo evoluciona tu operación.</p>
+      <div class="home-niche-pain" data-niche-pain><b>EL DESAFÍO:</b> dejar de cruzar planillas, ventas y stock por separado para tener una visión más completa del negocio.</div>
+      <div class="home-niche-modules" data-niche-modules><span>Ventas y CRM</span><span>Inventarios</span><span>Compras</span><span>Finanzas</span><span>Tableros de gestión</span></div>
+      <div class="home-niche-actions"><a data-niche-more href="#comercio-minorista">Ver solución para comercio ↗</a><a href="./app.html">Probar gratis 15 días →</a></div>
+     </article>
+    </div>
+    <div class="home-niche-proof">
+     <article><i>◈</i><span><b>Información conectada</b><small>Relacioná áreas para reducir la dispersión de datos y tareas.</small></span></article>
+     <article><i>▥</i><span><b>Indicadores comprensibles</b><small>Visualizá movimientos, tendencias y puntos que requieren atención.</small></span></article>
+     <article><i>✦</i><span><b>Asistencia inteligente</b><small>Prepará el camino para analizar información con contexto y revisión humana.</small></span></article>
+    </div>
+    <div class="home-niche-cta"><div><b>Dejá de gestionar a ciegas. Empezá a ver el negocio completo.</b><p>Probá NUBENTA durante 15 días, sin tarjeta ni pago inicial.</p></div><a href="./app.html">Quiero probar NUBENTA ↗</a></div>
+    <p class="home-niche-footnote">Los paneles y ejemplos visuales son ilustrativos. Los módulos, automatizaciones e integraciones se habilitan según su estado de implementación y configuración; no se presentan como conexiones activas si requieren autorización o desarrollo.</p>
+   </div>
   </section>`;
  main.querySelectorAll('[data-home-sales-tab]').forEach((button)=>{
   button.addEventListener('click',()=>showHomeSalesSlide(Number(button.dataset.homeSalesTab)));
@@ -2375,6 +2405,28 @@ function renderHome(){
  main.querySelector('[data-home-sales-prev]')?.addEventListener('click',()=>showHomeSalesSlide(salesIndex-1));
  main.querySelector('[data-home-sales-next]')?.addEventListener('click',()=>showHomeSalesSlide(salesIndex+1));
  showHomeSalesSlide(0);
+ const nicheContent={
+  comercio:{kicker:"COMERCIO MINORISTA · CONTROL COMERCIAL",icon:"▣",title:"Vendé con claridad. Controlá cada movimiento.",text:"Conectá ventas, compras, caja y existencias para entender qué se mueve, qué necesitás reponer y cómo evoluciona tu operación.",pain:"Dejá de cruzar planillas, ventas y stock por separado. Reuní la información para revisar reposición, márgenes y movimiento comercial.",modules:["Ventas y CRM","Inventarios","Compras","Finanzas","Tableros de gestión"],link:"#comercio-minorista",label:"Ver solución para comercio"},
+  estudios:{kicker:"ESTUDIOS CONTABLES · GESTIÓN MULTICLIENTE",icon:"▥",title:"Más clientes bajo control. Menos tareas dispersas.",text:"Organizá la información de cada empresa, documentación, vencimientos y seguimiento del trabajo profesional en un entorno pensado para estudios.",pain:"El desafío es coordinar clientes, períodos y obligaciones sin perder trazabilidad ni depender de múltiples archivos.",modules:["NUBENTA Estudios","Impuestos ARCA","Documentación","Tareas y vencimientos","Reportes"],link:"#estudios-contables",label:"Ver solución para estudios"},
+  industria:{kicker:"MANUFACTURA E INDUSTRIA · OPERACIÓN Y COSTOS",icon:"⚙",title:"Conocé el costo real de cada operación.",text:"Relacioná compras, materiales, producción, inventario y finanzas para seguir el recorrido de los recursos y revisar los costos.",pain:"Cuando compras, producción y stock trabajan aislados, resulta más difícil detectar desvíos y comprender el costo operativo.",modules:["Producción","Compras","Inventarios","Costos","Finanzas"],link:"#manufactura-e-industria",label:"Ver solución para industria"},
+  agro:{kicker:"AGROINDUSTRIA · CAMPAÑAS Y RECURSOS",icon:"♧",title:"Cada campaña necesita información conectada.",text:"Ordená compras, insumos, movimientos, costos y documentación para seguir la operación con una visión más completa.",pain:"La dispersión de datos entre campañas, proveedores, insumos y administración dificulta comparar costos y planificar.",modules:["Compras e insumos","Inventarios","Costos por actividad","Finanzas","Reportes"],link:"#agroindustria",label:"Ver solución para agro"},
+  construccion:{kicker:"CONSTRUCCIÓN · OBRAS Y PRESUPUESTOS",icon:"⌂",title:"Cada obra, con sus costos y avances a la vista.",text:"Organizá presupuestos, materiales, proveedores, gastos y seguimiento por proyecto para mejorar la lectura de cada obra.",pain:"Sin información ordenada por obra, los gastos, compras y desvíos pueden quedar repartidos en registros distintos.",modules:["Proyectos y obras","Presupuestos","Compras","Materiales","Finanzas"],link:"#construccion-y-proyectos",label:"Ver solución para construcción"},
+  servicios:{kicker:"EMPRESAS DE SERVICIOS · CLIENTES Y RENTABILIDAD",icon:"◇",title:"Convertí horas y proyectos en decisiones claras.",text:"Relacioná clientes, servicios, tareas, gastos y cobros para comprender mejor la carga de trabajo y el resultado de cada proyecto.",pain:"El desafío es conocer qué proyectos consumen recursos, qué está pendiente de cobrar y dónde se concentra el esfuerzo.",modules:["Ventas y CRM","Proyectos y tareas","Finanzas","Cobranzas","Indicadores"],link:"#empresas-de-servicios",label:"Ver solución para servicios"}
+ };
+ const nicheTabs=[...main.querySelectorAll('[data-niche]')];
+ const setNiche=key=>{
+  const item=nicheContent[key]||nicheContent.comercio;
+  nicheTabs.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.niche===key)));
+  main.querySelector('[data-niche-kicker]').textContent=item.kicker;
+  main.querySelector('[data-niche-icon]').textContent=item.icon;
+  main.querySelector('[data-niche-title]').textContent=item.title;
+  main.querySelector('[data-niche-text]').textContent=item.text;
+  main.querySelector('[data-niche-pain]').innerHTML='<b>EL DESAFÍO:</b> '+item.pain;
+  const chips=main.querySelector('[data-niche-modules]');chips.replaceChildren(...item.modules.map(label=>{const span=document.createElement('span');span.textContent=label;return span;}));
+  const link=main.querySelector('[data-niche-more]');link.href=item.link;link.textContent=item.label+' ↗';
+ };
+ nicheTabs.forEach(btn=>btn.addEventListener('click',()=>setNiche(btn.dataset.niche)));
+ setNiche('comercio');
  main.setAttribute('aria-busy','false');
 }
 function renderPage(title,group){
