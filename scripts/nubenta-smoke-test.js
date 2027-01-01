@@ -357,7 +357,7 @@ check("cada solución carga su recorrido visual y Excel mantiene una ficha indiv
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20270101-electric-blue-1"), name + " debe cargar la navegación compartida con temas coordinados.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20270101-solution-catalog-2"), name + " debe cargar la navegación compartida con temas coordinados.");
   }
 });
 
