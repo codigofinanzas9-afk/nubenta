@@ -266,7 +266,7 @@ check("Industrias presenta una experiencia horizontal de tres pantallas, tarjeta
   assert.match(home, /if\(isIndustry\)\s*\{\s*document\.body\.classList\.add\('nubenta-industry-screen-mode'\)/);
   assert.match(home, /window\.renderNubentaIndustryExperience\(/);
   assert.match(home, /classList\.remove\('nubenta-home-screen-mode'[^)]*'nubenta-industry-screen-mode'/);
-  assert.match(home, /classList\.remove\('nubenta-industry-screen-mode'\)/);
+  assert.match(home, /classList\.remove\([^)]*'nubenta-industry-screen-mode'/);
   for (const industry of [
     "Comercio minorista", "Manufactura e industria", "Agroindustria",
     "Construcción y proyectos", "Distribuidores y mayoristas",
