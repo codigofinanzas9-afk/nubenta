@@ -51,6 +51,19 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
   assert.match(renderer, /Probar gratis 15 días/);
   assert.match(renderer, /Conocer las soluciones/);
   assert.match(renderer, /home-sales-window/, "Debe mostrar una vista del producto junto al mensaje comercial.");
+  for (const label of ["Panel general", "Excel inteligente", "Bancos"]) {
+    assert.ok(renderer.includes(label), "Debe ofrecer la demostración " + label + ".");
+  }
+  assert.match(renderer, /data-home-sales-tab/);
+  assert.match(renderer, /data-home-sales-slide/);
+  assert.match(renderer, /data-home-sales-prev/);
+  assert.match(renderer, /data-home-sales-next/);
+  assert.match(renderer, /showHomeSalesSlide/);
+  assert.match(renderer, /Coincidencias sugeridas/);
+  assert.match(renderer, /Relacioná las columnas/);
+  assert.match(home, /home-sales-tabs/);
+  assert.match(home, /home-sales-slide\\[hidden\\]/);
+  assert.match(home, /home-sales-caption-controls/);
   assert.match(renderer, /Maqueta ilustrativa · Datos ficticios/, "La vista de producto debe identificarse como demostrativa.");
   assert.doesNotMatch(renderer, /home-pricing|home-tools|home-audience|home-how|home-faq/, "La portada no debe convertirse en una página de desplazamiento largo.");
   assert.match(home, /body\.nubenta-home-screen-mode \.footer\{display:none\}/, "La portada no debe sumar un pie de página fuera de pantalla.");
