@@ -54,6 +54,8 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
   assert.match(renderer, /Maqueta ilustrativa · Datos ficticios/, "La vista de producto debe identificarse como demostrativa.");
   assert.doesNotMatch(renderer, /home-pricing|home-tools|home-audience|home-how|home-faq/, "La portada no debe convertirse en una página de desplazamiento largo.");
   assert.match(home, /body\.nubenta-home-screen-mode \.footer\{display:none\}/, "La portada no debe sumar un pie de página fuera de pantalla.");
+  assert.match(home, /<body class="light nubenta-home-screen-mode">/, "El pie debe estar oculto desde el primer render, sin saltos.");
+  assert.match(home, /home-sales-window-body\{grid-template-columns:66px minmax\(0,1fr\);min-height:210px\}/, "La vista debe compactarse en teléfonos.");
   assert.match(renderer, /nubenta-home-screen-mode/, "El modo de portada debe activarse al entrar.");
   assert.match(home, /classList\.remove\('nubenta-home-screen-mode'\)/, "El pie de página debe volver a mostrarse en páginas internas.");
   const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
