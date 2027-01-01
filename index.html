@@ -2238,7 +2238,48 @@ function aboutIcon(title){
  return solutionIcon(key);
 }
 function card(title,desc,icon,image,imageAlt,source){return `<article class="card card-with-photo"><div class="card-photo"><img src="${escapeHtml(image||"")}" alt="${escapeHtml(imageAlt||title)}" loading="lazy"><div class="card-photo-shade"></div><span class="card-photo-category">${escapeHtml(title)}</span></div><div class="card-body"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="./soluciones/${slug(title)}.html" data-page="${slug(title)}">Conocer más →</a></div></article>`}
-function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon,pathSlug])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):group==='nosotros'?aboutIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':group==='nosotros'?'drop-icon about-drop-icon':'drop-icon';const content='<span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span>';return group==='soluciones'?'<a class="drop-item" role="menuitem" href="./soluciones/'+(pathSlug||slug(title))+'.html">'+content+'</a>':'<button class="drop-item" role="menuitem" data-page="'+slug(title)+'">'+content+'</button>'}).join('')})}
+function buildMenus(){
+ const solutionGroups=[
+  {title:'Gestión del negocio',items:['ERP integral','Finanzas y contabilidad','Compras y proveedores','Ventas y CRM','Inventarios y logística','Producción','Recursos Humanos']},
+  {title:'Argentina y estudios',items:['Impuestos ARCA','NUBENTA Estudios','Sueldos']},
+  {title:'Inteligencia y documentos',items:['NUBENTA IA','Excel Inteligente','Google Drive','Comprobantes inteligentes','Conciliación bancaria','Integraciones']},
+  {title:'Control y productividad',items:['Activos fijos y presupuestos','Factura electrónica','Ajuste por inflación','Gestor de tareas']}
+ ];
+ Object.entries(menuData).forEach(([group,items])=>{
+  const host=document.getElementById('menu-'+group);
+  if(group==='soluciones'){
+   const lookup=Object.fromEntries(items.map(item=>[item[0],item]));
+   const groupHtml=solutionGroups.map(section=>'<section class="solutions-mega-group"><h3>'+escapeHtml(section.title)+'</h3><div>'+section.items.map(name=>{
+    const item=lookup[name];if(!item)return '';
+    return '<a class="solutions-mega-link" role="menuitem" data-solution-preview="'+escapeHtml(name)+'" href="./soluciones/'+(item[3]||slug(name))+'.html"><span class="solutions-mega-icon">'+solutionIcon(item[2])+'</span><span><b>'+escapeHtml(name)+'</b><small>'+escapeHtml(item[1])+'</small></span><i aria-hidden="true">↗</i></a>';
+   }).join('')+'</div></section>').join('');
+   const first=lookup['ERP integral'];
+   const firstCopy=copyByTitle['ERP integral'];
+   host.innerHTML='<div class="solutions-mega-layout"><div class="solutions-mega-catalog"><div class="solutions-mega-heading"><span>ECOSISTEMA NUBENTA</span><b>Una solución para cada parte de tu negocio</b><small>Explorá cada herramienta y descubrí cómo puede ayudarte.</small></div><div class="solutions-mega-groups">'+groupHtml+'</div></div><aside class="solutions-mega-preview" aria-live="polite"><div class="solutions-mega-preview-top"><span>EXPLORÁ UNA SOLUCIÓN</span><i>✦</i></div><div class="solutions-mega-preview-icon">'+solutionIcon(first[2])+'</div><h3 data-solutions-preview-title>ERP integral</h3><p data-solutions-preview-copy>'+escapeHtml(firstCopy[1])+'</p><div class="solutions-mega-preview-label">HERRAMIENTAS CLAVE</div><ul data-solutions-preview-list>'+firstCopy[2].slice(0,4).map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul><a class="solutions-mega-preview-cta" data-solutions-preview-cta href="./soluciones/erp-integral.html">Ver solución completa <span>→</span></a><small class="solutions-mega-preview-note">La disponibilidad de cada función depende de su estado de implementación y configuración.</small></aside></div>';
+   host.querySelectorAll('[data-solution-preview]').forEach(link=>{
+    const show=()=>{
+     const name=link.getAttribute('data-solution-preview'),item=lookup[name],copy=copyByTitle[name];
+     if(!item||!copy)return;
+     host.querySelector('[data-solutions-preview-title]').textContent=name;
+     host.querySelector('[data-solutions-preview-copy]').textContent=copy[1];
+     host.querySelector('[data-solutions-preview-list]').innerHTML=copy[2].slice(0,4).map(x=>'<li>'+escapeHtml(x)+'</li>').join('');
+     host.querySelector('[data-solutions-preview-cta]').href='./soluciones/'+(item[3]||slug(name))+'.html';
+     host.querySelector('[data-solutions-preview-icon]').innerHTML=solutionIcon(item[2]);
+     host.querySelectorAll('[data-solution-preview]').forEach(node=>node.classList.toggle('is-preview-active',node===link));
+    };
+    link.addEventListener('mouseenter',show);
+    link.addEventListener('focus',show);
+   });
+   return;
+  }
+  host.innerHTML=items.map(([title,desc,icon])=>{
+   const renderedIcon=group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):group==='nosotros'?aboutIcon(title):icon;
+   const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':group==='nosotros'?'drop-icon about-drop-icon':'drop-icon';
+   const content='<span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span>';
+   return '<button class="drop-item" role="menuitem" data-page="'+slug(title)+'">'+content+'</button>';
+  }).join('');
+ });
+}
 function renderHome(){
  document.body.classList.remove('nubenta-industry-screen-mode','nubenta-resource-screen-mode','nubenta-about-screen-mode');
  document.body.classList.add('nubenta-home-screen-mode');
