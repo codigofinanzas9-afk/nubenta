@@ -224,6 +224,40 @@ check("los temas claro y oscuro se aplican de forma excluyente y coordinada en l
 const industryExperience = fs.readFileSync(path.join(root, "nubenta-industry-experience.js"), "utf8");
 const industryExperienceCss = fs.readFileSync(path.join(root, "nubenta-industry-experience.css"), "utf8");
 
+const resourceExperience = fs.readFileSync(path.join(root, "nubenta-resource-experience.js"), "utf8");
+const resourceExperienceCss = fs.readFileSync(path.join(root, "nubenta-resource-experience.css"), "utf8");
+
+check("Recursos tiene tableros BI reales de catálogo y navegación horizontal por seis secciones", () => {
+  assert.match(home, /nubenta-resource-experience\.js/);
+  assert.match(home, /nubenta-resource-experience\.css/);
+  assert.ok(home.indexOf('src="./nubenta-resource-experience.js"') < home.indexOf("<script>"),
+    "El renderizador de Recursos debe cargarse antes del enrutador.");
+  assert.match(home, /if\(isResource\)\s*\{\s*document\.body\.classList\.add\('nubenta-resource-screen-mode'\)/);
+  assert.match(home, /window\.renderNubentaResourceExperience\(title\)/);
+  assert.match(home, /classList\.remove\('nubenta-home-screen-mode','nubenta-industry-screen-mode','nubenta-resource-screen-mode'\)/);
+  assert.match(home, /classList\.remove\('nubenta-industry-screen-mode','nubenta-resource-screen-mode'\)/);
+  for (const title of [
+    "Centro de ayuda", "Tutoriales de uso", "Capacitación",
+    "Guías contables y fiscales", "Actualidad empresarial", "Preguntas frecuentes"
+  ]) assert.ok(resourceExperience.includes('t:"' + title + '"'), "Falta el tablero de " + title + ".");
+  for (const count of ['n:"05"','n:"04"','n:"09"','n:"15"']) {
+    assert.ok(resourceExperience.includes(count), "Falta un total de contenido real: " + count);
+  }
+  for (const feature of [
+    "resource-bi-kpis", "resource-bi-donut", "resource-bi-bars", "resource-bi-topic-grid",
+    "resource-bi-process", "data-resource-prev", "data-resource-next", "data-resource-dot",
+    "pointerup", "CATÁLOGO DE CONTENIDOS", "CONTENIDO · NO MÉTRICAS DE USO",
+    "NO DÍAS", "PRÓXIMAMENTE"
+  ]) assert.ok(resourceExperience.includes(feature) || resourceExperienceCss.includes(feature),
+    "Falta la visualización o interacción " + feature + ".");
+  assert.match(resourceExperience, /aria-live="polite"/);
+  assert.match(resourceExperienceCss, /body\.nubenta-resource-screen-mode #mainContent\{height:calc\(100dvh/);
+  assert.match(resourceExperienceCss, /touch-action:pan-y/);
+  assert.match(resourceExperienceCss, /prefers-reduced-motion:reduce/);
+  assert.match(resourceExperienceCss, /@media\(max-width:680px\)/);
+  assert.doesNotThrow(() => new Function(resourceExperience), "El renderizador BI de Recursos debe tener JavaScript válido.");
+});
+
 check("Industrias presenta una experiencia horizontal de tres pantallas, tarjeta luminosa y gestos", () => {
   assert.match(home, /nubenta-industry-experience\.js/);
   assert.match(home, /nubenta-industry-experience\.css/);
