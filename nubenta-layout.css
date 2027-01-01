@@ -1384,3 +1384,35 @@ body:not(.light) .home-tool-link b{background:#174b5b;color:#a6e7e7}
  .home-tool-card:after{display:none}
  .home-tool-card:hover{transform:none}
 }
+
+
+/* NUBENTA SOLUCIONES — banner premium azul/cian, sin manchas verdes */
+.solution-hero{position:relative;isolation:isolate;align-items:center!important;gap:clamp(28px,4vw,58px)!important;padding:30px 0 46px!important;background:transparent!important}
+.solution-hero:before{content:none!important;display:none!important}
+.solution-hero-copy{position:relative;z-index:2;max-width:590px;padding:clamp(8px,1.5vw,18px) 0!important}
+.solution-hero .eyebrow,.solution-hero-copy .eyebrow{color:#1689b4!important;letter-spacing:2px!important;font-weight:900!important}
+.solution-hero h1{color:#123b54!important;text-wrap:balance;text-shadow:none!important}
+.solution-hero .lead{color:#526f80!important;max-width:560px!important;font-size:clamp(14px,1.2vw,16px)!important;line-height:1.8!important}
+.solution-promise{color:#637e8c!important}
+.solution-actions .btn-primary,.solution-actions .btn:not(.btn-outline){background:linear-gradient(110deg,#126b91,#168fb5 55%,#39c1d4)!important;box-shadow:0 10px 24px rgba(17,119,164,.22)!important;border:1px solid rgba(91,207,230,.38)!important}
+.solution-actions .btn-primary:hover,.solution-actions .btn:not(.btn-outline):hover{box-shadow:0 14px 30px rgba(17,119,164,.3),0 0 22px rgba(62,191,225,.16)!important}
+.solution-trust{color:#637d8b!important}
+.solution-photo-panel{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:clamp(350px,36vw,465px)!important;border:1px solid rgba(75,166,202,.5)!important;border-radius:22px!important;background:linear-gradient(145deg,#09283f,#0b3a58 58%,#102c48)!important;box-shadow:0 26px 65px rgba(7,38,61,.22),0 0 0 7px rgba(37,137,178,.045)!important}
+.solution-photo-panel:before{content:"";position:absolute;z-index:3;inset:0;padding:1.5px;border-radius:inherit;background:conic-gradient(from var(--solution-orbit-angle,0deg),transparent 0deg,transparent 235deg,#4bd9f4 276deg,#a7f1ff 294deg,#238dc4 315deg,transparent 345deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:solutionBannerOrbit 7s linear infinite}
+.solution-photo-panel:after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(115deg,rgba(5,24,42,.04),rgba(5,35,58,.04) 45%,rgba(7,29,48,.18));pointer-events:none}
+.solution-photo-panel img{z-index:0;filter:saturate(.94) contrast(1.04)!important}
+.solution-photo-shade{z-index:1!important;background:linear-gradient(180deg,rgba(5,24,42,.04) 0%,rgba(5,27,45,.08) 42%,rgba(5,24,42,.82) 100%)!important}
+.solution-photo-top,.solution-photo-copy,.solution-photo-panel figcaption{z-index:2!important}
+.solution-photo-top small,.solution-photo-eyebrow{color:#8feaff!important}
+.solution-photo-copy h2{color:#fff!important;text-shadow:0 3px 20px rgba(0,0,0,.24)}
+.solution-photo-copy p{color:#d8edf5!important}
+.solution-photo-panel figcaption{color:#c4dce8!important}
+@keyframes solutionBannerOrbit{to{--solution-orbit-angle:360deg}}
+@property --solution-orbit-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+body:not(.light) .solution-hero h1,body.dark-theme .solution-hero h1{color:#f1f8fb!important}
+body:not(.light) .solution-hero .lead,body.dark-theme .solution-hero .lead,body:not(.light) .solution-promise,body.dark-theme .solution-promise{color:#b7cbd6!important}
+body:not(.light) .solution-trust,body.dark-theme .solution-trust{color:#a9c2ce!important}
+body:not(.light) .solution-photo-panel,body.dark-theme .solution-photo-panel{border-color:rgba(81,184,220,.55)!important;box-shadow:0 26px 65px rgba(0,0,0,.34),0 0 0 7px rgba(37,137,178,.07)!important}
+@media(max-width:900px){.solution-hero{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:18px 0 36px!important}.solution-hero-copy{max-width:760px}.solution-photo-panel{width:100%;min-height:clamp(300px,58vw,420px)!important}}
+@media(max-width:600px){.solution-hero{gap:17px!important}.solution-hero h1{font-size:clamp(32px,9vw,43px)!important}.solution-photo-panel{min-height:290px!important;border-radius:17px!important}.solution-photo-copy{left:18px!important;right:18px!important;bottom:35px!important}}
+@media(prefers-reduced-motion:reduce){.solution-photo-panel:before{animation:none!important;display:none!important}}
