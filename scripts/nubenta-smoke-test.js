@@ -36,6 +36,31 @@ check("el isotipo NUBENTA del encabezado principal tiene el brillo animado de ma
   assert.ok(home.includes("prefers-reduced-motion:reduce"), "La animación debe respetar la preferencia de movimiento reducido.");
 });
 
+check("la portada no duplica secciones, identificadores ni soluciones destacadas", () => {
+  const mainMarkup = home.match(/<main id="mainContent"[^>]*>([\\s\\S]*?)<\\/main>/);
+  assert.ok(mainMarkup, "Debe existir un único contenedor principal.");
+  assert.match(mainMarkup[0], /home-loading/, "La portada debe iniciar con un único estado de carga, no con una copia antigua.");
+  assert.doesNotMatch(mainMarkup[1], /<section class="home-/, "El contenido completo se debe generar desde una sola función.");
+  const renderStart = home.indexOf("function renderHome()");
+  const renderEnd = home.indexOf("\\nfunction renderPage(", renderStart);
+  assert.ok(renderStart >= 0 && renderEnd > renderStart, "Debe existir un único renderizador de la portada.");
+  const renderer = home.slice(renderStart, renderEnd);
+  for (const id of ["para-quien", "soluciones-destacadas", "herramientas-especializadas", "excel-destacado", "como-funciona", "planes"]) {
+    const count = (renderer.match(new RegExp('id=["\\\\']' + id + '["\\\\']', "g")) || []).length;
+    assert.equal(count, 1, "La sección " + id + " debe aparecer una sola vez.");
+  }
+  const ids = [...home.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+  const repeatedIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  assert.deepEqual(repeatedIds, [], "No deben existir identificadores duplicados en la portada.");
+  const solutionsStart = renderer.indexOf("const solutions=[");
+  const toolsStart = renderer.indexOf("const tools=[", solutionsStart);
+  assert.ok(solutionsStart >= 0 && toolsStart > solutionsStart);
+  const solutionCatalog = renderer.slice(solutionsStart, toolsStart);
+  assert.equal((solutionCatalog.match(/\\{title:/g) || []).length, 6, "El catálogo general debe mostrar solo las seis áreas principales.");
+  assert.doesNotMatch(solutionCatalog, /NUBENTA Estudios|Excel Inteligente/, "Estudios y Excel tienen sus apartados específicos y no deben repetirse en el catálogo general.");
+  assert.ok(renderer.includes('href="./soluciones/excel-inteligente.html"'), "El destacado de Excel debe dirigir a su ficha individual.");
+});
+
 check("la portada enlaza las tarjetas y los públicos a páginas de solución reales", () => {
   assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La portada debe mostrar el eslogan oficial.");
   assert.ok(home.includes('href="./soluciones/\'+slug(x.title)+\'.html"'), "Las tarjetas de soluciones deben abrir su página propia.");
