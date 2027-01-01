@@ -221,6 +221,30 @@ check("los temas claro y oscuro se aplican de forma excluyente y coordinada en l
 });
 
 
+check("el menú desplegable de las páginas internas lleva a todos los apartados correctos", () => {
+  assert.ok(navigation.includes("function slugifyNubenta(value)"), "Debe generar rutas a partir del nombre real de cada sección.");
+  assert.ok(navigation.includes('"../index.html#"+slugifyNubenta(item[0])'), "Las secciones deben llevar al identificador completo del enrutador.");
+  const slugify = value => String(value).toLocaleLowerCase("es-AR").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  for (const [title, expected] of [
+    ["Centro de ayuda", "centro-de-ayuda"],
+    ["Tutoriales de uso", "tutoriales-de-uso"],
+    ["Capacitación", "capacitacion"],
+    ["Guías contables y fiscales", "guias-contables-y-fiscales"],
+    ["Actualidad empresarial", "actualidad-empresarial"],
+    ["Preguntas frecuentes", "preguntas-frecuentes"],
+    ["Manufactura e industria", "manufactura-e-industria"],
+    ["Por qué elegir NUBENTA", "por-que-elegir-nubenta"],
+    ["Empresas que eligen NUBENTA", "empresas-que-eligen-nubenta"]
+  ]) {
+    assert.equal(slugify(title), expected, "El menú debe apuntar al apartado real: " + title);
+  }
+  for (const stale of ["../index.html#centro-ayuda", "../index.html#tutoriales", "../index.html#guias", "../index.html#actualidad", "../index.html#preguntas", "../index.html#manufactura", "../index.html#por-que", "../index.html#empresas"]) {
+    assert.ok(!navigation.includes(stale), "No debe quedar una ruta antigua: " + stale);
+  }
+  assert.doesNotThrow(() => new Function(navigation), "El menú y sus rutas deben tener JavaScript válido.");
+});
+
 check("cada solución carga su recorrido visual y Excel mantiene una ficha individual", () => {
   assert.ok(home.includes('nubenta-product-tour.css'), "La portada debe cargar los estilos del recorrido visual.");
   assert.ok(home.includes('nubenta-product-tour.js'), "La portada debe cargar el módulo visual de Excel.");
