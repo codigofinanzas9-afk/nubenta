@@ -580,6 +580,42 @@ check("la vista distingue la bandeja real del modo de demostración", () => {
 });
 
 
+check("cada solución tiene una explicación propia, un recorrido y una vista visual", () => {
+  const solutionStart = home.indexOf("const solutionWorkByTitle={");
+  const solutionEnd = home.indexOf("\n };\n const solutionWork=groupKey==='soluciones'?solutionWorkByTitle[title]:null;", solutionStart);
+  assert.ok(solutionStart >= 0 && solutionEnd > solutionStart, "Debe existir el catálogo de recorridos por solución.");
+  const solutionCatalog = home.slice(solutionStart, solutionEnd);
+  for (const name of [
+    "ERP integral", "Finanzas y contabilidad", "Compras y proveedores", "Ventas y CRM",
+    "Inventarios y logística", "Producción", "Recursos Humanos", "Impuestos ARCA",
+    "Activos fijos y presupuestos", "NUBENTA Estudios", "NUBENTA IA", "Excel Inteligente",
+    "Google Drive", "Factura electrónica", "Comprobantes inteligentes", "Conciliación bancaria",
+    "Integraciones", "Ajuste por inflación", "Sueldos", "Gestor de tareas"
+  ]) {
+    assert.ok(solutionCatalog.includes("'" + name + "':{title:"), "Falta una explicación operativa para " + name + ".");
+  }
+  for (const name of [
+    "Factura electrónica", "Comprobantes inteligentes", "Conciliación bancaria",
+    "Integraciones", "Ajuste por inflación", "Sueldos", "Gestor de tareas"
+  ]) {
+    assert.ok(home.includes("'" + name + "':['"), "Falta el texto comercial de " + name + ".");
+    assert.ok(solutionCatalog.includes("'" + name + "':{title:"), "Falta el recorrido de " + name + ".");
+  }
+  assert.match(home, /const proof=solutionMarketing\?solutionMarketing\.proof:solutionWork\?solutionWork\.steps/);
+  assert.match(home, /const previewRows=solutionWork\?solutionWork\.steps/);
+  assert.match(home, /const sectionPreviewHtml=/);
+  assert.match(home, /class="section-preview-panel"/);
+  assert.match(home, /nubenta-section-story-visuals/);
+  assert.match(home, /Representación conceptual · No muestra datos operativos reales\./);
+  assert.match(home, /\(solutionPhoto&&!isHelp/);
+  assert.match(home, /solutionMarketing\?solutionMarketing\.visualTitle:headline/);
+  assert.match(home, /solutionMarketing\?solutionMarketing\.visualText:desc/);
+  const inlineScripts = [...home.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(match => !/\bsrc\s*=/.test(match[1])).map(match => match[2]).filter(source => source.trim());
+  assert.equal(inlineScripts.length, 1);
+  assert.doesNotThrow(() => new Function(inlineScripts[0]), "Todas las páginas deben poder renderizarse con JavaScript válido.");
+});
+
 check("los recursos tienen una navegación local clara, jerarquía coherente y contenidos separados", () => {
   assert.match(home, /const resourceNavigationHtml=\(\)=>/);
   assert.match(home, /class="resource-navigation-wrap"/);
