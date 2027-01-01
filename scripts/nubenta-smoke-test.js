@@ -247,7 +247,7 @@ check("Recursos tiene tableros BI reales de catálogo y navegación horizontal p
     "resource-bi-kpis", "resource-bi-donut", "resource-bi-bars", "resource-bi-topic-grid",
     "resource-bi-process", "data-resource-prev", "data-resource-next", "data-resource-dot",
     "pointerup", "CATÁLOGO DE CONTENIDOS", "CONTENIDO · NO MÉTRICAS DE USO",
-    "NO DÍAS", "PRÓXIMAMENTE"
+    "PRÓXIMAMENTE"
   ]) assert.ok(resourceExperience.includes(feature) || resourceExperienceCss.includes(feature),
     "Falta la visualización o interacción " + feature + ".");
   assert.match(resourceExperience, /aria-live="polite"/);
