@@ -62,7 +62,7 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
   assert.match(renderer, /Coincidencias sugeridas/);
   assert.match(renderer, /Relacioná las columnas/);
   assert.match(home, /home-sales-tabs/);
-  assert.match(home, /home-sales-slide\\[hidden\\]/);
+  assert.match(home, /home-sales-slide\[hidden\]/);
   assert.match(home, /home-sales-caption-controls/);
   assert.match(renderer, /Maqueta ilustrativa · Datos ficticios/, "La vista de producto debe identificarse como demostrativa.");
   assert.doesNotMatch(renderer, /home-pricing|home-tools|home-audience|home-how|home-faq/, "La portada no debe convertirse en una página de desplazamiento largo.");
