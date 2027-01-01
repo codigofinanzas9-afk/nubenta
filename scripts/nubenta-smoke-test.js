@@ -778,4 +778,19 @@ check("La identidad visual global y el selector comercial por nicho están integ
 
 });
 
+
+check("el menú de Soluciones presenta un mega menú por áreas con vista contextual y enlaces a cada solución", () => {
+  for (const token of [
+    "solutions-mega-layout", "solutions-mega-catalog", "solutions-mega-preview",
+    "data-solution-preview", "data-solutions-preview-title", "Gestión del negocio",
+    "Argentina y estudios", "Inteligencia y documentos", "Control y productividad",
+    "Ver solución completa", "copyByTitle[name]"
+  ]) assert.ok(home.includes(token), "Falta la experiencia de navegación " + token + ".");
+  const brandCss = fs.readFileSync(path.join(root, "nubenta-brand-system.css"), "utf8");
+  for (const token of [".solutions-mega-layout", ".solutions-mega-link:hover", ".solutions-mega-preview",
+    "@media(max-width:820px)", "prefers-reduced-motion:reduce"])
+    assert.ok(brandCss.includes(token), "Falta el estilo responsive del mega menú " + token + ".");
+  assert.match(home, /function buildMenus\(\)[\s\S]*?solutionGroups/);
+});
+
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
