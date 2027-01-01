@@ -26,10 +26,18 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const slug=location.pathname.split("/").pop().replace(/\.html$/,"");
 const d=D[slug];
 if(!d)return;
+function initSolutionWorkbench(){
 const main=document.querySelector("main");
+const tour=main&&main.querySelector(".nbt-tour");
 const hero=main&&main.querySelector(".hero,.nbf-hero");
-if(!main||!hero||main.querySelector(".solution-workbench"))return;
+if(!main||main.querySelector(".solution-workbench"))return;
+if(!tour&&!hero)return;
 document.querySelector(".sales-showcase")?.remove();
+if(tour){
+ document.documentElement.classList.remove("nbt-single-screen-mode");
+ document.body.classList.remove("nbt-single-screen-mode");
+ main.classList.remove("nbt-single-screen-main");
+}
 const section=document.createElement("section");
 section.className="solution-workbench";
 section.setAttribute("aria-labelledby","solutionWorkbenchTitle");
@@ -42,7 +50,7 @@ section.innerHTML=
   '<div class="solution-workbench-problem"><small>EL PROBLEMA QUE AYUDA A ORDENAR</small><p>'+esc(d.problem)+'</p></div>'+
   '<div class="solution-workbench-includes"><small>QUÉ VAS A ENCONTRAR</small><ul>'+d.include.map(x=>'<li><i>✓</i>'+esc(x)+'</li>').join("")+'</ul></div>'+
   '<div class="solution-workbench-audience"><span>IDEAL PARA</span><b>'+esc(d.audience)+'</b></div>'+
-  '<a class="solution-workbench-link" href="#'+esc(d.next)+'">Ver el recorrido detallado <i>↓</i></a>'+
+  '<a class="solution-workbench-link" href="#recorrido-visual">Ver demostración interactiva <i>↓</i></a>'+
  '</div>'+
  '<div class="solution-workbench-visual">'+
   '<div class="solution-workbench-window-head"><div><span class="solution-workbench-logo">N</span><b>NUBENTA</b><small>· '+esc(d.area)+'</small></div><span class="solution-workbench-demo">VISTA ILUSTRATIVA</span></div>'+
@@ -56,7 +64,7 @@ section.innerHTML=
   '<div class="solution-workbench-foot"><span>◈ EJEMPLO DE EXPERIENCIA</span><small>Los datos de la maqueta son ficticios.</small></div>'+
  '</div>'+
 '</div>';
-hero.insertAdjacentElement("afterend",section);
+if(tour)tour.insertAdjacentElement("beforebegin",section);else hero.insertAdjacentElement("afterend",section);
 const display=section.querySelector("[data-solution-display]");
 const tabs=[...section.querySelectorAll("[data-solution-tab]")];
 function render(index){
@@ -71,4 +79,6 @@ function render(index){
 }
 tabs.forEach((b)=>b.addEventListener("click",()=>render(Number(b.dataset.solutionTab))));
 render(0);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(initSolutionWorkbench,700),{once:true});else setTimeout(initSolutionWorkbench,700);
 })();
