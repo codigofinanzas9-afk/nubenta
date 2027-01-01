@@ -731,6 +731,8 @@ check("los recursos tienen una navegación local clara, jerarquía coherente y c
   assert.match(home, /tutorialJourneyHtml\(\)\+resourceVideoSectionHtml\(\)/, "Tutoriales debe mostrar primero la orientación y luego su biblioteca.");
   assert.match(home, /accountingGuidesSectionHtml\(\)/, "Guías contables debe tener su biblioteca propia.");
   assert.match(home, /faqSectionHtml\(\)/, "Preguntas frecuentes debe tener su propia sección.");
+  assert.match(home, /isDedicatedResource=isResource/, "Cada apartado de Recursos debe tener una composición propia, sin bloques genéricos repetidos.");
+  assert.match(home, /isActuality\?resourceNewsSectionHtml\(\):isTraining\?academyAudienceSectionHtml\(\)\+resourceVideoSectionHtml\(\)\+academyNextStepHtml\(\):isTutorial\?tutorialJourneyHtml\(\)\+resourceVideoSectionHtml\(\)\+tutorialsFooterLinksHtml\(\):isGuides\?accountingGuidesSectionHtml\(\):isFAQ\?faqSectionHtml\(\):isHelp\?helpCenterContentHtml\(\):\x27\x27/);
   assert.match(home, /nubenta-resource-navigation-system/, "La navegación debe tener estilos propios.");
   assert.match(home, /@media\(max-width:820px\)\{\.resource-navigation-wrap/, "La navegación debe adaptarse a dispositivos móviles.");
   const guideStart = home.indexOf("const sources=[");
