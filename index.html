@@ -2223,7 +2223,7 @@ const moduleCards=modules.map((x)=>{const photo=isERP?erpModulePhotos[x[1]]:null
  document.getElementById('mainContent').innerHTML=
  '<section class="shell content-page solution-page '+(isERP?'erp-detail':'')+'"><button class="back-home" id="backHome">← Volver al inicio</button>'+
  '<div class="breadcrumbs">NUBENTA / '+escapeHtml(group)+' / '+escapeHtml(title)+'</div>'+
- '<div class="solution-hero"><div class="solution-hero-copy"><div class="section-kicker">'+(isIndustry?'SOLUCIONES POR INDUSTRIA':isResource?'CENTRO DE RECURSOS':isAbout?'CONOCÉ NUBENTA':isERP?'GESTIÓN EMPRESARIAL INTEGRAL':escapeHtml(group.toUpperCase()))+'</div>'+
+ '<div class="solution-hero"><div class="solution-hero-copy"><div class="section-kicker">'+(isIndustry?'SOLUCIONES POR INDUSTRIA':isActuality?'RADAR EMPRESARIAL · ARGENTINA':isResource?'CENTRO DE RECURSOS':isAbout?'CONOCÉ NUBENTA':isERP?'GESTIÓN EMPRESARIAL INTEGRAL':escapeHtml(group.toUpperCase()))+'</div>'+
  '<h1>'+escapeHtml(headline)+'</h1><p class="lead">'+escapeHtml(desc)+'</p><p class="solution-promise">'+promise+'</p>'+
  '<div class="solution-actions"><a class="btn btn-primary" href="./app.html">'+(isResource?'Probar NUBENTA 15 días →':'Comenzar 15 días gratis →')+'</a><a class="btn btn-outline" href="#solution-modules">'+(isResource?'Explorar contenidos':'Conocer funcionalidades')+'</a></div>'+
  '<div class="solution-trust"><span>✓ Prueba gratuita de 15 días</span><span>✓ Sin tarjeta ni pago inicial</span><span>✓ Diseñada para empresas argentinas</span></div></div>'+
