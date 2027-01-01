@@ -1533,7 +1533,7 @@ body.light .academy-pathway-card{background:linear-gradient(145deg,#fff,#f1f7f9)
 .tutorials-page .solution-hero-copy{max-width:670px}.tutorials-page .solution-hero-copy>.section-kicker{color:#72d7ee!important;letter-spacing:1.7px!important;margin-bottom:10px!important}
 .tutorials-page .solution-hero h1{max-width:670px!important;margin:8px 0 12px!important;font-size:clamp(34px,4.15vw,49px)!important;line-height:1.08!important;letter-spacing:-1.25px!important}
 .tutorials-page .solution-hero .lead{max-width:650px!important;margin:0!important;color:var(--muted)!important;font-size:14px!important;line-height:1.75!important}
-.tutorials-page .solution-promise,.tutorials-page .solution-actions,.tutorials-page .solution-trust,.tutorials-page .solution-visual,.tutorials-page .solution-benefits,.tutorials-page .solution-modules,.tutorials-page .solution-workflow,.tutorials-page .solution-final-cta,.tutorials-page>.solution-note{display:none!important}
+.tutorials-page .solution-promise,.tutorials-page .solution-visual,.tutorials-page .solution-benefits,.tutorials-page .solution-modules,.tutorials-page .solution-workflow,.tutorials-page .solution-final-cta,.tutorials-page>.solution-note{display:none!important}
 .tutorials-hero-preview{position:relative;overflow:hidden;min-width:0;padding:16px;border:1px solid #28546f;border-radius:20px;background:radial-gradient(ellipse at 82% 8%,#167f9948,transparent 40%),linear-gradient(145deg,#0b2037,#102e49 60%,#0b4056);box-shadow:0 23px 55px #020b182b}
 .tutorials-preview-top,.tutorials-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tutorials-preview-top>span{display:flex;align-items:center;gap:8px;color:#d5edf4;font-size:9px;font-weight:900;letter-spacing:1px}
@@ -1666,6 +1666,124 @@ body.light .help-topic-card{background:linear-gradient(145deg,#fff,#f1f7f9);bord
 body.light .help-footer-link{background:#edf7f9}
 @media(max-width:820px){.help-center-page .solution-hero{grid-template-columns:1fr!important;gap:22px!important}.help-hero-panel{max-width:620px}.help-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.help-center-page .solution-hero{padding:22px 0!important}.help-hero-panel{padding:19px}.help-topic-heading{align-items:flex-start}.help-topic-grid{grid-template-columns:1fr}.help-topic-card{min-height:185px}.help-footer-link{align-items:flex-start;flex-direction:column}.help-topic-total{padding-left:12px}}
+</style>
+<style id="nubenta-tutorials-layout-premium">
+/* Editorial spacing and conversion hierarchy for Tutoriales de uso */
+.tutorials-page.content-page{padding-top:38px!important;padding-bottom:96px!important}
+.tutorials-page .back-home{margin-bottom:27px!important}
+.tutorials-page .breadcrumbs{margin-bottom:24px!important;letter-spacing:.25px}
+.tutorials-page .solution-hero{grid-template-columns:minmax(0,1.03fr) minmax(390px,.97fr)!important;gap:clamp(38px,5vw,68px)!important;align-items:center!important;min-height:380px!important;padding:38px 0 54px!important;margin:0!important}
+.tutorials-page .solution-hero-copy{max-width:660px!important}
+.tutorials-page .solution-hero-copy>.section-kicker{margin-bottom:17px!important;font-size:10px!important;letter-spacing:1.9px!important}
+.tutorials-page .solution-hero h1{max-width:640px!important;margin:0 0 19px!important;font-size:clamp(39px,4.65vw,56px)!important;line-height:1.04!important;letter-spacing:-1.8px!important}
+.tutorials-page .solution-hero .lead{max-width:610px!important;font-size:16px!important;line-height:1.82!important}
+.tutorials-page .solution-actions{display:flex!important;align-items:center!important;gap:13px!important;margin:29px 0 19px!important}
+.tutorials-page .solution-actions .btn{min-height:47px!important;padding:13px 19px!important;border-radius:11px!important;font-size:12px!important}
+.tutorials-page .solution-actions .btn-primary{box-shadow:0 12px 28px #137da533!important}
+.tutorials-page .solution-trust{display:flex!important;gap:10px 17px!important;margin-top:17px!important;color:var(--muted)!important;font-size:10px!important;line-height:1.5!important}
+.tutorials-page .solution-trust span{white-space:nowrap}
+.tutorials-hero-preview{min-height:310px!important;padding:23px!important;border-radius:22px!important;box-shadow:0 28px 65px #020b1833!important}
+.tutorials-preview-top{padding-bottom:4px}
+.tutorials-preview-window{margin-top:22px!important;padding:19px!important;grid-template-columns:48px 1fr!important;gap:17px!important;border-radius:15px!important}
+.tutorials-preview-sidebar{gap:16px!important}
+.tutorials-preview-title{padding:15px 0 12px!important}
+.tutorials-preview-title b{font-size:16px!important}
+.tutorials-preview-row{padding:11px 0!important;grid-template-columns:28px 1fr 18px!important}
+.tutorials-preview-row b{font-size:11px!important}
+.tutorials-preview-row small{font-size:9px!important}
+.tutorials-preview-foot{margin-top:16px!important}
+.tutorial-library{padding:62px 0 66px!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+.tutorial-library-heading{align-items:flex-end!important;gap:28px!important;margin-bottom:29px!important}
+.tutorial-library-heading>div{max-width:760px!important}
+.tutorial-library-heading .section-kicker{margin-bottom:9px!important}
+.tutorial-library-heading h2{max-width:720px!important;margin:0 0 12px!important;font-size:clamp(29px,3.35vw,39px)!important;line-height:1.12!important;letter-spacing:-1.05px!important}
+.tutorial-library-heading .solution-section-lead{max-width:720px!important;font-size:14px!important;line-height:1.8!important}
+.tutorial-library-count{padding:10px 14px!important;font-size:9px!important;letter-spacing:1.1px!important}
+.tutorial-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;align-items:stretch!important}
+.tutorial-guide-card{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:168px 1fr!important;min-height:365px!important;border-radius:18px!important;box-shadow:0 9px 26px #020b1810!important}
+.tutorial-guide-card:hover{box-shadow:0 20px 38px #020b1820!important}
+.tutorial-guide-art{min-height:168px!important;padding:17px 19px!important}
+.tutorial-guide-icon{width:66px!important;height:66px!important}
+.tutorial-guide-icon svg{width:36px!important;height:36px!important}
+.tutorial-guide-copy{padding:22px 24px 23px!important}
+.tutorial-guide-index{font-size:9px!important;letter-spacing:1.5px!important}
+.tutorial-guide-copy h3{margin:10px 0 9px!important;font-size:19px!important;line-height:1.3!important;letter-spacing:-.25px!important}
+.tutorial-guide-copy p{margin:0 0 18px!important;font-size:13px!important;line-height:1.75!important}
+.tutorial-guide-meta{padding-top:13px!important}
+.tutorial-guide-meta span,.tutorial-guide-meta b{font-size:8px!important;letter-spacing:.8px!important}
+.tutorial-guide-open{min-height:43px!important;margin-top:15px!important;padding:12px 14px!important;border-radius:10px!important;font-size:11px!important}
+.tutorial-guide-detail{margin-top:34px!important;padding:30px!important;border-radius:20px!important}
+.tutorial-player-head{gap:28px!important}
+.tutorial-player-head h3{margin:10px 0!important;font-size:30px!important}
+.tutorial-player-head p{font-size:13px!important;line-height:1.8!important}
+.tutorial-player-progress{margin:27px 0 22px!important}
+.tutorial-player-body{padding:27px!important;border-radius:16px!important}
+.tutorial-player-step{grid-template-columns:54px minmax(0,1fr)!important;gap:20px!important}
+.tutorial-player-step-number{width:50px!important;height:50px!important;font-size:15px!important}
+.tutorial-player-step h4{font-size:21px!important;margin-bottom:10px!important}
+.tutorial-player-step p{font-size:13px!important;line-height:1.8!important}
+.tutorial-player-checks{gap:11px!important;margin-top:21px!important}
+.tutorial-player-checks>div{font-size:12px!important}
+.tutorial-player-controls{margin-top:22px!important;gap:15px!important}
+.tutorial-player-controls>span{font-size:11px!important}
+.tutorial-player-prev,.tutorial-player-next,.tutorial-player-launch{min-height:43px!important;padding:11px 16px!important;font-size:11px!important}
+.tutorials-next-step{grid-template-columns:minmax(0,.95fr) minmax(390px,1.05fr)!important;gap:48px!important;padding:57px 0 20px!important}
+.tutorials-next-step h2{margin:10px 0 12px!important;font-size:clamp(25px,2.8vw,33px)!important;line-height:1.15!important}
+.tutorials-next-step p{font-size:13px!important;line-height:1.8!important}
+.tutorials-resource-links{gap:14px!important}
+.tutorials-resource-links a{min-height:90px!important;padding:17px!important;border-radius:14px!important}
+.tutorials-resource-links a>b{font-size:12px!important}
+.tutorials-resource-links a>small{font-size:10px!important}
+@media(max-width:980px){
+ .tutorials-page .solution-hero{grid-template-columns:1fr 1fr!important;gap:28px!important}
+ .tutorials-hero-preview{min-height:290px!important}
+ .tutorial-guide-grid{gap:17px!important}
+ .tutorial-guide-card{min-height:360px!important}
+ .tutorial-guide-copy{padding:19px!important}
+ .tutorials-next-step{grid-template-columns:1fr!important;gap:23px!important}
+ .tutorials-resource-links{max-width:700px}
+}
+@media(max-width:760px){
+ .tutorials-page.content-page{padding-top:27px!important;padding-bottom:60px!important}
+ .tutorials-page .solution-hero{grid-template-columns:1fr!important;gap:25px!important;min-height:0!important;padding:28px 0 36px!important}
+ .tutorials-page .solution-hero h1{font-size:clamp(35px,8vw,45px)!important}
+ .tutorials-page .solution-hero .lead{font-size:14px!important}
+ .tutorials-page .solution-actions{flex-wrap:wrap!important;margin:23px 0 14px!important}
+ .tutorials-page .solution-trust{gap:8px 13px!important}
+ .tutorials-hero-preview{width:100%;max-width:none!important;min-height:0!important;padding:18px!important}
+ .tutorial-library{padding:42px 0 47px!important}
+ .tutorial-library-heading{align-items:flex-start!important;flex-direction:column!important;gap:14px!important;margin-bottom:22px!important}
+ .tutorial-library-heading h2{font-size:29px!important}
+ .tutorial-library-heading .solution-section-lead{font-size:13px!important}
+ .tutorial-guide-grid{grid-template-columns:1fr!important;gap:17px!important}
+ .tutorial-guide-card{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)!important;grid-template-rows:1fr!important;min-height:0!important}
+ .tutorial-guide-art{min-height:220px!important}
+ .tutorial-guide-copy{padding:19px!important}
+ .tutorial-guide-copy h3{font-size:17px!important}
+ .tutorial-guide-copy p{font-size:12px!important}
+ .tutorial-guide-detail{margin-top:25px!important;padding:20px!important}
+ .tutorial-player-body{padding:20px!important}
+ .tutorial-player-head h3{font-size:24px!important}
+ .tutorials-next-step{padding:42px 0 10px!important;gap:20px!important}
+}
+@media(max-width:520px){
+ .tutorials-page .solution-actions .btn{width:100%!important}
+ .tutorials-page .solution-trust{display:grid!important;grid-template-columns:1fr!important;gap:7px!important}
+ .tutorials-preview-window{grid-template-columns:32px 1fr!important;padding:12px!important;gap:10px!important}
+ .tutorials-preview-title b{font-size:14px!important}
+ .tutorials-preview-row{padding:9px 0!important}
+ .tutorial-guide-card{grid-template-columns:1fr!important;grid-template-rows:145px 1fr!important}
+ .tutorial-guide-art{min-height:145px!important}
+ .tutorial-guide-copy{padding:19px!important}
+ .tutorial-player-step{grid-template-columns:36px minmax(0,1fr)!important;gap:12px!important}
+ .tutorial-player-step-number{width:36px!important;height:36px!important}
+ .tutorial-player-step h4{font-size:18px!important}
+ .tutorial-player-controls{flex-wrap:wrap!important}
+ .tutorial-player-controls>span{order:3!important;flex:1 1 100%!important}
+ .tutorial-player-prev,.tutorial-player-next,.tutorial-player-launch{flex:1!important}
+ .tutorials-resource-links{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){.tutorial-guide-card,.tutorial-guide-open,.tutorials-resource-links a{transition:none!important}.tutorial-guide-card:hover,.tutorial-guide-open:hover,.tutorials-resource-links a:hover{transform:none!important}}
 </style>
 </head>
 <body class="light nubenta-home-screen-mode">
@@ -2168,7 +2286,7 @@ function renderPage(title,group){
  };
  const resourceData={
  'Centro de ayuda':['Encontrá respuestas para seguir trabajando.','Elegí una ruta clara según tu consulta: cómo empezar, administrar tu cuenta, trabajar con Excel o ubicar información de tus módulos. La ayuda reúne accesos directos a los recursos disponibles de NUBENTA.',['Cuenta y acceso','Configuración inicial','Excel Inteligente y archivos','Módulos e información']],
- 'Tutoriales de uso':['Aprendé a usar NUBENTA, tarea por tarea.','Videos breves y demostraciones guiadas para entender dónde entrar, qué hacer y cómo revisar el resultado. Cada tutorial se enfoca en una acción concreta, sin mezclarla con cursos generales ni consultas de soporte.',['Conocer el espacio de trabajo','Configurar los datos iniciales','Importar y validar información','Consultar y exportar resultados']],
+ 'Tutoriales de uso':['Aprendé a usar NUBENTA con confianza, paso a paso.','Conocé el espacio de trabajo, prepará tus planillas y aprendé a importar o exportar información. Guías prácticas para avanzar a tu ritmo, con controles claros en cada paso.',['Conocer el espacio de trabajo','Preparar planillas de trabajo','Importar y validar información','Exportar resultados a Excel']],
  'Capacitación':['Formá a tu equipo para gestionar con más claridad.','NUBENTA Academy organiza el aprendizaje en recorridos para administración, estudios contables y responsables de gestión. Cada trayecto conecta tareas reales con los módulos de la plataforma, para que cada persona aprenda lo que necesita aplicar en su trabajo.',['Administración y operación diaria','Contabilidad y estudios profesionales','Dirección e indicadores de gestión','Buenas prácticas de uso']],
  'Guías contables y fiscales':['Información argentina, ordenada y respaldada por fuentes.','Consultá material de referencia sobre impuestos, registración y gestión contable. Cada guía debe identificar la fuente oficial, la jurisdicción, el período y la fecha de revisión para que puedas evaluar su aplicación antes de tomar decisiones.',['IVA, comprobantes y registración','Ingresos Brutos y Convenio Multilateral','Conciliación y criterios contables','Fuentes oficiales y vigencia']],
  'Actualidad empresarial':['Lo que cambia en Argentina. Explicado para tu negocio.','Un radar ejecutivo para PyMEs y estudios contables: novedades de ARCA, normativa laboral y contable e indicadores económicos. Cada nota separa publicación, vigencia, alcance y qué conviene revisar, con acceso directo a la fuente original.',['ARCA, impuestos y vencimientos','Cambios laborales y contables','Indicadores para entender el contexto','Impacto y próximos pasos']],
@@ -2478,7 +2596,7 @@ const moduleCards=modules.map((x)=>{const photo=isERP?erpModulePhotos[x[1]]:null
  '<div class="breadcrumbs">NUBENTA / '+escapeHtml(group)+' / '+escapeHtml(title)+'</div>'+
  '<div class="solution-hero"><div class="solution-hero-copy"><div class="section-kicker">'+(isIndustry?'SOLUCIONES POR INDUSTRIA':isActuality?'RADAR EMPRESARIAL · ARGENTINA':isTraining?'NUBENTA ACADEMY · FORMACIÓN APLICADA':isHelp?'CENTRO DE AYUDA · SOPORTE Y ORIENTACIÓN':isTutorial?'TUTORIALES PRÁCTICOS · NUBENTA':isResource?'CENTRO DE RECURSOS':isAbout?'CONOCÉ NUBENTA':isERP?'GESTIÓN EMPRESARIAL INTEGRAL':escapeHtml(group.toUpperCase()))+'</div>'+
  '<h1>'+escapeHtml(headline)+'</h1><p class="lead">'+escapeHtml(desc)+'</p><p class="solution-promise">'+promise+'</p>'+
- '<div class="solution-actions"><a class="btn btn-primary" href="./app.html">'+(isResource?'Probar NUBENTA 15 días →':'Comenzar 15 días gratis →')+'</a><a class="btn btn-outline" href="#solution-modules">'+(isResource?'Explorar contenidos':'Conocer funcionalidades')+'</a></div>'+
+ '<div class="solution-actions"><a class="btn btn-primary" href="./app.html">'+(isResource?'Probar NUBENTA 15 días →':'Comenzar 15 días gratis →')+'</a><a class="btn btn-outline" href="'+(isTutorial?'#tutorial-library':'#solution-modules')+'">'+(isTutorial?'Explorar las guías →':isResource?'Explorar contenidos':'Conocer funcionalidades')+'</a></div>'+
  '<div class="solution-trust"><span>✓ Prueba gratuita de 15 días</span><span>✓ Sin tarjeta ni pago inicial</span><span>✓ Diseñada para empresas argentinas</span></div></div>'+
  (solutionMarketing&&solutionPhoto&&!isHelp
  ? '<figure class="solution-photo-panel"><img src="'+solutionPhoto.image+'" alt="'+escapeHtml(solutionPhoto.alt)+'" loading="lazy"><div class="solution-photo-shade"></div><div class="solution-photo-top"><span>NUBENTA</span><small>'+escapeHtml(solutionMarketing.visualKicker)+'</small></div><div class="solution-photo-copy"><span class="solution-photo-eyebrow">GESTIÓN CON MÁS CLARIDAD</span><h2>'+escapeHtml(solutionMarketing.visualTitle)+'</h2><p>'+escapeHtml(solutionMarketing.visualText)+'</p></div><figcaption>Imagen ilustrativa · <a href="'+solutionPhoto.source+'" target="_blank" rel="noopener noreferrer">Unsplash</a></figcaption></figure>'
