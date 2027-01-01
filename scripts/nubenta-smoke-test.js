@@ -36,60 +36,47 @@ check("el isotipo NUBENTA del encabezado principal tiene el brillo animado de ma
   assert.ok(home.includes("prefers-reduced-motion:reduce"), "La animación debe respetar la preferencia de movimiento reducido.");
 });
 
-check("la portada no duplica secciones, identificadores ni soluciones destacadas", () => {
+check("la portada es una única pantalla comercial y no contiene secciones duplicadas", () => {
   const mainMarkup = home.match(/<main id="mainContent"[^>]*>([\s\S]*?)<\/main>/);
   assert.ok(mainMarkup, "Debe existir un único contenedor principal.");
-  assert.match(mainMarkup[0], /home-loading/, "La portada debe iniciar con un único estado de carga, no con una copia antigua.");
-  assert.doesNotMatch(mainMarkup[1], /<section class="home-/, "El contenido completo se debe generar desde una sola función.");
+  assert.match(mainMarkup[0], /home-loading/, "La portada debe tener un único estado inicial de carga.");
+  assert.doesNotMatch(mainMarkup[1], /<section class="home-/, "No debe quedar una copia antigua del contenido debajo del primer render.");
   const renderStart = home.indexOf("function renderHome()");
   const renderEnd = home.indexOf("\nfunction renderPage(", renderStart);
   assert.ok(renderStart >= 0 && renderEnd > renderStart, "Debe existir un único renderizador de la portada.");
   const renderer = home.slice(renderStart, renderEnd);
-  for (const id of ["para-quien", "soluciones-destacadas", "herramientas-especializadas", "excel-destacado", "como-funciona", "planes"]) {
-    const count = renderer.split('id="' + id + '"').length - 1;
-    assert.equal(count, 1, "La sección " + id + " debe aparecer una sola vez.");
-  }
+  assert.match(renderer, /home-sales-screen/, "La portada debe utilizar la nueva pantalla comercial.");
+  assert.match(renderer, /Tu empresa en orden/);
+  assert.match(renderer, /Todo conectado/);
+  assert.match(renderer, /Probar gratis 15 días/);
+  assert.match(renderer, /Conocer las soluciones/);
+  assert.match(renderer, /home-sales-window/, "Debe mostrar una vista del producto junto al mensaje comercial.");
+  assert.match(renderer, /Maqueta ilustrativa · Datos ficticios/, "La vista de producto debe identificarse como demostrativa.");
+  assert.doesNotMatch(renderer, /home-pricing|home-tools|home-audience|home-how|home-faq/, "La portada no debe convertirse en una página de desplazamiento largo.");
+  assert.match(home, /body\.nubenta-home-screen-mode \.footer\{display:none\}/, "La portada no debe sumar un pie de página fuera de pantalla.");
+  assert.match(renderer, /nubenta-home-screen-mode/, "El modo de portada debe activarse al entrar.");
+  assert.match(home, /classList\.remove\('nubenta-home-screen-mode'\)/, "El pie de página debe volver a mostrarse en páginas internas.");
   const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   const repeatedIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
-  assert.deepEqual(repeatedIds, [], "No deben existir identificadores duplicados en la portada.");
-  const solutionsStart = renderer.indexOf("const solutions=[");
-  const toolsStart = renderer.indexOf("const tools=[", solutionsStart);
-  assert.ok(solutionsStart >= 0 && toolsStart > solutionsStart);
-  const solutionCatalog = renderer.slice(solutionsStart, toolsStart);
-  assert.equal((solutionCatalog.match(/\{title:/g) || []).length, 6, "El catálogo general debe mostrar solo las seis áreas principales.");
-  assert.doesNotMatch(solutionCatalog, /NUBENTA Estudios|Excel Inteligente/, "Estudios y Excel tienen sus apartados específicos y no deben repetirse en el catálogo general.");
-  assert.ok(renderer.includes('href="./soluciones/excel-inteligente.html"'), "El destacado de Excel debe dirigir a su ficha individual.");
+  assert.deepEqual(repeatedIds, [], "No deben existir identificadores duplicados.");
 });
 
-check("la portada enlaza las tarjetas y los públicos a páginas de solución reales", () => {
-  assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La portada debe mostrar el eslogan oficial.");
-  assert.ok(home.includes('href="./soluciones/\'+slug(x.title)+\'.html"'), "Las tarjetas de soluciones deben abrir su página propia.");
-  assert.ok(home.includes('href="./soluciones/\'+x.target+\'.html"'), "Los accesos para cada público deben abrir su solución.");
-  assert.ok(home.includes('href="./soluciones/\'+(pathSlug||slug(title))+\'.html"'), "El menú de soluciones debe usar rutas relativas y permitir slugs personalizados.");
+check("las soluciones se descubren desde el menú y cada una conserva su página individual", () => {
+  assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La marca debe conservar su eslogan.");
+  assert.ok(home.includes("pathSlug||slug(title)"), "El menú debe resolver rutas normales y slugs personalizados.");
   for (const page of [
     "erp-integral.html", "finanzas-y-contabilidad.html", "compras-y-proveedores.html",
     "ventas-y-crm.html", "inventarios-y-logistica.html", "impuestos-arca.html",
-    "nubenta-estudios.html", "excel-inteligente.html"
+    "nubenta-estudios.html", "excel-inteligente.html", "factura-electronica.html",
+    "comprobantes-inteligentes.html", "conciliacion-bancaria.html", "integraciones.html",
+    "ajuste-por-inflacion.html", "sueldos-y-gestion-laboral.html", "gestor-de-tareas.html"
   ]) assert.ok(solutionPages.has(page), "Falta la página de solución " + page);
-  assert.doesNotMatch(home, /href="#\'+slug\(x\.title\)\+'"/, "No deben quedar anclas sin destino en las tarjetas.");
-});
-
-check("la portada presenta herramientas especializadas con fichas individuales", () => {
-  assert.ok(home.includes('id="herramientas-especializadas"'), "Debe existir el catálogo de herramientas.");
-  for (const slug of [
-    "factura-electronica", "comprobantes-inteligentes", "conciliacion-bancaria",
-    "integraciones", "ajuste-por-inflacion", "sueldos-y-gestion-laboral", "gestor-de-tareas"
-  ]) {
-    assert.ok(solutionPages.has(slug + ".html"), "Falta la ficha individual " + slug + ".");
-    assert.ok(home.includes("path:'" + slug + "'"), "La portada debe incluir la ruta de " + slug + " en su catálogo.");
-  }
-  assert.ok(home.includes("href=\"./soluciones/'+x.path+'.html\""), "Las tarjetas deben construir la ruta de la ficha desde su slug.");
-  assert.ok(home.includes("pathSlug||slug(title)"), "El menú debe soportar rutas personalizadas para Sueldos.");
-  for (const category of ["all", "finance", "documents", "team", "productivity"]) {
-    assert.ok(home.includes('data-tools-filter="' + category + '"'), "Falta el filtro " + category + ".");
-  }
-  assert.ok(home.includes("const toolCatalog=document.querySelector('.home-tools')"), "Los filtros deben actualizar el catálogo.");
-  assert.ok(home.includes("aria-pressed"), "Los filtros deben comunicar su selección.");
+  for (const name of [
+    "ERP integral", "Finanzas y contabilidad", "Compras y proveedores", "Ventas y CRM",
+    "Inventarios y logística", "Impuestos ARCA", "NUBENTA Estudios", "Excel Inteligente",
+    "Factura electrónica", "Conciliación bancaria", "Sueldos"
+  ]) assert.ok(home.includes(name), "El menú debe ofrecer acceso a " + name + ".");
+  assert.ok(home.includes("sueldos-y-gestion-laboral"), "Sueldos debe conservar su ruta personalizada.");
 });
 
 check("el registro solicita los datos del cliente, acepta términos y conserva la prueba de 15 días", () => {
@@ -151,18 +138,17 @@ check("la página de Sueldos diferencia capacidades previstas de funciones habil
   assert.match(source, /NO ES UNA LIQUIDACIÓN REAL/);
 });
 
-check("la portada presenta planes comerciales con selectores ARS/USD y mensual/anual", () => {
-  assert.ok(home.includes('id="planes"'), "La portada debe incluir la sección de planes.");
-  for (const plan of ["essential", "management", "integral"]) {
-    assert.ok(home.includes('data-plan="' + plan + '"'), "Falta la tarjeta del plan " + plan + ".");
-  }
-  for (const price of ["$29.900", "$59.900", "$99.900", "US$ 19", "US$ 39", "US$ 65"]) {
-    assert.ok(home.includes(price), "Falta el precio " + price + ".");
-  }
-  assert.ok(home.includes("home-currency-btn"), "Debe existir el selector de moneda.");
-  assert.ok(home.includes("home-cycle-btn"), "Debe existir el selector mensual/anual.");
-  assert.ok(home.includes("2 meses bonificados"), "Debe explicar el beneficio del pago anual.");
-  assert.ok(home.includes("15 días gratis"), "Debe comunicar la prueba gratuita.");
+check("la portada vende la prueba de 15 días en el primer pantallazo", () => {
+  const renderStart = home.indexOf("function renderHome()");
+  const renderEnd = home.indexOf("\nfunction renderPage(", renderStart);
+  const renderer = home.slice(renderStart, renderEnd);
+  assert.match(renderer, /Probar gratis 15 días/);
+  assert.match(renderer, /Sin tarjeta/);
+  assert.match(renderer, /Diseñada para Argentina/);
+  assert.match(renderer, /home-sales-primary/);
+  assert.match(renderer, /home-sales-secondary/);
+  assert.match(home, /min-height:calc\(100svh - 82px\)/, "La portada debe ajustarse al alto disponible de pantalla.");
+  assert.match(home, /@media\(max-width:560px\)/, "La pantalla debe adaptarse a teléfonos.");
 });
 
 check("las páginas de solución muestran guías completas con navegación fija y breadcrumb", () => {
