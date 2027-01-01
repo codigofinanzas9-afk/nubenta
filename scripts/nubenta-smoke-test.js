@@ -252,7 +252,7 @@ check("Recursos tiene tableros BI reales de catálogo y navegación horizontal p
   for (const feature of [
     "resource-bi-kpis", "resource-bi-donut", "resource-bi-bars", "resource-bi-topic-grid",
     "resource-bi-process", "data-resource-prev", "data-resource-next", "data-resource-dot",
-    "pointerup", "CATÁLOGO DE CONTENIDOS", "CONTENIDO · NO MÉTRICAS DE USO",
+    "pointerup", "CATÁLOGO DE CONTENIDOS", "QUÉ VAS A ENCONTRAR",
     "PRÓXIMAMENTE"
   ]) assert.ok(resourceExperience.includes(feature) || resourceExperienceCss.includes(feature),
     "Falta la visualización o interacción " + feature + ".");
@@ -835,8 +835,8 @@ check("cada solución tiene una ficha visual propia que explica tareas, alcance 
   assert.match(solutionCss, /\.solution-workbench-shell\{display:grid/);
   assert.match(solutionCss, /@media\(max-width:540px\)/);
   assert.doesNotThrow(() => new Function(solutionJs), "La experiencia de soluciones debe compilar.");
-  for (const path of ["factura-electronica.html","comprobantes-inteligentes.html","integraciones.html","ajuste-por-inflacion.html"]) {
-    const page = fs.readFileSync(path.join(root,"soluciones",path),"utf8");
+  for (const fileName of ["factura-electronica.html","comprobantes-inteligentes.html","integraciones.html","ajuste-por-inflacion.html"]) {
+    const page = fs.readFileSync(path.join(root,"soluciones",fileName),"utf8");
     assert.doesNotMatch(page, /Organizá este aspecto dentro del flujo de gestión de NUBENTA/);
     assert.doesNotMatch(page, /El objetivo es reducir tareas dispersas y que cada paso tenga un contexto fácil de consultar\./);
   }
