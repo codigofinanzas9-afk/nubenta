@@ -2466,6 +2466,7 @@ function renderHome(){
    </div>
   </section>
   <section class="home-trial-section" id="planes" aria-labelledby="homeTrialTitle">
+   <span id="prueba-gratis" aria-hidden="true"></span>
    <div class="shell home-trial-panel">
     <div><span class="home-section-kicker">PROBÁ NUBENTA</span><h2 id="homeTrialTitle">Conocé cómo puede ayudarte en tu trabajo.</h2><p>Tenés 15 días de prueba, sin tarjeta ni pago inicial. Explorá la plataforma y evaluá qué herramientas se adaptan a tu operación.</p><small>Las modalidades y valores vigentes se informan antes de contratar. La disponibilidad de cada función depende de su estado y configuración.</small></div>
     <a href="./app.html">Probar gratis 15 días <i>↗</i></a>
@@ -3153,7 +3154,7 @@ const sectionPreviewHtml='<aside class="section-preview-panel" aria-label="Vista
  document.getElementById('mainContent').setAttribute('aria-busy','false');
  document.getElementById('backHome').onclick=()=>{location.href='./index.html'};
 }
-function routeFromHash(){const key=decodeURIComponent(location.hash.slice(1));const homeAnchors=['','para-quien','soluciones-destacadas','como-funciona','planes'];if(homeAnchors.includes(key)){renderHome();return}const currentAnchor=key&&document.getElementById(key);if(currentAnchor&&currentAnchor.closest('#mainContent')){currentAnchor.scrollIntoView({behavior:'smooth',block:'start'});return}let found=null,group='NUBENTA';for(const [g,items] of Object.entries(menuData)){const item=items.find(x=>slug(x[0])===key);if(item){found=item[0];group={soluciones:'Soluciones',industrias:'Industrias',recursos:'Recursos',nosotros:'Nosotros'}[g];break}}if(found){renderPage(found,group);window.scrollTo({top:0,behavior:'smooth'})}else renderHome()}
+function routeFromHash(){const key=decodeURIComponent(location.hash.slice(1));const homeAnchors=['','para-quien','soluciones-destacadas','como-funciona','planes','prueba-gratis'];if(homeAnchors.includes(key)){renderHome();if(key){const target=document.getElementById(key);target?.scrollIntoView({behavior:'smooth',block:'start'});}return}const currentAnchor=key&&document.getElementById(key);if(currentAnchor&&currentAnchor.closest('#mainContent')){currentAnchor.scrollIntoView({behavior:'smooth',block:'start'});return}let found=null,group='NUBENTA';for(const [g,items] of Object.entries(menuData)){const item=items.find(x=>slug(x[0])===key);if(item){found=item[0];group={soluciones:'Soluciones',industrias:'Industrias',recursos:'Recursos',nosotros:'Nosotros'}[g];break}}if(found){renderPage(found,group);window.scrollTo({top:0,behavior:'smooth'})}else renderHome()}
 function closeMenus(){document.querySelectorAll('.nav-group').forEach(g=>{g.classList.remove('open');g.querySelector('.nav-trigger').setAttribute('aria-expanded','false')})}
 
 const landingThemeButton=document.getElementById('landingThemeBtn');
