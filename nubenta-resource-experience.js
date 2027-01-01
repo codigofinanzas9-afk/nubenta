@@ -19,16 +19,8 @@ const resourceVisuals={
 };
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function chart(d){
- const total=d.g.reduce((a,b)=>a+b[1],0);let pos=0;
- const gradient=d.g.map((g,n)=>{const st=pos;pos+=g[1]/total*100;return colors[n%5]+" "+st.toFixed(2)+"% "+pos.toFixed(2)+"%"}).join(",");
- const max=Math.max(...d.g.map(g=>g[1]));
- return {total,gradient,
- legend:d.g.map((g,n)=>'<li><i style="--legend-color:'+colors[n%5]+'"></i><span>'+esc(g[0])+'</span><b>'+g[1]+'</b></li>').join(""),
- bars:d.g.map((g,n)=>'<div class="resource-bi-bar-row"><span>'+esc(g[0])+'</span><div><i style="--bar-width:'+Math.max(9,g[1]/max*100)+'%;--bar-color:'+colors[n%5]+'"></i></div><b>'+g[1]+'</b></div>').join("")};
-}
 window.renderNubentaResourceExperience=function(title){
- const d=R.find(x=>x.t===title)||R[0],idx=R.indexOf(d),c=chart(d),v=resourceVisuals[d.t],main=document.getElementById("mainContent");
+ const d=R.find(x=>x.t===title)||R[0],idx=R.indexOf(d),v=resourceVisuals[d.t],main=document.getElementById("mainContent");
  if(!main)return;
  const resourceSlugs={"Centro de ayuda":"centro-de-ayuda","Tutoriales de uso":"tutoriales-de-uso","Capacitación":"capacitacion","Guías contables y fiscales":"guias-contables-y-fiscales","Actualidad empresarial":"actualidad-empresarial","Preguntas frecuentes":"preguntas-frecuentes"};
  const resourceIcons=["⌕","▤","✦","▥","◉","?"];
