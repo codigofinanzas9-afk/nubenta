@@ -1022,6 +1022,86 @@ body.light .solution-task-note{color:#5c7284}
 .home-loading p{margin:0;font-size:13px}
 .home-noscript{max-width:620px;line-height:1.7}.home-noscript a{color:#1489a7;font-weight:800;text-decoration:underline}
 </style>
+<style id="nubenta-home-one-screen">
+#mainContent{min-height:calc(100svh - 82px)}
+.home-sales-screen{position:relative;isolation:isolate;display:flex;align-items:center;min-height:calc(100svh - 82px);padding:clamp(24px,4vh,42px) 0 34px;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,rgba(63,183,196,.15),transparent 35%),linear-gradient(115deg,#f7fafb 0%,#edf5f7 58%,#e5f1f4 100%)}
+.home-sales-screen:before{content:"";position:absolute;z-index:-1;width:600px;height:600px;right:-250px;top:-260px;border-radius:50%;border:1px solid rgba(42,158,177,.12);box-shadow:0 0 0 48px rgba(42,158,177,.025),0 0 0 100px rgba(42,158,177,.018)}
+.home-sales-grid{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(480px,1.18fr);gap:clamp(26px,4vw,58px);align-items:center}
+.home-sales-copy{position:relative;z-index:2;max-width:535px}
+.home-sales-eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #c8e2e7;border-radius:999px;background:#ffffffa8;color:#1b788d;font-size:10px;font-weight:900;letter-spacing:1.25px}
+.home-sales-eyebrow span{width:7px;height:7px;border-radius:50%;background:#36c5a7;box-shadow:0 0 0 4px #36c5a71c}
+.home-sales-copy h1{margin:22px 0 17px;color:#123b50;font-size:clamp(43px,5vw,65px);line-height:1.035;letter-spacing:-2.6px;font-weight:850}
+.home-sales-copy h1 em{font-style:normal;color:#14849b}
+.home-sales-lead{max-width:510px;margin:0;color:#526e7d;font-size:16px;line-height:1.75}
+.home-sales-promise{margin:12px 0 0;color:#167a8c;font-size:13px;font-weight:800}
+.home-sales-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.home-sales-primary,.home-sales-secondary{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:49px;padding:0 19px;border-radius:11px;font-size:13px;font-weight:850;transition:transform .18s ease,box-shadow .18s ease}
+.home-sales-primary{background:linear-gradient(110deg,#107f92,#39b9c3);color:#fff;box-shadow:0 12px 25px rgba(19,129,148,.22)}
+.home-sales-secondary{border:1px solid #b8d0d9;background:#ffffff9c;color:#17495b}
+.home-sales-primary:hover,.home-sales-secondary:hover{transform:translateY(-2px)}
+.home-sales-primary span,.home-sales-secondary span{font-size:16px}
+.home-sales-proof{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;color:#607b87;font-size:10px;font-weight:650}
+.home-sales-proof b{color:#147b8f}
+.home-sales-proof i{width:4px;height:4px;border-radius:50%;background:#68a9b7}
+.home-sales-visual{position:relative;min-width:0;padding:14px 0 27px}
+.home-sales-glow{position:absolute;inset:2% -4% 4%;border-radius:30px;background:radial-gradient(ellipse at 50% 50%,rgba(42,169,185,.29),transparent 66%);filter:blur(22px)}
+.home-sales-window{position:relative;overflow:hidden;border:1px solid #31566b;border-radius:20px;background:#0c2439;color:#eaf5f7;box-shadow:0 32px 76px rgba(8,39,56,.24);transform:perspective(1400px) rotateY(-2deg)}
+.home-sales-window-head{height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 17px;border-bottom:1px solid #ffffff18;background:#102d43}
+.home-sales-window-brand{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.4px}
+.home-sales-logo{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:linear-gradient(135deg,#287bb8,#49c2cf);color:#fff;font-size:14px;font-weight:950}
+.home-sales-window-brand small{color:#82a6b3;font-size:8px;letter-spacing:.5px}
+.home-sales-demo{font-size:7px;font-weight:850;letter-spacing:1px;color:#9bb8c4}
+.home-sales-demo i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#4bc7a8}
+.home-sales-window-body{display:grid;grid-template-columns:104px minmax(0,1fr);min-height:330px}
+.home-sales-sidebar{display:flex;flex-direction:column;gap:7px;padding:19px 9px;background:#091d30;border-right:1px solid #ffffff15;color:#8ba9b7}
+.home-sales-sidebar>small{padding:0 7px 7px;color:#648899;font-size:7px;font-weight:850;letter-spacing:1px}
+.home-sales-sidebar>span{display:flex;align-items:center;gap:8px;padding:9px 7px;border-radius:7px;font-size:12px}
+.home-sales-sidebar>span.is-active{background:#16465b;color:#b5edf0}
+.home-sales-sidebar b{font-size:9px;font-weight:650}
+.home-sales-dashboard{min-width:0;padding:19px 17px 12px}
+.home-sales-dashboard-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-sales-dashboard-title>div{display:grid;gap:4px}
+.home-sales-dashboard-title small{color:#82a9b7;font-size:7px;font-weight:850;letter-spacing:1.2px}
+.home-sales-dashboard-title b{font-size:13px}
+.home-sales-dashboard-title>span{padding:5px 7px;border:1px solid #36576a;border-radius:5px;color:#8eafbc;font-size:7px}
+.home-sales-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.home-sales-kpis article{min-width:0;padding:11px 10px;border:1px solid #294a60;border-radius:9px;background:linear-gradient(145deg,#15374d,#10293e)}
+.home-sales-kpis small,.home-sales-kpis b,.home-sales-kpis em{display:block}
+.home-sales-kpis small{color:#9bb8c2;font-size:8px}
+.home-sales-kpis b{margin:6px 0 4px;color:#f0f8fa;font-size:clamp(14px,1.55vw,20px);white-space:nowrap}
+.home-sales-kpis em{color:#80d7c1;font-size:7px;font-style:normal}
+.home-sales-lower{display:grid;grid-template-columns:1.25fr .9fr;gap:9px;margin-top:10px}
+.home-sales-chart,.home-sales-review{min-width:0;padding:11px;border:1px solid #294a60;border-radius:9px;background:#102a3e}
+.home-sales-panel-title{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.home-sales-panel-title b{font-size:8px}
+.home-sales-panel-title small{color:#82a6b6;font-size:6px;letter-spacing:.6px}
+.home-sales-bars{height:92px;display:flex;align-items:end;gap:7px;padding:10px 3px 0;border-bottom:1px solid #355669}
+.home-sales-bars i{flex:1;min-width:4px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#75d9d1,#258ba4)}
+.home-sales-months{display:flex;justify-content:space-between;padding-top:6px;color:#809eac;font-size:6px}
+.home-sales-review>div:not(.home-sales-panel-title){display:flex;align-items:center;gap:8px;margin-top:12px}
+.home-sales-review>div>i{width:6px;height:6px;border-radius:50%;flex:none}
+.home-sales-review>div>i.amber{background:#efbd68}.home-sales-review>div>i.mint{background:#5bd3b0}.home-sales-review>div>i.blue{background:#69bde0}
+.home-sales-review>div>span{display:grid;gap:2px;min-width:0}
+.home-sales-review>div b{font-size:7px}.home-sales-review>div small{color:#91adba;font-size:6px}
+.home-sales-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;color:#8eafbc;font-size:7px}
+.home-sales-caption{position:relative;display:flex;align-items:center;justify-content:space-between;gap:9px;margin:12px 8px 0;padding:9px 12px;border:1px solid #d0e3e7;border-radius:9px;background:#ffffffdf;box-shadow:0 10px 25px rgba(23,83,101,.07);color:#4f7280;font-size:8px}
+.home-sales-caption b{color:#167d91;font-size:8px}
+body:not(.light) .home-sales-screen{background:radial-gradient(ellipse at 78% 46%,rgba(63,183,196,.15),transparent 35%),linear-gradient(115deg,#091a2b 0%,#102a3d 58%,#0b2033 100%)}
+body:not(.light) .home-sales-copy h1{color:#eff8fa}
+body:not(.light) .home-sales-copy h1 em{color:#69d5df}
+body:not(.light) .home-sales-lead{color:#b3cad2}
+body:not(.light) .home-sales-promise{color:#6ed7df}
+body:not(.light) .home-sales-eyebrow{background:#113449;border-color:#28596a;color:#8ee7ed}
+body:not(.light) .home-sales-proof{color:#a1bac5}
+body:not(.light) .home-sales-secondary{background:#102c41;border-color:#3a6275;color:#d6e8ed}
+body:not(.light) .home-sales-caption{background:#102d40;border-color:#31586a;color:#b1cbd3}
+body:not(.light) .home-sales-caption b{color:#72d6df}
+@media(max-width:1080px){.home-sales-grid{grid-template-columns:minmax(290px,.85fr) minmax(430px,1.15fr);gap:25px}.home-sales-copy h1{font-size:clamp(40px,4.5vw,55px)}}
+@media(max-width:860px){#mainContent{min-height:calc(100svh - 70px)}.home-sales-screen{min-height:calc(100svh - 70px);padding:26px 0}.home-sales-grid{grid-template-columns:1fr;gap:12px;max-width:690px}.home-sales-copy{max-width:100%}.home-sales-copy h1{font-size:clamp(36px,7vw,52px);margin:15px 0 11px}.home-sales-lead{font-size:14px;line-height:1.6}.home-sales-promise{margin-top:7px}.home-sales-actions{margin-top:17px}.home-sales-proof{margin-top:13px}.home-sales-visual{padding:4px 0 0}.home-sales-window-body{min-height:270px}}
+@media(max-width:560px){.home-sales-screen{padding:17px 0 22px}.home-sales-grid{gap:10px}.home-sales-eyebrow{font-size:8px;padding:7px 10px}.home-sales-copy h1{font-size:35px;letter-spacing:-1.5px;margin:13px 0 9px}.home-sales-lead{font-size:12px;line-height:1.5}.home-sales-promise{font-size:11px}.home-sales-actions{gap:8px;margin-top:14px}.home-sales-primary,.home-sales-secondary{min-height:41px;padding:0 12px;font-size:10px}.home-sales-proof{gap:8px;font-size:8px;margin-top:11px}.home-sales-window-head{height:42px;padding:0 10px}.home-sales-window-body{grid-template-columns:66px minmax(0,1fr);min-height:235px}.home-sales-sidebar{gap:5px;padding:12px 4px}.home-sales-sidebar>span{gap:5px;padding:7px 4px;font-size:9px}.home-sales-sidebar b{font-size:7px}.home-sales-sidebar>small{padding-left:4px;font-size:6px}.home-sales-dashboard{padding:12px 8px 9px}.home-sales-dashboard-title b{font-size:10px}.home-sales-dashboard-title>span{font-size:5px;padding:4px}.home-sales-kpis{gap:4px;margin-top:10px}.home-sales-kpis article{padding:8px 5px}.home-sales-kpis small{font-size:6px}.home-sales-kpis b{font-size:11px;margin:5px 0 3px}.home-sales-kpis em{font-size:5px}.home-sales-lower{grid-template-columns:1.2fr .9fr;gap:5px;margin-top:6px}.home-sales-chart,.home-sales-review{padding:7px}.home-sales-panel-title b{font-size:6px}.home-sales-panel-title small{font-size:5px}.home-sales-bars{height:56px;gap:4px}.home-sales-months{font-size:5px}.home-sales-review>div:not(.home-sales-panel-title){gap:5px;margin-top:9px}.home-sales-review>div b{font-size:5px}.home-sales-review>div small{font-size:5px}.home-sales-bottom{font-size:5px;margin-top:7px}.home-sales-caption{margin:7px 0 0;padding:7px 8px;font-size:6px}.home-sales-caption b{font-size:6px}}
+@media(max-width:360px){.home-sales-window-body{grid-template-columns:57px minmax(0,1fr)}.home-sales-sidebar b{font-size:6px}.home-sales-window-brand small{display:none}.home-sales-demo{font-size:6px}.home-sales-lower{grid-template-columns:1fr}.home-sales-review{display:none}}
+@media(prefers-reduced-motion:reduce){.home-sales-primary,.home-sales-secondary{transition:none}}
+</style>
 </head>
 <body class="light">
 <header class="header">
@@ -1276,132 +1356,71 @@ function aboutIcon(title){
 function card(title,desc,icon,image,imageAlt,source){return `<article class="card card-with-photo"><div class="card-photo"><img src="${escapeHtml(image||"")}" alt="${escapeHtml(imageAlt||title)}" loading="lazy"><div class="card-photo-shade"></div><span class="card-photo-category">${escapeHtml(title)}</span></div><div class="card-body"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="./soluciones/${slug(title)}.html" data-page="${slug(title)}">Conocer más →</a></div></article>`}
 function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon,pathSlug])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):group==='nosotros'?aboutIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':group==='nosotros'?'drop-icon about-drop-icon':'drop-icon';const content='<span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span>';return group==='soluciones'?'<a class="drop-item" role="menuitem" href="./soluciones/'+(pathSlug||slug(title))+'.html">'+content+'</a>':'<button class="drop-item" role="menuitem" data-page="'+slug(title)+'">'+content+'</button>'}).join('')})}
 function renderHome(){
- const audiences=[
-  {label:'PARA PYMES Y EMPRESAS',title:'Ordená la operación de tu negocio.',desc:'Conectá la información de compras, ventas, inventario y finanzas para trabajar con una visión más clara.',icon:'buildings',items:['Procesos y documentación organizados','Seguimiento de movimientos y saldos','Información para revisar la gestión'],target:'erp-integral'},
-  {label:'PARA ESTUDIOS CONTABLES',title:'Una cartera de clientes mejor organizada.',desc:'Centralizá el trabajo de cada empresa, ordená documentación y acompañá tareas administrativas y contables.',icon:'ledger',items:['Organización multiempresa','Seguimiento de documentación y tareas','Información separada por cliente'],target:'nubenta-estudios'}
- ];
- const solutions=[
-  {title:'ERP integral',desc:'Una visión conectada de las principales áreas y procesos de tu empresa.',icon:'workflow',tag:'GESTIÓN EMPRESARIAL'},
-  {title:'Finanzas y contabilidad',desc:'Registros, caja, bancos, conciliaciones e indicadores para entender tus números.',icon:'chart',tag:'FINANZAS'},
-  {title:'Compras y proveedores',desc:'Proveedores, solicitudes, órdenes, recepciones y cuentas por pagar.',icon:'cart',tag:'ABASTECIMIENTO'},
-  {title:'Ventas y CRM',desc:'Clientes, presupuestos, pedidos, entregas y seguimiento de cobranzas.',icon:'users',tag:'COMERCIAL'},
-  {title:'Inventarios y logística',desc:'Productos, depósitos, existencias y movimientos de mercadería.',icon:'boxes',tag:'OPERACIONES'},
-  {title:'Impuestos ARCA',desc:'Organización de información y controles fiscales para el contexto argentino.',icon:'receipt',tag:'ARGENTINA'},
- ];
- const tools=[
-  {title:'Factura electrónica',desc:'Prepará los datos de tus ventas y revisá comprobantes antes de emitir.',icon:'receipt',path:'factura-electronica',state:'ARCA · EN PREPARACIÓN',category:'finance'},
-  {title:'Comprobantes inteligentes',desc:'Ordená facturas y documentos con clasificación asistida y revisión.',icon:'sparkles',path:'comprobantes-inteligentes',state:'LECTURA IA · EN DESARROLLO',category:'documents'},
-  {title:'Conciliación bancaria',desc:'Leé extractos PDF o CSV, compará movimientos y revisá coincidencias sugeridas.',icon:'chart',path:'conciliacion-bancaria',state:'PDF · CONCILIACIÓN ASISTIDA',category:'finance'},
-  {title:'Integraciones',desc:'Conectá archivos y servicios externos con autorización y control.',icon:'cloud',path:'integraciones',state:'CONECTORES · POR ETAPAS',category:'productivity'},
-  {title:'Ajuste por inflación',desc:'Prepará información contable por período y fuente verificable.',icon:'chart',path:'ajuste-por-inflacion',state:'HERRAMIENTA · EN PREPARACIÓN',category:'finance'},
-  {title:'Sueldos',desc:'Organizá legajos y conocé la hoja de ruta de liquidación laboral.',icon:'users',path:'sueldos-y-gestion-laboral',state:'LIQUIDACIÓN · EN DESARROLLO',category:'team'},
-  {title:'Gestor de tareas',desc:'Visualizá pendientes, responsables y vencimientos del equipo.',icon:'calendar',path:'gestor-de-tareas',state:'TABLERO · EN PREPARACIÓN',category:'team'}
- ];
- const html=
- '<section class="home-hero"><div class="shell home-hero-grid">'+
-  '<div class="home-hero-copy"><div class="home-eyebrow"><span></span> GESTIÓN EMPRESARIAL · ARGENTINA</div>'+
-   '<h1>Todo lo que necesitás para <em>gestionar tu empresa.</em></h1>'+
-   '<p class="home-hero-lead">Administrá ventas, compras, finanzas, inventario, impuestos y equipo desde una plataforma pensada para empresas argentinas. Empezá por lo que necesitás y sumá herramientas a medida que tu negocio crece.</p>'+
-   '<div class="home-hero-actions"><a class="btn btn-primary" href="./app.html">Empezar prueba gratuita <span>→</span></a><a class="btn btn-outline home-secondary-cta" href="#soluciones-destacadas">Explorar soluciones</a></div>'+
-   '<div class="home-reassurance"><span><b>Diseñada para Argentina</b></span><i></i><span>Para pymes y estudios contables</span><i></i><span>Gestión en un mismo espacio</span></div>'+
-  '</div>'+
-  '<div class="home-product-stage"><div class="home-product-glow"></div><div class="home-product-window">'+
-   '<div class="home-product-top"><div class="home-product-brand"><span class="home-product-logo">N</span><b>NUBENTA</b></div><span class="home-product-status"><i></i> VISTA ILUSTRATIVA</span></div>'+
-   '<div class="home-product-layout"><aside class="home-product-sidebar"><span class="active">⌂ <small>Resumen</small></span><span>▤ <small>Finanzas</small></span><span>⇄ <small>Compras</small></span><span>↗ <small>Ventas</small></span><span>▦ <small>Inventario</small></span><span>▣ <small>Estudios</small></span></aside>'+
-    '<div class="home-product-main"><div class="home-product-heading"><div><small>PANEL DE GESTIÓN</small><b>Una mirada general</b></div><span>MES ACTUAL</span></div>'+
-     '<div class="home-metric-grid"><div><small>Ingresos</small><b>$ 8,4 M</b><em>Dato de ejemplo</em></div><div><small>Egresos</small><b>$ 5,1 M</b><em>Dato de ejemplo</em></div></div>'+
-     '<div class="home-chart-panel"><div><b>Actividad del negocio</b><small>REPRESENTACIÓN DE MUESTRA</small></div><div class="home-chart-bars"><i style="height:32%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:76%"></i><i style="height:67%"></i><i style="height:91%"></i></div><div class="home-chart-months"><span>ENE</span><span>MAR</span><span>MAY</span><span>JUL</span><span>AGO</span></div></div>'+
-    '</div></div></div><div class="home-product-caption"><span>Diseñada para acompañar el trabajo de todos los días.</span><b>Gestión conectada, información clara.</b></div></div>'+
- '</div></section>'+
- '<section class="home-proof-strip"><div class="shell home-proof-inner"><span>UNA PLATAFORMA PARA</span><b>PYMES</b><i></i><b>ESTUDIOS CONTABLES</b><i></i><b>EMPRESAS ARGENTINAS</b><i></i><b>GESTIÓN MULTIÁREA</b></div></section>'+
- '<section class="home-section home-audience" id="para-quien"><div class="shell"><div class="home-section-heading"><div class="home-kicker">UNA PLATAFORMA, DOS NECESIDADES</div><h2>La gestión cambia. NUBENTA se adapta al trabajo.</h2><p>Elegí el recorrido que mejor representa tu organización y conocé las herramientas que pueden acompañarla.</p></div>'+
-  '<div class="home-audience-grid">'+audiences.map(function(x){return '<article class="home-audience-card"><div class="home-audience-top"><span class="home-line-icon">'+solutionIcon(x.icon)+'</span><small>'+x.label+'</small></div><h3>'+x.title+'</h3><p>'+x.desc+'</p><ul>'+x.items.map(function(it){return '<li>'+it+'</li>'}).join('')+'</ul><a href="./soluciones/'+x.target+'.html" class="home-text-link">Conocer esta solución <span>→</span></a></article>'}).join('')+'</div></div></section>'+
- '<section class="home-section home-solutions" id="soluciones-destacadas"><div class="shell"><div class="home-section-heading home-heading-row"><div><div class="home-kicker">UN ECOSISTEMA DE HERRAMIENTAS</div><h2>Las áreas importantes de tu negocio, en un mismo lugar.</h2><p>Explorá las soluciones de NUBENTA. Cada módulo acompaña una parte del trabajo y se integra a una visión más amplia de la gestión.</p></div><a class="home-heading-link" href="#como-funciona">Cómo empezar <span>→</span></a></div>'+
-  '<div class="home-solutions-grid">'+solutions.map(function(x,n){return '<a class="home-solution-card" href="./soluciones/'+slug(x.title)+'.html"><div class="home-solution-card-top"><span class="home-line-icon">'+solutionIcon(x.icon)+'</span><small>'+x.tag+'</small></div><h3>'+x.title+'</h3><p>'+x.desc+'</p><span class="home-solution-link">Explorar módulo <b>↗</b></span></a>'}).join('')+'</div>'+
-  '<p class="home-availability-note">La disponibilidad de cada funcionalidad depende de su etapa de implementación, configuración y habilitación dentro de NUBENTA.</p></div></section>'+
- '<section class="home-section home-tools" id="herramientas-especializadas"><div class="shell"><div class="home-tools-heading"><div class="home-section-heading"><div class="home-kicker">HERRAMIENTAS PARA EL TRABAJO DIARIO</div><h2>Funciones concretas para resolver tareas reales.</h2><p>Entrá a cada herramienta, descubrí cómo ayuda a tu empresa y conocé qué está disponible o en preparación.</p></div><div class="home-tools-side"><span class="home-tools-orbit"><i></i><b>7</b></span><small>HERRAMIENTAS<br>ESPECIALIZADAS</small></div></div><div class="home-tools-toolbar"><div class="home-tools-filters" role="group" aria-label="Filtrar herramientas"><button type="button" class="home-tools-filter is-active" data-tools-filter="all" aria-pressed="true">Todas <span>7</span></button><button type="button" class="home-tools-filter" data-tools-filter="finance" aria-pressed="false">Finanzas <span>3</span></button><button type="button" class="home-tools-filter" data-tools-filter="documents" aria-pressed="false">Documentos <span>1</span></button><button type="button" class="home-tools-filter" data-tools-filter="team" aria-pressed="false">Personas y equipo <span>2</span></button><button type="button" class="home-tools-filter" data-tools-filter="productivity" aria-pressed="false">Conectividad <span>1</span></button></div><span class="home-tools-counter" aria-live="polite">Mostrando 7 herramientas</span></div><div class="home-tools-grid">'+tools.map(function(x,n){return '<a class="home-tool-card" data-category="'+x.category+'" style="--tool-index:'+n+'" href="./soluciones/'+x.path+'.html"><span class="home-tool-glow"></span><div class="home-tool-top"><span class="home-line-icon">'+solutionIcon(x.icon)+'</span><small>'+x.state+'</small></div><h3>'+x.title+'</h3><p>'+x.desc+'</p><span class="home-tool-link">Descubrir herramienta <b>→</b></span></a>'}).join('')+'</div></div></section>'+
- '<section class="home-excel-section" id="excel-destacado"><div class="shell home-excel-grid"><div class="home-excel-copy"><div class="home-kicker">EXCEL INTELIGENTE · ASISTENCIA IA</div><h2>Tus planillas tienen más para dar.</h2><p>En la experiencia prevista, la asistencia IA podrá sugerir cómo relacionar columnas, detectar datos incompletos y preparar la información. Vos mantenés el control y confirmás cada paso.</p>'+
-  '<div class="home-excel-points"><div><span>'+solutionIcon('spreadsheet')+'</span><p><b>Importá sin empezar de cero</b><small>Trabajá con Excel y CSV, y elegí el módulo de destino.</small></p></div><div><span>'+solutionIcon('sparkles')+'</span><p><b>Prepará con asistencia IA</b><small>Recibí propuestas de equivalencias y datos para revisar.</small></p></div><div><span>'+solutionIcon('shield')+'</span><p><b>Confirmá con seguridad</b><small>Revisá observaciones, posibles duplicados e historial antes de incorporar.</small></p></div></div>'+
-  '<a class="btn btn-primary" href="./soluciones/excel-inteligente.html">Ver la solución Excel Inteligente <span>→</span></a></div>'+
-  '<div class="home-excel-visual"><div class="home-excel-window"><div class="home-excel-window-head"><span class="home-excel-file">XLS</span><div><b>datos_de_mi_empresa.xlsx</b><small>Archivo de ejemplo</small></div><span class="home-file-check">✓</span></div><div class="home-excel-table"><div class="home-excel-table-row head"><span>Columna de origen</span><span>Campo relacionado</span><span>Estado</span></div><div class="home-excel-table-row"><span>Fecha</span><b>Fecha</b><i>✓</i></div><div class="home-excel-table-row"><span>Detalle</span><b>Descripción</b><i>✓</i></div><div class="home-excel-table-row"><span>Importe</span><b>Monto</b><i>✓</i></div><div class="home-excel-table-row"><span>Cuenta</span><b>Cuenta contable</b><i>✓</i></div></div><div class="home-excel-review"><span><b>Vista previa lista para revisar</b><small>La importación requiere tu confirmación.</small></span><strong>REVISIÓN</strong></div></div><div class="home-excel-ai-panel"><span class="home-excel-ai-icon">✦</span><div><small>NUBENTA IA · ASISTENCIA INTELIGENTE</small><b>Encontramos una posible coincidencia</b><p><strong>“Monto”</strong> → <strong>“Importe”</strong></p><em>7 columnas sugeridas · 1 requiere revisión</em></div><span class="home-excel-ai-state">PROPUESTA</span></div><div class="home-excel-footnote">Vista ilustrativa con datos ficticios. Las propuestas de IA se habilitarán al completar su integración y validación.</div></div></div></section>'+
- '<section class="home-section home-how" id="como-funciona"><div class="shell"><div class="home-section-heading"><div class="home-kicker">EMPEZAR SIN COMPLICACIONES</div><h2>Un recorrido claro para dar los primeros pasos.</h2><p>Configurá tu espacio, incorporá información y empezá por el proceso que más necesitás ordenar.</p></div><div class="home-steps">'+
-  '<article><img class="home-step-photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Equipo de trabajo colaborando en la planificación de una empresa" loading="lazy" draggable="false"><span class="home-step-number">01</span><div class="home-line-icon">'+solutionIcon('users')+'</div><h3>Creá tu espacio</h3><p>Registrá tu cuenta y prepará los datos iniciales de tu empresa o estudio.</p></article>'+
-  '<article><img class="home-step-photo" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85" alt="Documentación financiera y planillas para organizar información" loading="lazy" draggable="false"><span class="home-step-number">02</span><div class="home-line-icon">'+solutionIcon('file-spreadsheet')+'</div><h3>Incorporá información</h3><p>Importá una planilla, organizá los datos y revisá el resultado antes de confirmar.</p></article>'+
-  '<article><img class="home-step-photo" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85" alt="Panel de análisis de datos y resultados de gestión" loading="lazy" draggable="false"><span class="home-step-number">03</span><div class="home-line-icon">'+solutionIcon('chart')+'</div><h3>Gestioná y consultá</h3><p>Usá las herramientas habilitadas para dar seguimiento a tus procesos y revisar información.</p></article>'+
- '</div></div></section>'+
- '<section class="home-argentina"><div class="shell home-argentina-panel"><div><div class="home-kicker">DISEÑADA PARA LA REALIDAD ARGENTINA</div><h2>Gestión local, con criterio y contexto.</h2><p>Organizá tu empresa con referencias del sistema argentino. En materia fiscal, cada herramienta identifica su alcance, jurisdicción, período y fuente de consulta.</p></div><div class="home-local-tags"><span><i></i> ARCA</span><span><i></i> IVA</span><span><i></i> Ingresos Brutos</span><span><i></i> Convenio Multilateral</span><span><i></i> ARS y USD</span></div></div></section>'+
- '<section class="home-section home-pricing" id="planes"><div class="shell">'+
-  '<div class="home-pricing-heading"><div><div class="home-kicker">PLANES PARA CADA ETAPA</div><h2>Elegí cómo querés gestionar tu empresa.</h2><p>Empezá con lo que necesitás hoy. Sumá herramientas a medida que tu negocio crece.</p></div><div class="home-pricing-controls">'+
-   '<div class="home-price-control"><span>Moneda</span><div class="home-toggle-group" role="group" aria-label="Elegir moneda"><button type="button" class="home-currency-btn is-active" data-currency="ARS" aria-pressed="true">ARS <small>Pesos</small></button><button type="button" class="home-currency-btn" data-currency="USD" aria-pressed="false">USD <small>Dólares</small></button></div></div>'+
-   '<div class="home-price-control"><span>Facturación</span><div class="home-toggle-group home-cycle-toggle" role="group" aria-label="Elegir frecuencia de pago"><button type="button" class="home-cycle-btn is-active" data-cycle="monthly" aria-pressed="true">Mensual</button><button type="button" class="home-cycle-btn" data-cycle="annual" aria-pressed="false">Anual <small>2 meses bonificados</small></button></div></div>'+
-  '</div></div>'+
-  '<div class="home-pricing-trial"><span class="home-trial-highlight"><b>15 días gratis</b> para probar NUBENTA</span><span><b>Sin tarjeta</b> al registrarte</span><span><b>Sin pago inicial</b></span><span>Elegís tu plan al finalizar la prueba</span></div>'+
-  '<div class="home-pricing-grid">'+
-   '<article class="home-price-card" data-plan="essential"><div class="home-price-card-top"><span class="home-plan-kicker">PARA EMPEZAR</span></div><h3>Esencial</h3><p class="home-plan-description">Ordená las tareas clave y empezá a centralizar la información de tu empresa.</p><div class="home-price"><strong data-price>$49.900</strong><span data-period>por mes</span></div><div class="home-price-meta" data-price-meta>Facturación mensual.</div><ul><li>Ventas, compras y proveedores</li><li>Caja y finanzas del día a día</li><li>Panel inicial de gestión</li><li>Importación y exportación Excel/CSV</li></ul><a class="home-price-cta" href="./app.html">Probar 15 días gratis <span>→</span></a></article>'+
-   '<article class="home-price-card is-featured" data-plan="management"><div class="home-price-card-top"><span class="home-plan-kicker">PARA CRECER</span><span class="home-plan-badge">MÁS ELEGIDO</span></div><h3>Gestión</h3><p class="home-plan-description">Conectá las áreas principales y seguí el movimiento de tu negocio con más claridad.</p><div class="home-price"><strong data-price>$99.900</strong><span data-period>por mes</span></div><div class="home-price-meta" data-price-meta>Facturación mensual.</div><ul><li>Todo lo incluido en Esencial</li><li>Inventarios y movimientos</li><li>Presupuestos y control financiero</li><li>Indicadores y reportes de gestión</li><li>Más herramientas para el trabajo en equipo</li></ul><a class="home-price-cta" href="./app.html">Probar 15 días gratis <span>→</span></a></article>'+
-   '<article class="home-price-card" data-plan="integral"><div class="home-price-card-top"><span class="home-plan-kicker">GESTIÓN AMPLIA</span></div><h3>Integral</h3><p class="home-plan-description">Una propuesta amplia para empresas con varias áreas y estudios que administran clientes.</p><div class="home-price"><strong data-price>$169.900</strong><span data-period>por mes</span></div><div class="home-price-meta" data-price-meta>Facturación mensual.</div><ul><li>Todo lo incluido en Gestión</li><li>Gestión multiempresa para estudios</li><li>Herramientas de organización fiscal argentina</li><li>Análisis de gestión y NUBENTA IA</li><li>Acceso a módulos adicionales contratados</li></ul><a class="home-price-cta" href="./app.html">Probar 15 días gratis <span>→</span></a></article>'+
-  '</div>'+
-  '<div class="home-pricing-foot"><p><b>Transparencia ante todo.</b> Precios de lanzamiento propuestos, antes de impuestos. Los importes en USD son precios definidos en dólares, no una conversión automática de pesos. El alcance de cada plan, la disponibilidad de módulos y la moneda de facturación se confirman antes de contratar.</p><p>Las herramientas fiscales organizan información y referencias; no implican presentación automática ni conexión activa con ARCA.</p></div>'+
- '</div></section>'+
- '<section class="home-section home-faq"><div class="shell"><div class="home-section-heading"><div class="home-kicker">PREGUNTAS FRECUENTES</div><h2>Información clara antes de empezar.</h2><p>Conocé las condiciones generales y el alcance de la plataforma.</p></div><div class="home-faq-grid">'+
-  '<details><summary>¿Para quién está pensada NUBENTA?</summary><p>Para pymes y empresas que necesitan organizar su gestión, y para estudios contables que trabajan con información de varias empresas.</p></details>'+
-  '<details><summary>¿Puedo importar mis planillas?</summary><p>Excel Inteligente contempla archivos .xlsx, .xls y .csv, con selección de hoja, relación de columnas y revisión previa a la confirmación.</p></details>'+
-  '<details><summary>¿Qué pasa cuando termina la prueba?</summary><p>La propuesta comercial contempla conservar los datos y permitir consulta y exportación hasta activar una suscripción.</p></details>'+
-  '<details><summary>¿NUBENTA presenta impuestos directamente en ARCA?</summary><p>Las herramientas fiscales ayudan a organizar y consultar información. Una presentación o integración ante organismos solo debe considerarse disponible cuando esté efectivamente habilitada.</p></details>'+
- '</div></div></section>';
- 
-  const homeMain=document.getElementById('mainContent');homeMain.innerHTML=html;homeMain.setAttribute('aria-busy','false');
- const pricing=document.querySelector('.home-pricing');
- if(pricing){
-  let currency='ARS',cycle='monthly';
-  const priceBook={
-   essential:{ARS:{monthly:'$29.900',annual:'$24.917',total:'$299.000'},USD:{monthly:'US$ 19',annual:'US$ 15,83',total:'US$ 190'}},
-   management:{ARS:{monthly:'$59.900',annual:'$49.917',total:'$599.000'},USD:{monthly:'US$ 39',annual:'US$ 32,50',total:'US$ 390'}},
-   integral:{ARS:{monthly:'$99.900',annual:'$83.250',total:'$999.000'},USD:{monthly:'US$ 65',annual:'US$ 54,17',total:'US$ 650'}}
-  };
-  function updatePricing(){
-   pricing.querySelectorAll('.home-price-card').forEach(function(card){
-    const values=priceBook[card.dataset.plan][currency];
-    card.querySelector('[data-price]').textContent=values[cycle];
-    card.querySelector('[data-period]').textContent=cycle==='annual'?'por mes, con pago anual':'por mes';
-    card.querySelector('[data-price-meta]').textContent=cycle==='annual'?'Total anual: '+values.total+' · 2 meses bonificados':'Facturación mensual.';
-   });
-   pricing.querySelectorAll('.home-currency-btn').forEach(function(btn){
-    const active=btn.dataset.currency===currency;
-    btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active));
-   });
-   pricing.querySelectorAll('.home-cycle-btn').forEach(function(btn){
-    const active=btn.dataset.cycle===cycle;
-    btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active));
-   });
-  }
-  pricing.querySelectorAll('.home-currency-btn').forEach(function(btn){btn.addEventListener('click',function(){currency=btn.dataset.currency;updatePricing();});});
-  pricing.querySelectorAll('.home-cycle-btn').forEach(function(btn){btn.addEventListener('click',function(){cycle=btn.dataset.cycle;updatePricing();});});
-  updatePricing();
- }
- const toolCatalog=document.querySelector('.home-tools');
- if(toolCatalog){
-  const cards=Array.from(toolCatalog.querySelectorAll('.home-tool-card'));
-  const filters=Array.from(toolCatalog.querySelectorAll('[data-tools-filter]'));
-  const counter=toolCatalog.querySelector('.home-tools-counter');
-  filters.forEach(function(button){
-   button.addEventListener('click',function(){
-    const selected=button.dataset.toolsFilter;
-    let visible=0;
-    cards.forEach(function(card){
-     const show=selected==='all'||card.dataset.category===selected;
-     card.hidden=!show;
-     if(show)visible++;
-    });
-    filters.forEach(function(item){
-     const active=item===button;
-     item.classList.toggle('is-active',active);
-     item.setAttribute('aria-pressed',String(active));
-    });
-    if(counter)counter.textContent='Mostrando '+visible+' '+(visible===1?'herramienta':'herramientas');
-   });
-  });
- }
+ const main=document.getElementById('mainContent');
+ main.innerHTML=`
+  <section class="home-sales-screen">
+   <div class="shell home-sales-grid">
+    <div class="home-sales-copy">
+     <div class="home-sales-eyebrow"><span></span> GESTIÓN EMPRESARIAL · ARGENTINA</div>
+     <h1>Tu empresa en orden.<br><em>Todo conectado.</em></h1>
+     <p class="home-sales-lead">Ventas, compras, finanzas, inventario e impuestos en una sola plataforma, pensada para pymes y estudios contables argentinos.</p>
+     <p class="home-sales-promise">Menos tareas dispersas. Más claridad para decidir y crecer.</p>
+     <div class="home-sales-actions">
+      <a class="home-sales-primary" href="./app.html">Probar gratis 15 días <span>→</span></a>
+      <a class="home-sales-secondary" href="./soluciones/erp-integral.html">Conocer las soluciones <span>↗</span></a>
+     </div>
+     <div class="home-sales-proof">
+      <span><b>15 días</b> sin cargo</span><i></i>
+      <span>Sin tarjeta</span><i></i>
+      <span>Diseñada para Argentina</span>
+     </div>
+    </div>
+    <div class="home-sales-visual" aria-label="Vista ilustrativa del panel de gestión NUBENTA">
+     <div class="home-sales-glow"></div>
+     <div class="home-sales-window">
+      <div class="home-sales-window-head">
+       <div class="home-sales-window-brand"><span class="home-sales-logo">N</span><b>NUBENTA</b><small>· PANEL DE GESTIÓN</small></div>
+       <span class="home-sales-demo"><i></i> VISTA ILUSTRATIVA</span>
+      </div>
+      <div class="home-sales-window-body">
+       <aside class="home-sales-sidebar">
+        <small>MI EMPRESA</small>
+        <span class="is-active">⌂ <b>Resumen</b></span>
+        <span>↗ <b>Ventas</b></span>
+        <span>◫ <b>Finanzas</b></span>
+        <span>▤ <b>Compras</b></span>
+        <span>▦ <b>Inventario</b></span>
+        <span>⌁ <b>Impuestos</b></span>
+       </aside>
+       <div class="home-sales-dashboard">
+        <div class="home-sales-dashboard-title"><div><small>VISTA GENERAL</small><b>Tu negocio, de un vistazo</b></div><span>PERÍODO · EJEMPLO</span></div>
+        <div class="home-sales-kpis">
+         <article><small>Ingresos</small><b>$ 8,4 M</b><em>Datos ficticios</em></article>
+         <article><small>Egresos</small><b>$ 5,1 M</b><em>Datos ficticios</em></article>
+         <article><small>Resultado</small><b>$ 3,3 M</b><em>Datos ficticios</em></article>
+        </div>
+        <div class="home-sales-lower">
+         <div class="home-sales-chart">
+          <div class="home-sales-panel-title"><b>Movimiento del negocio</b><small>EVOLUCIÓN DE EJEMPLO</small></div>
+          <div class="home-sales-bars"><i style="height:34%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:62%"></i><i style="height:56%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:91%"></i></div>
+          <div class="home-sales-months"><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+         </div>
+         <div class="home-sales-review">
+          <div class="home-sales-panel-title"><b>Para revisar</b><small>DEMO</small></div>
+          <div><i class="amber"></i><span><b>Pagos próximos</b><small>3 para revisar</small></span></div>
+          <div><i class="mint"></i><span><b>Stock bajo</b><small>2 productos</small></span></div>
+          <div><i class="blue"></i><span><b>Cobranzas</b><small>Seguimiento</small></span></div>
+         </div>
+        </div>
+        <div class="home-sales-bottom"><span>✓ Áreas organizadas</span><span>◈ Información para decidir</span></div>
+       </div>
+      </div>
+     </div>
+     <div class="home-sales-caption"><span>Una sola mirada para entender tu negocio.</span><b>Maqueta ilustrativa · Datos ficticios</b></div>
+    </div>
+   </div>
+  </section>`;
+ main.setAttribute('aria-busy','false');
 }
 function renderPage(title,group){
  const info=copyByTitle[title]||[title+' para empresas argentinas.','Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.',['Procesos organizados','Información centralizada','Seguimiento y control','Reportes para decidir']];
