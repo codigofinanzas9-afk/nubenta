@@ -22,6 +22,22 @@
       tourJs.async=false;
       document.head.appendChild(tourJs);
     }
+    if (location.pathname.indexOf("/soluciones/") !== -1) {
+      if (!document.querySelector('link[data-nubenta-solution-css]')) {
+        const solutionCss=document.createElement('link');
+        solutionCss.rel='stylesheet';
+        solutionCss.href=new URL('nubenta-solution-experience.css?v=20270101-solution-catalog-1',document.currentScript.src).href;
+        solutionCss.dataset.nubentaSolutionCss='true';
+        document.head.appendChild(solutionCss);
+      }
+      if (!document.querySelector('script[data-nubenta-solution-js]')) {
+        const solutionJs=document.createElement('script');
+        solutionJs.src=new URL('nubenta-solution-experience.js?v=20270101-solution-catalog-1',document.currentScript.src).href;
+        solutionJs.dataset.nubentaSolutionJs='true';
+        solutionJs.async=false;
+        document.head.appendChild(solutionJs);
+      }
+    }
   } catch (_) {}
 })();
 
