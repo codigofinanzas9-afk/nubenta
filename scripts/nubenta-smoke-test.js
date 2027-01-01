@@ -357,7 +357,7 @@ check("cada solución carga su recorrido visual y Excel mantiene una ficha indiv
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20270101-solution-catalog-2"), name + " debe cargar la navegación compartida con temas coordinados.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20270101-solution-catalog-3"), name + " debe cargar la navegación compartida con temas coordinados.");
   }
 });
 
@@ -835,6 +835,12 @@ check("cada solución tiene una ficha visual propia que explica tareas, alcance 
   assert.match(solutionCss, /\.solution-workbench-shell\{display:grid/);
   assert.match(solutionCss, /@media\(max-width:540px\)/);
   assert.doesNotThrow(() => new Function(solutionJs), "La experiencia de soluciones debe compilar.");
+  assert.match(solutionJs, /function initSolutionWorkbench\(\)/, "El explicador debe inicializarse después del recorrido visual.");
+  assert.match(solutionJs, /main\.querySelector\("\.nbt-tour"\)/, "Debe reconocer el carrusel interactivo existente.");
+  assert.match(solutionJs, /nbt-single-screen-mode/, "Debe liberar el modo de una sola pantalla para mostrar el explicador y el recorrido.");
+  assert.match(solutionJs, /tour\.insertAdjacentElement\("beforebegin",section\)/, "El explicador debe aparecer antes de la demostración interactiva.");
+  assert.match(solutionJs, /href="#recorrido-visual"/, "El acceso debe llevar al carrusel de demostración.");
+
   for (const fileName of ["factura-electronica.html","comprobantes-inteligentes.html","integraciones.html","ajuste-por-inflacion.html"]) {
     const page = fs.readFileSync(path.join(root,"soluciones",fileName),"utf8");
     assert.doesNotMatch(page, /Organizá este aspecto dentro del flujo de gestión de NUBENTA/);
