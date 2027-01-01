@@ -1887,7 +1887,12 @@ body.light .guide-review-steps span,body.light .resource-conversion-cta p{color:
 .guides-hero-search>span{color:#79d8e9;font-size:20px}
 .guides-hero-search input{width:100%;height:40px;border:0;outline:0;background:transparent;color:#eff8ff;font:inherit;font-size:11px}
 .guides-hero-search input::placeholder{color:#829bb6}
-</style></head>
+</style><style id="nubenta-resource-pages-final-cleanup">
+.tutorials-page .solution-benefits,.tutorials-page .solution-modules,.tutorials-page .solution-workflow,.tutorials-page .solution-final-cta,.tutorials-page .solution-note,
+.accounting-guides-page .solution-benefits,.accounting-guides-page .solution-modules,.accounting-guides-page .solution-workflow,.accounting-guides-page .solution-final-cta,.accounting-guides-page .solution-note,
+.faq-page .solution-benefits,.faq-page .solution-modules,.faq-page .solution-workflow,.faq-page .solution-final-cta,.faq-page .solution-note{display:none!important}
+</style>
+</head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
   <div class="shell header-inner">
@@ -2584,9 +2589,9 @@ const academyAudienceSectionHtml=()=>{
    ['national','IVA','IVA Simple','Consultá el procedimiento oficial, la registración de operaciones y las pautas para determinar y presentar el impuesto.','ARCA · Micrositio IVA','https://www.arca.gob.ar/iva/iva-simple/','Consultar IVA Simple','iva simple portal iva declaración jurada registración retenciones percepciones'],
    ['national','FACTURACIÓN','Factura electrónica','Revisá sujetos alcanzados, comprobantes, puntos de venta, emisión, código QR y material de ayuda.','ARCA · Facturación electrónica','https://www.arca.gob.ar/fe/','Consultar facturación','factura electrónica comprobantes punto de venta qr monotributo'],
    ['national','AGENDA FISCAL','Vencimientos y obligaciones','Verificá fechas, medios de pago y acceso a la agenda general antes de organizar cada período.','ARCA · Agenda oficial','https://www.arca.gob.ar/vencimientos/','Ver vencimientos','vencimientos calendario fecha obligaciones pago cuit agenda'],
-   ['iibb','CONVENIO MULTILATERAL','COMARB · Convenio y SIFERE','Consultá el organismo de aplicación del Convenio Multilateral y el sistema de presentación, pagos y consultas.','Comisión Arbitral · COMARB','https://www.ca.gob.ar/sistemas/sifere','Consultar SIFERE','comarb convenio multilateral ingresos brutos jurisdicciones sifere cm03 cm05'],
+   ['iibb','CONVENIO MULTILATERAL','COMARB · Convenio y SIFERE','Consultá el organismo de aplicación del Convenio Multilateral y el sistema de presentación, pagos y consultas.','Comisión Arbitral · COMARB','https://www.ca.gob.ar/index.php/sistemas/sifere','Consultar SIFERE','comarb convenio multilateral ingresos brutos jurisdicciones sifere cm03 cm05'],
    ['provincial','CÓRDOBA','Rentas Córdoba','Accedé al portal provincial para consultar trámites, servicios, normativa y obligaciones locales.','Dirección General de Rentas de Córdoba','https://www.rentascordoba.gob.ar/','Visitar Rentas Córdoba','cordoba rentas ingresos brutos provincia tributos local'],
-   ['provincial','CIUDAD AUTÓNOMA DE BUENOS AIRES','AGIP · Tributos locales','Consultá Ingresos Brutos, vencimientos, normativa, autogestión y servicios de la Ciudad.','Administración Gubernamental de Ingresos Públicos','https://www.agip.gob.ar/','Visitar AGIP','agip caba ciudad buenos aires ingresos brutos local impuestos'],
+   ['provincial','CIUDAD AUTÓNOMA DE BUENOS AIRES','AGIP · Tributos locales','Consultá Ingresos Brutos, vencimientos, normativa, autogestión y servicios de la Ciudad.','Administración Gubernamental de Ingresos Públicos','https://www.agip.gob.ar/impuestos/ingresos-brutos','Visitar AGIP','agip caba ciudad buenos aires ingresos brutos local impuestos'],
    ['accounting','NORMAS PROFESIONALES','Normas contables · Consejo Profesional','Revisá el compendio de resoluciones técnicas y referencias para la preparación de información contable.','Consejo Profesional de Ciencias Económicas','https://www.consejo.org.ar/herramientas-profesionales/normas-profesionales/actuacion-profesional-del-contador-publico/contabilidad','Consultar normas','contabilidad resoluciones técnicas rt normas profesionales estados contables consejo'],
    ['accounting','AJUSTE POR INFLACIÓN','FACPCE · Índices y materiales','Accedé a índices y documentos de referencia para el análisis de ajuste por inflación y remedición.','Federación Argentina de Consejos Profesionales de Ciencias Económicas','https://www.facpce.org.ar/ajustes/','Ver recursos FACPCE','facpce ajuste inflación remedición índices rt6 nic29 contabilidad']
   ];
@@ -2599,7 +2604,7 @@ const academyAudienceSectionHtml=()=>{
   const faqs=[
    ['trial','PRUEBA Y CUENTA','¿Cuánto dura la prueba gratuita?','La prueba de NUBENTA dura 15 días. Podés comenzar sin ingresar una tarjeta, sin pago inicial y sin cobros automáticos.'],
    ['trial','PRUEBA Y CUENTA','¿Qué puedo probar durante esos 15 días?','La versión de prueba está pensada para que explores las áreas de gestión, las herramientas de análisis y los módulos disponibles antes de decidir si se adapta a tu empresa o estudio.'],
-   ['trial','PRUEBA Y CUENTA','¿Qué datos necesito para crear mi cuenta?','El formulario de alta solicita tus datos de identificación, el nombre de la empresa, un correo electrónico y una contraseña. La alternativa de acceso con Google requiere que se complete su activación antes de considerarla disponible.'],
+   ['trial','PRUEBA Y CUENTA','¿Qué datos necesito para crear mi cuenta?','El formulario solicita tus datos de identificación, el nombre de la empresa, un correo electrónico y una contraseña. También existe la opción “Continuar con Google”; su funcionamiento depende de que el proveedor Google esté habilitado en la configuración del entorno.'],
    ['trial','PRUEBA Y CUENTA','¿Se realiza un cobro automático al terminar la prueba?','No. La prueba no inicia cobros automáticos. Antes de contratar tenés que elegir un plan y confirmar el pago en el proveedor habilitado.'],
    ['plans','PLANES Y PAGOS','¿Qué pasa cuando terminan los 15 días?','Vas a poder evaluar las opciones de suscripción antes de contratar. En el modo de prueba finalizada, NUBENTA contempla acceso de consulta y exportación; para volver a crear o modificar operaciones será necesario activar un plan.'],
    ['plans','PLANES Y PAGOS','¿Hay planes mensuales y anuales?','La propuesta de planes contempla modalidades mensual y anual. Las condiciones, el alcance y el precio aplicable deben mostrarse antes de confirmar una contratación.'],
