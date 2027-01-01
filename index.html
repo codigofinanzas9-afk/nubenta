@@ -1024,6 +1024,7 @@ body.light .solution-task-note{color:#5c7284}
 </style>
 <style id="nubenta-home-one-screen">
 #mainContent{min-height:calc(100svh - 82px)}
+body.nubenta-home-screen-mode .footer{display:none}
 .home-sales-screen{position:relative;isolation:isolate;display:flex;align-items:center;min-height:calc(100svh - 82px);padding:clamp(24px,4vh,42px) 0 34px;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,rgba(63,183,196,.15),transparent 35%),linear-gradient(115deg,#f7fafb 0%,#edf5f7 58%,#e5f1f4 100%)}
 .home-sales-screen:before{content:"";position:absolute;z-index:-1;width:600px;height:600px;right:-250px;top:-260px;border-radius:50%;border:1px solid rgba(42,158,177,.12);box-shadow:0 0 0 48px rgba(42,158,177,.025),0 0 0 100px rgba(42,158,177,.018)}
 .home-sales-grid{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(480px,1.18fr);gap:clamp(26px,4vw,58px);align-items:center}
@@ -1356,6 +1357,7 @@ function aboutIcon(title){
 function card(title,desc,icon,image,imageAlt,source){return `<article class="card card-with-photo"><div class="card-photo"><img src="${escapeHtml(image||"")}" alt="${escapeHtml(imageAlt||title)}" loading="lazy"><div class="card-photo-shade"></div><span class="card-photo-category">${escapeHtml(title)}</span></div><div class="card-body"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="./soluciones/${slug(title)}.html" data-page="${slug(title)}">Conocer más →</a></div></article>`}
 function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon,pathSlug])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):group==='nosotros'?aboutIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':group==='nosotros'?'drop-icon about-drop-icon':'drop-icon';const content='<span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span>';return group==='soluciones'?'<a class="drop-item" role="menuitem" href="./soluciones/'+(pathSlug||slug(title))+'.html">'+content+'</a>':'<button class="drop-item" role="menuitem" data-page="'+slug(title)+'">'+content+'</button>'}).join('')})}
 function renderHome(){
+ document.body.classList.add('nubenta-home-screen-mode');
  const main=document.getElementById('mainContent');
  main.innerHTML=`
   <section class="home-sales-screen">
@@ -1423,6 +1425,7 @@ function renderHome(){
  main.setAttribute('aria-busy','false');
 }
 function renderPage(title,group){
+  document.body.classList.remove('nubenta-home-screen-mode');
  const info=copyByTitle[title]||[title+' para empresas argentinas.','Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.',['Procesos organizados','Información centralizada','Seguimiento y control','Reportes para decidir']];
  const groupKey=group.toLowerCase(),isERP=title==='ERP integral',isIndustry=groupKey==='industrias',isResource=groupKey==='recursos',isAbout=groupKey==='nosotros';
  const solutionPhotoByTitle={
