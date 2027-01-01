@@ -1826,3 +1826,10 @@ main.wrap:has(> .crumb + .eyebrow + h1 + .lead + .notice + .dash)>.dash .metrics
   main.wrap:has(> .crumb + .hero + .notice + .demo)>.demo:before,
   main.wrap:has(> .crumb + .hero + .notice + .demo)>.demo:after{animation:none!important;display:none!important}
 }
+
+
+/* Los avisos de alcance ubicados más abajo no deben ocupar la columna del hero. */
+main.wrap:has(> .crumb + .hero + .notice + .demo)>.notice:not(:nth-child(3)){
+  grid-column:1/-1!important;grid-row:auto!important;max-width:none!important;
+  margin:22px 0!important;
+}
