@@ -579,4 +579,41 @@ check("la vista distingue la bandeja real del modo de demostración", () => {
   assert.match(app, /Pendiente de integración y pruebas/);
 });
 
+
+check("los recursos tienen una navegación local clara, jerarquía coherente y contenidos separados", () => {
+  assert.match(home, /const resourceNavigationHtml=\(\)=>/);
+  assert.match(home, /class="resource-navigation-wrap"/);
+  assert.match(home, /class="resource-navigation-tabs" aria-label="Navegación entre recursos"/);
+  assert.match(home, /aria-current="page"/);
+  for (const entry of [
+    ["Centro de ayuda", "centro-de-ayuda"],
+    ["Tutoriales de uso", "tutoriales-de-uso"],
+    ["Capacitación", "capacitacion"],
+    ["Guías contables y fiscales", "guias-contables-y-fiscales"],
+    ["Actualidad empresarial", "actualidad-empresarial"],
+    ["Preguntas frecuentes", "preguntas-frecuentes"]
+  ]) {
+    assert.ok(home.includes(entry[0]), "Debe aparecer " + entry[0] + " en el sistema de recursos.");
+    assert.ok(home.includes('href="#' + entry[1] + '"') || home.includes("slug(label)"), "Debe existir una ruta clara para " + entry[0] + ".");
+  }
+  assert.match(home, /window\.scrollTo\(\{top:0,behavior:'smooth'\}\)/, "Al cambiar de recurso, la página debe comenzar desde arriba.");
+  assert.match(home, /tutorialJourneyHtml\(\)\+resourceVideoSectionHtml\(\)/, "Tutoriales debe mostrar primero la orientación y luego su biblioteca.");
+  assert.match(home, /accountingGuidesSectionHtml\(\)/, "Guías contables debe tener su biblioteca propia.");
+  assert.match(home, /faqSectionHtml\(\)/, "Preguntas frecuentes debe tener su propia sección.");
+  assert.match(home, /nubenta-resource-navigation-system/, "La navegación debe tener estilos propios.");
+  assert.match(home, /@media\(max-width:820px\)\{\.resource-navigation-wrap/, "La navegación debe adaptarse a dispositivos móviles.");
+  const guideStart = home.indexOf("const sources=[");
+  const guideEnd = home.indexOf("const cards=sources.map", guideStart);
+  assert.ok(guideStart >= 0 && guideEnd > guideStart);
+  assert.equal((home.slice(guideStart, guideEnd).match(/\['(?:national|iibb|provincial|accounting)'/g) || []).length, 9, "La biblioteca fiscal debe contener nueve fuentes.");
+  const faqStart = home.indexOf("const faqs=[");
+  const faqEnd = home.indexOf("const categories=", faqStart);
+  assert.ok(faqStart >= 0 && faqEnd > faqStart);
+  assert.equal((home.slice(faqStart, faqEnd).match(/\['(?:trial|plans|data|tax)'/g) || []).length, 15, "La ayuda debe contener quince respuestas organizadas.");
+  assert.match(home, /n===0\?'open ':' '/, "La primera respuesta debe estar abierta como punto de partida.");
+  const inlineScripts = [...home.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\bsrc\s*=/.test(match[1]));
+  assert.equal(inlineScripts.length, 1, "Debe existir un único bloque de JavaScript principal.");
+  assert.doesNotThrow(() => new Function(inlineScripts[0][2]), "El renderizador de recursos debe ser JavaScript válido.");
+});
+
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
