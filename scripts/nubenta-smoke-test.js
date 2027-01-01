@@ -221,6 +221,39 @@ check("los temas claro y oscuro se aplican de forma excluyente y coordinada en l
 });
 
 
+const industryExperience = fs.readFileSync(path.join(root, "nubenta-industry-experience.js"), "utf8");
+const industryExperienceCss = fs.readFileSync(path.join(root, "nubenta-industry-experience.css"), "utf8");
+
+check("Industrias presenta una experiencia horizontal de tres pantallas, tarjeta luminosa y gestos", () => {
+  assert.match(home, /nubenta-industry-experience\.js/);
+  assert.match(home, /nubenta-industry-experience\.css/);
+  assert.ok(home.indexOf('src="./nubenta-industry-experience.js"') < home.indexOf("<script>"),
+    "El renderizador de industrias debe estar cargado antes del enrutador principal.");
+  assert.match(home, /if\(isIndustry\)\s*\{\s*document\.body\.classList\.add\('nubenta-industry-screen-mode'\)/);
+  assert.match(home, /window\.renderNubentaIndustryExperience\(/);
+  assert.match(home, /classList\.remove\('nubenta-home-screen-mode','nubenta-industry-screen-mode'\)/);
+  assert.match(home, /classList\.remove\('nubenta-industry-screen-mode'\)/);
+  for (const industry of [
+    "Comercio minorista", "Manufactura e industria", "Agroindustria",
+    "Construcción y proyectos", "Distribuidores y mayoristas",
+    "Droguerías y laboratorios", "Hotelería y turismo", "Empresas de servicios",
+    "Estudios contables", "Corporaciones y PyMEs", "Educación y formación"
+  ]) assert.ok(industryExperience.includes('"' + industry + '"'), "Falta el contenido propio de " + industry + ".");
+  for (const feature of [
+    "industry-light-card", "industryBorderOrbit", "industry-card-core",
+    "industry-slider-track", "industry-slider-viewport", "industry-capability-grid",
+    "industry-flow-list", "data-industry-prev", "data-industry-next",
+    "data-industry-dot", "pointerup", "ArrowRight", "ArrowLeft"
+  ]) assert.ok(industryExperience.includes(feature) || industryExperienceCss.includes(feature),
+    "Falta el componente de interacción " + feature + ".");
+  assert.match(industryExperience, /aria-live="polite"/);
+  assert.match(industryExperienceCss, /body\.nubenta-industry-screen-mode #mainContent\{height:calc\(100dvh/);
+  assert.match(industryExperienceCss, /touch-action:pan-y/);
+  assert.match(industryExperienceCss, /prefers-reduced-motion:reduce/);
+  assert.match(industryExperienceCss, /@media\(max-width:680px\)/);
+  assert.doesNotThrow(() => new Function(industryExperience), "El carrusel de Industrias debe ser JavaScript válido.");
+});
+
 check("el menú desplegable de las páginas internas lleva a todos los apartados correctos", () => {
   assert.ok(navigation.includes("function slugifyNubenta(value)"), "Debe generar rutas a partir del nombre real de cada sección.");
   assert.ok(navigation.includes('"../index.html#"+slugifyNubenta(item[0])'), "Las secciones deben llevar al identificador completo del enrutador.");
