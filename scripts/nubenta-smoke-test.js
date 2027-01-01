@@ -46,8 +46,13 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
   assert.ok(renderStart >= 0 && renderEnd > renderStart, "Debe existir un único renderizador de la portada.");
   const renderer = home.slice(renderStart, renderEnd);
   assert.match(renderer, /home-sales-screen/, "La portada debe utilizar la nueva pantalla comercial.");
-  assert.match(renderer, /Tu empresa en orden/);
-  assert.match(renderer, /Todo conectado/);
+  assert.match(renderer, /Todo tu negocio/);
+  assert.match(renderer, /En un solo lugar/);
+  assert.match(renderer, /Más orden para trabajar/);
+  assert.match(renderer, /home-sales-float-top/);
+  assert.match(renderer, /home-sales-float-bottom/);
+  assert.match(home, /nubenta-home-premium-polish/);
+  assert.match(home, /homeSalesFloat/);
   assert.match(renderer, /Probar gratis 15 días/);
   assert.match(renderer, /Conocer las soluciones/);
   assert.match(renderer, /home-sales-window/, "Debe mostrar una vista del producto junto al mensaje comercial.");
