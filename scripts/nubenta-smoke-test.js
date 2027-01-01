@@ -860,4 +860,92 @@ check("cada recurso tiene su propia vista previa, propósito y recorrido", () =>
   assert.doesNotThrow(() => new Function(resourceJs), "Las vistas de Recursos deben compilar.");
 });
 
+
+
+check("el motor central de cálculos valida entradas y ejecuta fórmulas trazables", () => {
+  const engineSource = fs.readFileSync(path.join(root, "nubenta-calculation-engine.js"), "utf8");
+  assert.doesNotThrow(() => new Function(engineSource), "El motor central debe compilar.");
+  const context = { window: {} };
+  vm.runInNewContext(engineSource, context, { filename: "nubenta-calculation-engine.js" });
+  const engine = context.window.NUBENTA_CALC;
+  assert.ok(engine, "La API del motor debe quedar disponible en window.NUBENTA_CALC.");
+  assert.equal(engine.version, "1.0.0");
+
+  const missing = engine.breakEven({ fixedCosts: "", variableCostPerUnit: 5000, sellingPricePerUnit: 10000 });
+  assert.equal(missing.ok, false);
+  assert.ok(missing.missingInputs.includes("Costos fijos"), "Los datos obligatorios vacíos no pueden transformarse en cero.");
+
+  const breakEven = engine.breakEven({ fixedCosts: 1000000, variableCostPerUnit: 5000, sellingPricePerUnit: 10000, currency: "ARS" });
+  assert.equal(breakEven.ok, true);
+  assert.equal(breakEven.outputs.unitsAtBreakEven, 200);
+  assert.equal(breakEven.outputs.revenueAtBreakEven, 2000000);
+  assert.ok(breakEven.formulas.length >= 3, "El punto de equilibrio debe conservar las fórmulas aplicadas.");
+
+  const project = engine.projectEvaluation({ initialInvestment: 1000, discountRatePercent: 10, cashFlows: [600, 600], currency: "ARS" });
+  assert.equal(project.ok, true);
+  assert.ok(Math.abs(project.outputs.netPresentValue - 41.3223140495868) < 0.0001);
+  assert.ok(Math.abs(project.outputs.internalRateOfReturnPercent - 13.0662386) < 0.001);
+  assert.ok(project.formulas.some(item => item.label.includes("VAN")));
+
+  const depreciation = engine.straightLineDepreciation({ acquisitionCost: 120000, residualValue: 0, usefulLifeYears: 5 });
+  assert.equal(depreciation.ok, true);
+  assert.equal(depreciation.outputs.annualDepreciation, 24000);
+  assert.equal(depreciation.outputs.monthlyDepreciation, 2000);
+  assert.equal(depreciation.outputs.schedule.length, 5);
+  assert.equal(depreciation.outputs.finalBookValue, 0);
+
+  const loan = engine.loanAmortization({ principal: 100000, nominalAnnualRatePercent: 12, termMonths: 12, system: "french" });
+  assert.equal(loan.ok, true);
+  assert.equal(loan.outputs.schedule.length, 12);
+  assert.equal(loan.outputs.schedule[11].closingBalance, 0);
+  assert.ok(loan.outputs.totalInterest > 0);
+  assert.ok(loan.outputs.totalPaid > 100000);
+
+  const vat = engine.vatBalance({ vatDebit: 1000, vatCredit: 700, withholdings: 50, perceptions: 20 });
+  assert.equal(vat.ok, true);
+  assert.equal(vat.outputs.netBalance, 230);
+  assert.equal(vat.outputs.amountToPay, 230);
+
+  const stock = engine.inventoryMetrics({ quantity: 10, unitCost: 20, averageInventoryValue: 2000, costOfGoodsSold: 4000, periodDays: 365 });
+  assert.equal(stock.ok, true);
+  assert.equal(stock.outputs.currentStockValue, 200);
+  assert.equal(stock.outputs.inventoryTurnover, 2);
+  assert.equal(stock.outputs.daysOfInventoryCoverage, 182.5);
+
+  const inflation = engine.inflationAdjustment({ historicalAmount: 1000, originIndex: 100, closingIndex: 125, sourceReferences: [{ label: "Índice verificado" }] });
+  assert.equal(inflation.ok, true);
+  assert.equal(inflation.outputs.adjustmentCoefficient, 1.25);
+  assert.equal(inflation.outputs.adjustedAmount, 1250);
+
+  const entry = engine.auditEntry(breakEven, { companyId: "empresa-demo", companyName: "Empresa de prueba", userId: "usuario-demo" });
+  assert.equal(entry.engineVersion, engine.version);
+  assert.equal(entry.companyId, "empresa-demo");
+  assert.equal(entry.outputs.unitsAtBreakEven, 200);
+  assert.equal(entry.formulas.length, breakEven.formulas.length);
+});
+
+check("la app conecta el motor central al Centro de cálculos y registra el historial por empresa", () => {
+  const app = fs.readFileSync(appPath, "utf8");
+  const engine = fs.readFileSync(path.join(root, "nubenta-calculation-engine.js"), "utf8");
+  assert.match(app, /nubenta-calculation-engine\\.js\\?v=20270101-core-1/);
+  assert.match(app, /\\['Centro de cálculos','∑'/);
+  assert.match(app, /items:\\[0,4,5,7,33\\]/);
+  assert.match(app, /,calculationCenter\\]/);
+  for (const token of [
+    "window.NUBENTA_CALC.breakEven",
+    "window.NUBENTA_CALC.projectEvaluation",
+    "window.NUBENTA_CALC.straightLineDepreciation",
+    "window.NUBENTA_CALC.loanAmortization",
+    "window.NUBENTA_CALC.vatBalance",
+    "window.NUBENTA_CALC.financialSnapshot",
+    "saveCalculationRun(calculation)",
+    "calculation_history",
+    "exportCalculationHistory",
+    "clearCalculationHistory",
+    "calculationTrace(calculation)"
+  ]) assert.ok(app.includes(token), "La app no integra el motor en: " + token);
+  for (const name of ["breakEven","projectEvaluation","straightLineDepreciation","loanAmortization","vatBalance","inventoryMetrics","inflationAdjustment"])
+    assert.ok(engine.includes("function " + name + "("), "El motor debe incluir " + name + ".");
+});
+
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
