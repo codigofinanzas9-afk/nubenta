@@ -610,7 +610,7 @@ check("los recursos tienen una navegación local clara, jerarquía coherente y c
   const faqEnd = home.indexOf("const categories=", faqStart);
   assert.ok(faqStart >= 0 && faqEnd > faqStart);
   assert.equal((home.slice(faqStart, faqEnd).match(/\['(?:trial|plans|data|tax)'/g) || []).length, 15, "La ayuda debe contener quince respuestas organizadas.");
-  assert.match(home, /n===0\?'open ':' '/, "La primera respuesta debe estar abierta como punto de partida.");
+  assert.match(home, /n===0\?'open '/, "La primera respuesta debe estar abierta como punto de partida.");
   const inlineScripts = [...home.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\bsrc\s*=/.test(match[1]));
   assert.equal(inlineScripts.length, 1, "Debe existir un único bloque de JavaScript principal.");
   assert.doesNotThrow(() => new Function(inlineScripts[0][2]), "El renderizador de recursos debe ser JavaScript válido.");
