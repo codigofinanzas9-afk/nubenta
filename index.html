@@ -1172,6 +1172,162 @@ body:not(.light) .home-sales-caption-controls button{background:#17394c;border-c
 }
 @media(prefers-reduced-motion:reduce){.home-sales-slide{animation:none}}
 </style>
+
+<style id="nubenta-home-premium-polish">
+/* Portada comercial: más presencia, profundidad y jerarquía visual */
+.home-sales-screen{
+ min-height:calc(100svh - 82px);
+ padding:clamp(20px,3.3vh,34px) 0 26px;
+ background:
+  radial-gradient(ellipse at 79% 46%,rgba(42,185,195,.24),transparent 34%),
+  radial-gradient(ellipse at 8% 84%,rgba(88,204,185,.13),transparent 28%),
+  linear-gradient(116deg,#fbfdfe 0%,#edf6f8 54%,#e2f0f3 100%);
+}
+.home-sales-screen:after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.23;
+ background-image:linear-gradient(rgba(32,132,151,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(32,132,151,.09) 1px,transparent 1px);
+ background-size:44px 44px;
+ mask-image:radial-gradient(ellipse at 78% 48%,#000 0%,transparent 68%);
+}
+.home-sales-grid{grid-template-columns:minmax(340px,.82fr) minmax(500px,1.18fr);gap:clamp(28px,3.4vw,48px)}
+.home-sales-copy{max-width:510px}
+.home-sales-eyebrow{padding:9px 13px;font-size:10px;letter-spacing:1.35px;box-shadow:0 6px 18px rgba(17,101,120,.06)}
+.home-sales-copy h1{font-size:clamp(48px,5.1vw,68px);line-height:.99;letter-spacing:-3.3px;margin:23px 0 20px}
+.home-sales-copy h1 em{background:linear-gradient(100deg,#087d91 5%,#22a8ad 55%,#43b8ac 100%);color:transparent;background-clip:text}
+.home-sales-lead{font-size:16px;line-height:1.68;max-width:475px;color:#496878}
+.home-sales-promise{font-size:13px;letter-spacing:.05px;margin-top:15px}
+.home-sales-actions{margin-top:29px;gap:13px}
+.home-sales-primary{min-height:52px;padding:0 21px;border-radius:12px;box-shadow:0 13px 26px rgba(9,126,145,.25),inset 0 1px rgba(255,255,255,.24)}
+.home-sales-secondary{min-height:52px;padding:0 18px;border-radius:12px}
+.home-sales-proof{margin-top:24px;gap:13px;font-size:10px}
+.home-sales-visual{padding:20px 0 34px;isolation:isolate}
+.home-sales-glow{inset:0 -5% 3%;background:radial-gradient(ellipse at 53% 47%,rgba(32,173,187,.34),rgba(66,195,184,.10) 42%,transparent 72%);filter:blur(30px)}
+.home-sales-window{
+ border:1px solid rgba(91,157,174,.76);border-radius:23px;
+ box-shadow:0 42px 95px rgba(8,44,61,.27),0 9px 24px rgba(16,110,128,.11),inset 0 1px rgba(255,255,255,.16);
+ transform:perspective(1700px) rotateY(-2.5deg) rotateX(1deg);
+ transition:transform .35s ease,box-shadow .35s ease;
+}
+.home-sales-visual:hover .home-sales-window{transform:perspective(1700px) rotateY(0) rotateX(0) translateY(-2px);box-shadow:0 48px 105px rgba(8,44,61,.3),0 12px 30px rgba(16,110,128,.14)}
+.home-sales-window-head{height:58px;padding:0 19px;background:linear-gradient(100deg,#102e43,#12394a)}
+.home-sales-logo{width:30px;height:30px;border-radius:9px;box-shadow:0 5px 14px rgba(54,179,198,.25)}
+.home-sales-window-brand{font-size:12px}
+.home-sales-demo{font-size:8px}
+.home-sales-tabs{min-height:48px;padding:9px 13px;gap:7px;background:#0d2a3f}
+.home-sales-tabs button{padding:8px 12px;font-size:9px;border-radius:8px;transition:background .18s,border-color .18s,color .18s}
+.home-sales-tabs button.is-active{background:linear-gradient(120deg,#15516a,#1a6570);border-color:#438da0;box-shadow:0 4px 13px rgba(3,14,25,.18)}
+.home-sales-window-body{min-height:348px}
+.home-sales-dashboard{padding:21px 19px 14px}
+.home-sales-dashboard-title b{font-size:14px}
+.home-sales-dashboard-title small{font-size:8px}
+.home-sales-dashboard-title>span{font-size:8px;padding:6px 8px}
+.home-sales-kpis{gap:10px;margin-top:18px}
+.home-sales-kpis article{padding:13px 12px;border-radius:11px;background:linear-gradient(145deg,#183d52,#102c41);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.home-sales-kpis small{font-size:9px}
+.home-sales-kpis b{font-size:clamp(16px,1.7vw,22px);margin:7px 0 5px}
+.home-sales-kpis em{font-size:8px}
+.home-sales-lower{gap:10px;margin-top:11px}
+.home-sales-chart,.home-sales-review{padding:13px;border-radius:11px;background:linear-gradient(145deg,#122f44,#10283c)}
+.home-sales-panel-title b{font-size:9px}
+.home-sales-panel-title small{font-size:7px}
+.home-sales-bars{height:104px;gap:8px}
+.home-sales-review>div b{font-size:8px}
+.home-sales-review>div small{font-size:7px}
+.home-sales-bottom{font-size:8px;margin-top:12px}
+.home-sales-caption{margin:13px 5px 0;padding:11px 14px;border-radius:12px;font-size:9px;box-shadow:0 15px 30px rgba(15,81,100,.10)}
+.home-sales-caption b{font-size:10px}
+.home-sales-caption-copy small{display:block;margin-top:4px;font-size:7px;letter-spacing:.6px;color:#86a1ad}
+.home-sales-caption-controls button{width:28px;height:28px;border:1px solid #b6d3dc;border-radius:8px;background:#f7fcfd;color:#17687c;font-size:18px}
+.home-sales-float{
+ position:absolute;z-index:5;display:flex;align-items:center;gap:11px;
+ padding:12px 15px;border:1px solid rgba(255,255,255,.78);border-radius:14px;
+ background:rgba(255,255,255,.91);backdrop-filter:blur(18px);
+ box-shadow:0 16px 38px rgba(19,79,96,.17);color:#174456;
+ animation:homeSalesFloat 6s ease-in-out infinite;
+}
+.home-sales-float-top{top:0;right:-22px}
+.home-sales-float-bottom{left:-24px;bottom:76px;animation-delay:-3s}
+.home-sales-float-icon,.home-sales-float-check{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:linear-gradient(135deg,#d9f5f2,#e1f4fa);color:#13889a;font-size:18px;font-weight:900}
+.home-sales-float-check{background:linear-gradient(135deg,#dff8ee,#dff3f7);color:#138d75}
+.home-sales-float div{display:grid;gap:3px}
+.home-sales-float small{font-size:7px;letter-spacing:1.15px;font-weight:900;color:#438092}
+.home-sales-float b{font-size:10px;white-space:nowrap}
+@keyframes homeSalesFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+body:not(.light) .home-sales-screen{
+ background:radial-gradient(ellipse at 79% 46%,rgba(42,185,195,.22),transparent 34%),radial-gradient(ellipse at 8% 84%,rgba(42,204,185,.09),transparent 28%),linear-gradient(116deg,#081a2b 0%,#102d40 54%,#0a2235 100%);
+}
+body:not(.light) .home-sales-screen:after{opacity:.17;background-image:linear-gradient(rgba(115,205,216,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(115,205,216,.12) 1px,transparent 1px)}
+body:not(.light) .home-sales-copy h1 em{background:linear-gradient(100deg,#6bd9e2,#72e0cf);color:transparent;background-clip:text}
+body:not(.light) .home-sales-lead{color:#bfd1d8}
+body:not(.light) .home-sales-float{background:rgba(12,43,60,.91);border-color:#2d6474;color:#e4f5f5;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+body:not(.light) .home-sales-float-icon,body:not(.light) .home-sales-float-check{background:linear-gradient(135deg,#164e61,#1b6570);color:#8de8e6}
+body:not(.light) .home-sales-float small{color:#7dd5dc}
+@media(max-width:1120px){
+ .home-sales-grid{grid-template-columns:minmax(310px,.8fr) minmax(450px,1.2fr);gap:22px}
+ .home-sales-float-top{right:-8px}
+ .home-sales-float-bottom{left:-10px}
+}
+@media(max-width:860px){
+ .home-sales-grid{grid-template-columns:1fr;gap:18px;max-width:720px}
+ .home-sales-copy{max-width:650px}
+ .home-sales-copy h1{font-size:clamp(42px,7.5vw,60px);margin:16px 0 13px}
+ .home-sales-lead{font-size:14px;max-width:620px}
+ .home-sales-visual{padding:13px 0 27px}
+ .home-sales-window{transform:none}
+ .home-sales-visual:hover .home-sales-window{transform:translateY(-2px)}
+ .home-sales-window-body{min-height:295px}
+ .home-sales-float-top{top:2px;right:-5px}
+ .home-sales-float-bottom{left:-8px;bottom:66px}
+}
+@media(max-width:560px){
+ .home-sales-screen{padding:16px 0 20px}
+ .home-sales-grid{gap:9px}
+ .home-sales-copy h1{font-size:35px;line-height:1.02;letter-spacing:-1.7px;margin:13px 0 10px}
+ .home-sales-eyebrow{font-size:8px}
+ .home-sales-lead{font-size:12px;line-height:1.52}
+ .home-sales-promise{font-size:10px;margin-top:8px}
+ .home-sales-actions{margin-top:15px;gap:8px}
+ .home-sales-primary,.home-sales-secondary{min-height:42px;padding:0 12px;font-size:10px}
+ .home-sales-proof{margin-top:12px;font-size:8px;gap:8px}
+ .home-sales-visual{padding:2px 0 0}
+ .home-sales-window{border-radius:15px}
+ .home-sales-window-head{height:42px;padding:0 10px}
+ .home-sales-tabs{min-height:38px;padding:5px 6px;gap:3px}
+ .home-sales-tabs button{padding:7px 7px;font-size:7px}
+ .home-sales-window-body{grid-template-columns:57px minmax(0,1fr);min-height:205px}
+ .home-sales-dashboard{padding:11px 7px 8px}
+ .home-sales-dashboard-title b{font-size:9px}
+ .home-sales-dashboard-title>span{font-size:5px;padding:3px 4px}
+ .home-sales-kpis{gap:4px;margin-top:9px}
+ .home-sales-kpis article{padding:7px 4px}
+ .home-sales-kpis small{font-size:6px}
+ .home-sales-kpis b{font-size:10px;margin:4px 0 2px}
+ .home-sales-kpis em{font-size:5px}
+ .home-sales-lower{gap:4px;margin-top:5px}
+ .home-sales-chart,.home-sales-review{padding:6px}
+ .home-sales-panel-title b{font-size:6px}
+ .home-sales-panel-title small{font-size:4px}
+ .home-sales-bars{height:50px;gap:3px}
+ .home-sales-months{font-size:4px}
+ .home-sales-review>div:not(.home-sales-panel-title){margin-top:7px;gap:4px}
+ .home-sales-review>div b,.home-sales-review>div small{font-size:5px}
+ .home-sales-bottom{font-size:5px;margin-top:6px}
+ .home-sales-caption{margin:6px 0 0;padding:6px 7px;font-size:6px}
+ .home-sales-caption b{font-size:7px}
+ .home-sales-caption-copy small{font-size:5px}
+ .home-sales-caption-controls button{width:23px;height:23px;font-size:15px}
+ .home-sales-float{padding:6px 8px;gap:6px;border-radius:9px}
+ .home-sales-float-top{top:-8px;right:2px}
+ .home-sales-float-bottom{display:none}
+ .home-sales-float-icon,.home-sales-float-check{width:23px;height:23px;border-radius:7px;font-size:12px}
+ .home-sales-float small{font-size:5px}
+ .home-sales-float b{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-sales-float{animation:none}
+ .home-sales-window,.home-sales-primary,.home-sales-secondary{transition:none}
+}
+</style>
 </head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
@@ -1433,9 +1589,9 @@ function renderHome(){
    <div class="shell home-sales-grid">
     <div class="home-sales-copy">
      <div class="home-sales-eyebrow"><span></span> GESTIÓN EMPRESARIAL · ARGENTINA</div>
-     <h1>Tu empresa en orden.<br><em>Todo conectado.</em></h1>
-     <p class="home-sales-lead">Ventas, compras, finanzas, inventario e impuestos en una sola plataforma, pensada para pymes y estudios contables argentinos.</p>
-     <p class="home-sales-promise">Menos tareas dispersas. Más claridad para decidir y crecer.</p>
+     <h1>Todo tu negocio.<br><em>En un solo lugar.</em></h1>
+     <p class="home-sales-lead">Conectá ventas, compras, finanzas, stock e impuestos en una plataforma pensada para pymes y estudios contables de Argentina.</p>
+     <p class="home-sales-promise">Más orden para trabajar. Más claridad para decidir.</p>
      <div class="home-sales-actions">
       <a class="home-sales-primary" href="./app.html">Probar gratis 15 días <span>→</span></a>
       <a class="home-sales-secondary" href="./soluciones/erp-integral.html">Conocer las soluciones <span>↗</span></a>
@@ -1527,6 +1683,8 @@ function renderHome(){
        </div>
       </div>
      </div>
+     <div class="home-sales-float home-sales-float-top" aria-hidden="true"><span class="home-sales-float-icon">✦</span><div><small>TODO CONECTADO</small><b>Una sola visión de tu empresa</b></div></div>
+     <div class="home-sales-float home-sales-float-bottom" aria-hidden="true"><span class="home-sales-float-check">✓</span><div><small>GESTIÓN MÁS CLARA</small><b>De los datos a las decisiones</b></div></div>
      <div class="home-sales-caption">
       <div class="home-sales-caption-copy"><b data-home-sales-caption-title>Una sola mirada para entender tu negocio.</b><span data-home-sales-caption-note>Información de gestión en un mismo lugar.</span><small>Maqueta ilustrativa · Datos ficticios</small></div>
       <div class="home-sales-caption-controls"><button type="button" data-home-sales-prev aria-label="Demostración anterior">‹</button><span data-home-sales-counter>01 / 03</span><button type="button" data-home-sales-next aria-label="Demostración siguiente">›</button></div>
