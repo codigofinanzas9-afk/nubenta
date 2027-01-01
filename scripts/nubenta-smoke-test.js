@@ -56,6 +56,8 @@ check("la portada presenta un recorrido comercial claro y sin bloques repetidos"
   assert.match(renderer, /Probar gratis 15 días/);
   assert.match(renderer, /Conocer las soluciones/);
   assert.match(renderer, /home-sales-window/, "Debe mostrar una vista del producto junto al mensaje comercial.");
+  assert.match(renderer, /id="prueba-gratis"/, "La prueba debe tener un destino directo desde las fichas de solución.");
+  assert.match(home, /target\?\.scrollIntoView\(\{behavior:\x27smooth\x27,block:\x27start\x27\}\)/, "Los enlaces internos de la portada deben desplazarse hasta su destino.");
   for (const label of ["Panel general", "Excel inteligente", "Bancos"]) {
     assert.ok(renderer.includes(label), "Debe ofrecer la demostración " + label + ".");
   }
