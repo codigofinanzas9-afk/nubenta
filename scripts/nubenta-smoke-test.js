@@ -764,4 +764,20 @@ check("Nosotros tiene una experiencia visual de marca con tablero BI, navegació
   assert.doesNotThrow(() => new Function(aboutJs), "El renderizador Nosotros debe tener JavaScript válido.");
 });
 
+check("La identidad visual global y el selector comercial por nicho están integrados", () => {
+  const brandCss = fs.readFileSync(path.join(root, "nubenta-brand-system.css"), "utf8");
+  assert.ok(home.includes("nubenta-brand-system.css"));
+  for (const token of ["--nub-petrol", "--nub-blue", "--nub-cyan", "--nub-mint",
+    ".home-niche-section", ".home-niche-tab[aria-pressed=true]", "prefers-reduced-motion:reduce"])
+    assert.ok(brandCss.includes(token), "Falta el estilo de marca " + token + ".");
+  for (const niche of ["comercio", "estudios", "industria", "agro", "construccion", "servicios"])
+    assert.ok(home.includes(niche + ":"), "Falta el perfil comercial " + niche + ".");
+  for (const token of ["data-niche", "data-niche-title", "data-niche-modules", "setNiche('comercio')",
+    "Ver solución para comercio", "Probar gratis 15 días", "VISTA ILUSTRATIVA"])
+    assert.ok(home.includes(token), "Falta el selector o mensaje comercial " + token + ".");
+  const inlineScripts = [...home.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].filter(match => !/\\bsrc\\s*=/.test(match[1]));
+  assert.equal(inlineScripts.length, 1);
+  assert.doesNotThrow(() => new Function(inlineScripts[0][2]), "El JavaScript principal debe ser válido.");
+});
+
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
