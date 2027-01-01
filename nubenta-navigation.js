@@ -79,10 +79,11 @@
  };
  const nav=document.getElementById("mainNav");
  if(!nav)return;
+ function slugifyNubenta(value){return String(value).toLocaleLowerCase("es-AR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
  Object.keys(groups).forEach(function(key){
   const box=document.getElementById("menu-"+key); if(!box)return;
   box.innerHTML=groups[key].map(function(item){
-   const href=key==="soluciones"?item[2]:"../index.html#"+item[2];
+   const href=key==="soluciones"?item[2]:"../index.html#"+slugifyNubenta(item[0]);
    return '<a class="drop-item" role="menuitem" href="'+href+'"><span class="drop-icon" aria-hidden="true">◈</span><span class="drop-text"><strong>'+item[0]+'</strong><small>'+item[1]+'</small></span></a>';
   }).join("");
  });
