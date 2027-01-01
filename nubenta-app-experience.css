@@ -673,3 +673,48 @@ body:not(.light) .auth-showcase{
 @media(prefers-reduced-motion:reduce){
  .auth-showcase .auth-brand-symbol:before{animation:none!important}
 }
+
+
+/* NUBENTA · destello luminoso que recorre todo el perímetro del banner */
+@property --nubenta-banner-angle{
+ syntax:"<angle>";
+ inherits:false;
+ initial-value:0deg;
+}
+.auth-shell{
+ position:relative;
+ isolation:isolate;
+}
+.auth-shell::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:8;
+ padding:2px;
+ border-radius:inherit;
+ pointer-events:none;
+ background:conic-gradient(
+  from var(--nubenta-banner-angle),
+  transparent 0deg 278deg,
+  rgba(62,205,213,.10) 296deg,
+  rgba(79,222,220,.72) 312deg,
+  #eaffff 320deg,
+  #55d8e8 329deg,
+  rgba(54,190,202,.22) 340deg,
+  transparent 354deg 360deg
+ );
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ filter:drop-shadow(0 0 5px rgba(55,201,211,.65));
+ animation:nubenta-banner-orbit 7s linear infinite;
+}
+@keyframes nubenta-banner-orbit{
+ to{--nubenta-banner-angle:360deg}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-shell::after{
+  animation:none;
+  background:linear-gradient(115deg,rgba(75,210,215,.20),rgba(110,235,225,.88),rgba(75,210,215,.20));
+ }
+}
