@@ -2235,6 +2235,7 @@ function aboutIcon(title){
 function card(title,desc,icon,image,imageAlt,source){return `<article class="card card-with-photo"><div class="card-photo"><img src="${escapeHtml(image||"")}" alt="${escapeHtml(imageAlt||title)}" loading="lazy"><div class="card-photo-shade"></div><span class="card-photo-category">${escapeHtml(title)}</span></div><div class="card-body"><div class="card-icon">${solutionIcon(icon)}</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(desc)}</p><a class="link-more" href="./soluciones/${slug(title)}.html" data-page="${slug(title)}">Conocer más →</a></div></article>`}
 function buildMenus(){Object.entries(menuData).forEach(([group,items])=>{const host=document.getElementById('menu-'+group);host.innerHTML=items.map(([title,desc,icon,pathSlug])=>{const renderedIcon=group==='soluciones'?solutionIcon(icon):group==='industrias'?industryIcon(title):group==='recursos'?resourceIcon(title):group==='nosotros'?aboutIcon(title):icon;const iconClass=group==='industrias'?'drop-icon industry-drop-icon':group==='recursos'?'drop-icon resource-drop-icon':group==='nosotros'?'drop-icon about-drop-icon':'drop-icon';const content='<span class="'+iconClass+'">'+renderedIcon+'</span><span class="drop-text"><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span>';return group==='soluciones'?'<a class="drop-item" role="menuitem" href="./soluciones/'+(pathSlug||slug(title))+'.html">'+content+'</a>':'<button class="drop-item" role="menuitem" data-page="'+slug(title)+'">'+content+'</button>'}).join('')})}
 function renderHome(){
+ document.body.classList.remove('nubenta-industry-screen-mode');
  document.body.classList.add('nubenta-home-screen-mode');
  const main=document.getElementById('mainContent');
  main.innerHTML=`
@@ -2373,7 +2374,7 @@ function renderHome(){
  main.setAttribute('aria-busy','false');
 }
 function renderPage(title,group){
-  document.body.classList.remove('nubenta-home-screen-mode');
+  document.body.classList.remove('nubenta-home-screen-mode','nubenta-industry-screen-mode');
  const info=copyByTitle[title]||[title+' para empresas argentinas.','Conocé cómo NUBENTA puede acompañar este proceso dentro de una gestión empresarial conectada.',['Procesos organizados','Información centralizada','Seguimiento y control','Reportes para decidir']];
  const groupKey=group.toLowerCase(),isERP=title==='ERP integral',isIndustry=groupKey==='industrias',isResource=groupKey==='recursos',isAbout=groupKey==='nosotros',isActuality=isResource&&title==='Actualidad empresarial',isTraining=isResource&&title==='Capacitación',isHelp=isResource&&title==='Centro de ayuda',isTutorial=isResource&&title==='Tutoriales de uso',isGuides=isResource&&title==='Guías contables y fiscales',isFAQ=isResource&&title==='Preguntas frecuentes',isDedicatedResource=isTutorial||isGuides||isFAQ;
  const solutionPhotoByTitle={
