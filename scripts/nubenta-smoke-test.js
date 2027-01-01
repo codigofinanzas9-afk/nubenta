@@ -83,7 +83,7 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
 
 check("las soluciones se descubren desde el menú y cada una conserva su página individual", () => {
   assert.ok(home.includes("Todo tu negocio, en un solo lugar."), "La marca debe conservar su eslogan.");
-  assert.ok(home.includes("pathSlug||slug(title)"), "El menú debe resolver rutas normales y slugs personalizados.");
+  assert.ok(home.includes("item[3]||slug(name)"), "El menú debe resolver rutas normales y slugs personalizados.");
   for (const page of [
     "erp-integral.html", "finanzas-y-contabilidad.html", "compras-y-proveedores.html",
     "ventas-y-crm.html", "inventarios-y-logistica.html", "impuestos-arca.html",
