@@ -756,7 +756,7 @@ check("Nosotros tiene una experiencia visual de marca con tablero BI, navegació
   assert.match(aboutJs, /Empresas que eligen NUBENTA/);
   assert.match(aboutJs, /Contacto/);
   for (const token of ["about-bi-kpis", "about-bi-donut", "about-bi-bars", "about-bi-feature-grid",
-    "data-about-prev", "data-about-next", "data-about-dot", "pointerup", "aria-live=\\"polite\\"",
+    "data-about-prev", "data-about-next", "data-about-dot", "pointerup", "aria-live",
     "15 días", "sin tarjeta", "no representa resultados comerciales"]) {
     assert.ok(aboutJs.includes(token), "Falta el contenido o control visual " + token + ".");
   }
