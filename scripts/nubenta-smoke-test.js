@@ -234,8 +234,8 @@ check("Recursos tiene tableros BI reales de catálogo y navegación horizontal p
     "El renderizador de Recursos debe cargarse antes del enrutador.");
   assert.match(home, /if\(isResource\)\s*\{\s*document\.body\.classList\.add\('nubenta-resource-screen-mode'\)/);
   assert.match(home, /window\.renderNubentaResourceExperience\(title\)/);
-  assert.match(home, /classList\\.remove\\('nubenta-home-screen-mode'[^)]*'nubenta-resource-screen-mode'\\)/);
-  assert.match(home, /classList\\.remove\\('nubenta-industry-screen-mode'[^)]*'nubenta-resource-screen-mode'\\)/);
+  assert.ok(home.includes("classList.remove('nubenta-home-screen-mode','nubenta-industry-screen-mode','nubenta-resource-screen-mode','nubenta-about-screen-mode')"));
+  assert.ok(home.includes("classList.remove('nubenta-industry-screen-mode','nubenta-resource-screen-mode','nubenta-about-screen-mode')"));
   for (const title of [
     "Centro de ayuda", "Tutoriales de uso", "Capacitación",
     "Guías contables y fiscales", "Actualidad empresarial", "Preguntas frecuentes"
