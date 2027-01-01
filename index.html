@@ -1103,6 +1103,75 @@ body:not(.light) .home-sales-caption b{color:#72d6df}
 @media(max-width:360px){.home-sales-window-body{grid-template-columns:57px minmax(0,1fr)}.home-sales-sidebar b{font-size:6px}.home-sales-window-brand small{display:none}.home-sales-demo{font-size:6px}.home-sales-lower{grid-template-columns:1fr}.home-sales-review{display:none}}
 @media(prefers-reduced-motion:reduce){.home-sales-primary,.home-sales-secondary{transition:none}}
 </style>
+<style id="nubenta-home-xubio-inspired">
+.home-sales-tabs{display:flex;gap:5px;align-items:center;padding:9px 11px;background:#0d283d;border-bottom:1px solid #ffffff16}
+.home-sales-tabs button{border:1px solid transparent;border-radius:7px;padding:7px 10px;background:transparent;color:#91adba;font-size:8px;font-weight:800;cursor:pointer;white-space:nowrap}
+.home-sales-tabs button.is-active{border-color:#39748a;background:#16445a;color:#d5f4f3}
+.home-sales-slide[hidden]{display:none!important}
+.home-sales-slide{animation:homeSalesEnter .24s ease-out}
+@keyframes homeSalesEnter{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.home-sales-excel,.home-sales-bank{min-height:330px}
+.home-sales-file{display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px;border:1px solid #2c4b5e;border-radius:9px;background:#122f45}
+.home-sales-file-icon{display:grid;place-items:center;width:32px;height:36px;border-radius:6px;background:#1d8d79;color:white;font-size:9px;font-weight:900}
+.home-sales-file>div{display:grid;gap:3px;min-width:0}
+.home-sales-file>div b{font-size:10px}.home-sales-file>div small{color:#8eacb9;font-size:7px}
+.home-sales-file-ready{margin-left:auto;color:#7ce0c3;font-size:7px;font-weight:800;white-space:nowrap}
+.home-sales-excel-progress{display:flex;align-items:center;gap:7px;margin:17px 0;color:#7797a8;font-size:7px;font-weight:800}
+.home-sales-excel-progress span{padding:6px 8px;border:1px solid #355568;border-radius:6px}
+.home-sales-excel-progress span.is-done{border-color:#287b76;background:#123f49;color:#8de3cb}
+.home-sales-excel-progress i{height:1px;flex:1;background:#3a5a6d}
+.home-sales-map-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.home-sales-map-title b{font-size:9px}.home-sales-map-title small{font-size:6px;color:#8caab8;letter-spacing:.6px}
+.home-sales-map-table,.home-sales-bank-table{overflow:hidden;border:1px solid #2c4a5e;border-radius:8px}
+.home-sales-map-row{display:grid;grid-template-columns:1fr 1fr 45px;gap:7px;align-items:center;min-height:31px;padding:5px 9px;border-top:1px solid #28465a;color:#b6ccd5;font-size:8px}
+.home-sales-map-row.is-head,.home-sales-bank-row.is-head{min-height:28px;border-top:0;background:#18384e;color:#83a6b5;font-size:7px;font-weight:850}
+.home-sales-map-row b{color:#e7f4f6;font-size:8px}
+.home-sales-map-row em{color:#75d8b8;font-size:10px;font-style:normal}
+.home-sales-excel-foot{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:13px;color:#8daab8;font-size:7px}
+.home-sales-excel-foot b{color:#86dfc5;font-size:7px}
+.home-sales-bank-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:18px}
+.home-sales-bank-cards article{display:grid;gap:5px;padding:10px 9px;border:1px solid #2c4a5e;border-radius:8px;background:#122f45}
+.home-sales-bank-cards small{color:#8eacba;font-size:6px}.home-sales-bank-cards b{font-size:16px;color:#e8f5f6}
+.home-sales-bank-row{display:grid;grid-template-columns:48px 1fr 80px 54px;gap:6px;align-items:center;min-height:30px;padding:5px 8px;border-top:1px solid #28465a;color:#b5cbd4;font-size:7px}
+.home-sales-bank-row b{color:#e4f1f4;font-size:7px}
+.home-sales-bank-row em{color:#7bdbbd;font-size:7px;font-style:normal}
+.home-sales-bank-row em.is-pending{color:#f0c77b}
+.home-sales-caption{align-items:center}
+.home-sales-caption-copy{display:grid;gap:3px;min-width:0}
+.home-sales-caption-copy>b{color:#167d91;font-size:9px}
+.home-sales-caption-copy>span{color:#5b7b89;font-size:8px}
+.home-sales-caption-copy>small{font-size:6px;color:#91a5ad}
+.home-sales-caption-controls{display:flex;align-items:center;gap:7px;flex:none}
+.home-sales-caption-controls button{display:grid;place-items:center;width:25px;height:25px;border:1px solid #bdd9e0;border-radius:50%;background:#f7fcfd;color:#167d91;font-size:17px;line-height:1;cursor:pointer}
+.home-sales-caption-controls span{color:#6b8994;font-size:7px;font-weight:850;letter-spacing:.5px}
+body:not(.light) .home-sales-caption-copy>b{color:#72d6df}
+body:not(.light) .home-sales-caption-copy>span,body:not(.light) .home-sales-caption-copy>small{color:#a4c2cc}
+body:not(.light) .home-sales-caption-controls button{background:#17394c;border-color:#426b7e;color:#8de5e7}
+@media(max-width:560px){
+ .home-sales-tabs{gap:3px;padding:7px 6px}
+ .home-sales-tabs button{padding:7px 7px;font-size:7px}
+ .home-sales-excel,.home-sales-bank{min-height:210px}
+ .home-sales-file{margin-top:10px;padding:8px}
+ .home-sales-excel-progress{margin:10px 0;gap:4px;font-size:6px}
+ .home-sales-excel-progress span{padding:5px 5px}
+ .home-sales-map-title{margin:10px 0 6px}
+ .home-sales-map-row{min-height:24px;padding:4px 6px;font-size:6px}
+ .home-sales-map-row b{font-size:6px}
+ .home-sales-excel-foot{margin-top:8px;font-size:6px}
+ .home-sales-bank-cards{margin-top:10px;gap:4px}
+ .home-sales-bank-cards article{padding:7px 5px}
+ .home-sales-bank-cards small{font-size:5px}
+ .home-sales-bank-cards b{font-size:12px}
+ .home-sales-bank-row{grid-template-columns:34px minmax(0,1fr) 58px 43px;gap:3px;min-height:24px;padding:4px;font-size:6px}
+ .home-sales-bank-row b,.home-sales-bank-row em{font-size:6px}
+ .home-sales-caption-copy>b{font-size:7px}
+ .home-sales-caption-copy>span{font-size:6px}
+ .home-sales-caption-copy>small{font-size:5px}
+ .home-sales-caption-controls{gap:4px}
+ .home-sales-caption-controls button{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){.home-sales-slide{animation:none}}
+</style>
 </head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
@@ -1384,44 +1453,112 @@ function renderHome(){
        <div class="home-sales-window-brand"><span class="home-sales-logo">N</span><b>NUBENTA</b><small>· PANEL DE GESTIÓN</small></div>
        <span class="home-sales-demo"><i></i> VISTA ILUSTRATIVA</span>
       </div>
-      <div class="home-sales-window-body">
-       <aside class="home-sales-sidebar">
-        <small>MI EMPRESA</small>
-        <span class="is-active">⌂ <b>Resumen</b></span>
-        <span>↗ <b>Ventas</b></span>
-        <span>◫ <b>Finanzas</b></span>
-        <span>▤ <b>Compras</b></span>
-        <span>▦ <b>Inventario</b></span>
-        <span>⌁ <b>Impuestos</b></span>
-       </aside>
-       <div class="home-sales-dashboard">
-        <div class="home-sales-dashboard-title"><div><small>VISTA GENERAL</small><b>Tu negocio, de un vistazo</b></div><span>PERÍODO · EJEMPLO</span></div>
-        <div class="home-sales-kpis">
-         <article><small>Ingresos</small><b>$ 8,4 M</b><em>Datos ficticios</em></article>
-         <article><small>Egresos</small><b>$ 5,1 M</b><em>Datos ficticios</em></article>
-         <article><small>Resultado</small><b>$ 3,3 M</b><em>Datos ficticios</em></article>
-        </div>
-        <div class="home-sales-lower">
-         <div class="home-sales-chart">
-          <div class="home-sales-panel-title"><b>Movimiento del negocio</b><small>EVOLUCIÓN DE EJEMPLO</small></div>
-          <div class="home-sales-bars"><i style="height:34%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:62%"></i><i style="height:56%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:91%"></i></div>
-          <div class="home-sales-months"><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+      <div class="home-sales-tabs" role="tablist" aria-label="Demostraciones de NUBENTA">
+       <button type="button" class="is-active" role="tab" aria-selected="true" data-home-sales-tab="0">Panel general</button>
+       <button type="button" role="tab" aria-selected="false" data-home-sales-tab="1">Excel inteligente</button>
+       <button type="button" role="tab" aria-selected="false" data-home-sales-tab="2">Bancos</button>
+      </div>
+      <div class="home-sales-slide" data-home-sales-slide="0" role="tabpanel">
+       <div class="home-sales-window-body">
+        <aside class="home-sales-sidebar">
+         <small>MI EMPRESA</small>
+         <span class="is-active">⌂ <b>Resumen</b></span>
+         <span>↗ <b>Ventas</b></span>
+         <span>◫ <b>Finanzas</b></span>
+         <span>▤ <b>Compras</b></span>
+         <span>▦ <b>Inventario</b></span>
+         <span>⌁ <b>Impuestos</b></span>
+        </aside>
+        <div class="home-sales-dashboard">
+         <div class="home-sales-dashboard-title"><div><small>VISTA GENERAL</small><b>Tu negocio, de un vistazo</b></div><span>PERÍODO · EJEMPLO</span></div>
+         <div class="home-sales-kpis">
+          <article><small>Ingresos</small><b>$ 8,4 M</b><em>Datos ficticios</em></article>
+          <article><small>Egresos</small><b>$ 5,1 M</b><em>Datos ficticios</em></article>
+          <article><small>Resultado</small><b>$ 3,3 M</b><em>Datos ficticios</em></article>
          </div>
-         <div class="home-sales-review">
-          <div class="home-sales-panel-title"><b>Para revisar</b><small>DEMO</small></div>
-          <div><i class="amber"></i><span><b>Pagos próximos</b><small>3 para revisar</small></span></div>
-          <div><i class="mint"></i><span><b>Stock bajo</b><small>2 productos</small></span></div>
-          <div><i class="blue"></i><span><b>Cobranzas</b><small>Seguimiento</small></span></div>
+         <div class="home-sales-lower">
+          <div class="home-sales-chart">
+           <div class="home-sales-panel-title"><b>Movimiento del negocio</b><small>EVOLUCIÓN DE EJEMPLO</small></div>
+           <div class="home-sales-bars"><i style="height:34%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:62%"></i><i style="height:56%"></i><i style="height:74%"></i><i style="height:68%"></i><i style="height:91%"></i></div>
+           <div class="home-sales-months"><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span></div>
+          </div>
+          <div class="home-sales-review">
+           <div class="home-sales-panel-title"><b>Para revisar</b><small>DEMO</small></div>
+           <div><i class="amber"></i><span><b>Pagos próximos</b><small>3 para revisar</small></span></div>
+           <div><i class="mint"></i><span><b>Stock bajo</b><small>2 productos</small></span></div>
+           <div><i class="blue"></i><span><b>Cobranzas</b><small>Seguimiento</small></span></div>
+          </div>
          </div>
+         <div class="home-sales-bottom"><span>✓ Áreas organizadas</span><span>◈ Información para decidir</span></div>
         </div>
-        <div class="home-sales-bottom"><span>✓ Áreas organizadas</span><span>◈ Información para decidir</span></div>
+       </div>
+      </div>
+      <div class="home-sales-slide" data-home-sales-slide="1" role="tabpanel" hidden>
+       <div class="home-sales-dashboard home-sales-excel">
+        <div class="home-sales-dashboard-title"><div><small>EXCEL INTELIGENTE</small><b>De tu planilla a datos ordenados</b></div><span>VISTA DE EJEMPLO</span></div>
+        <div class="home-sales-file"><span class="home-sales-file-icon">XLS</span><div><b>ventas_mayo.xlsx</b><small>Archivo seleccionado · Hoja: Ventas</small></div><span class="home-sales-file-ready">✓ Archivo leído</span></div>
+        <div class="home-sales-excel-progress"><span class="is-done">1 · Archivo</span><i></i><span class="is-done">2 · Columnas</span><i></i><span>3 · Revisión</span></div>
+        <div class="home-sales-map-title"><b>Relacioná las columnas</b><small>VISTA PREVIA · DATOS FICTICIOS</small></div>
+        <div class="home-sales-map-table">
+         <div class="home-sales-map-row is-head"><span>Columna Excel</span><span>Campo NUBENTA</span><span>Estado</span></div>
+         <div class="home-sales-map-row"><span>Fecha venta</span><b>Fecha</b><em>✓</em></div>
+         <div class="home-sales-map-row"><span>Nombre cliente</span><b>Cliente</b><em>✓</em></div>
+         <div class="home-sales-map-row"><span>Importe total</span><b>Total</b><em>✓</em></div>
+        </div>
+        <div class="home-sales-excel-foot"><span>3 columnas relacionadas</span><b>Revisión antes de importar</b></div>
+       </div>
+      </div>
+      <div class="home-sales-slide" data-home-sales-slide="2" role="tabpanel" hidden>
+       <div class="home-sales-dashboard home-sales-bank">
+        <div class="home-sales-dashboard-title"><div><small>CONCILIACIÓN BANCARIA</small><b>Revisá tus movimientos</b></div><span>VISTA DE EJEMPLO</span></div>
+        <div class="home-sales-bank-cards">
+         <article><small>Movimientos del extracto</small><b>24</b></article>
+         <article><small>Coincidencias sugeridas</small><b>18</b></article>
+         <article><small>Para revisar</small><b>6</b></article>
+        </div>
+        <div class="home-sales-map-title"><b>Extracto bancario · Junio</b><small>DATOS FICTICIOS</small></div>
+        <div class="home-sales-bank-table">
+         <div class="home-sales-bank-row is-head"><span>Fecha</span><span>Concepto</span><span>Importe</span><span>Estado</span></div>
+         <div class="home-sales-bank-row"><span>03/06</span><b>Transferencia</b><span>$ 125.000</span><em>Coincide</em></div>
+         <div class="home-sales-bank-row"><span>05/06</span><b>Pago proveedor</b><span>$ 84.500</span><em>Coincide</em></div>
+         <div class="home-sales-bank-row"><span>08/06</span><b>Comisión bancaria</b><span>$ 3.200</span><em class="is-pending">Revisar</em></div>
+        </div>
+        <div class="home-sales-excel-foot"><span>Importación y cruces asistidos</span><b>Confirmás antes de guardar</b></div>
        </div>
       </div>
      </div>
-     <div class="home-sales-caption"><span>Una sola mirada para entender tu negocio.</span><b>Maqueta ilustrativa · Datos ficticios</b></div>
+     <div class="home-sales-caption">
+      <div class="home-sales-caption-copy"><b data-home-sales-caption-title>Una sola mirada para entender tu negocio.</b><span data-home-sales-caption-note>Información de gestión en un mismo lugar.</span><small>Maqueta ilustrativa · Datos ficticios</small></div>
+      <div class="home-sales-caption-controls"><button type="button" data-home-sales-prev aria-label="Demostración anterior">‹</button><span data-home-sales-counter>01 / 03</span><button type="button" data-home-sales-next aria-label="Demostración siguiente">›</button></div>
+     </div>
     </div>
    </div>
   </section>`;
+ main.querySelectorAll('[data-home-sales-tab]').forEach((button)=>{
+  button.addEventListener('click',()=>showHomeSalesSlide(Number(button.dataset.homeSalesTab)));
+ });
+ const salesSlides=[...main.querySelectorAll('[data-home-sales-slide]')];
+ const salesTabs=[...main.querySelectorAll('[data-home-sales-tab]')];
+ const salesTitle=main.querySelector('[data-home-sales-caption-title]');
+ const salesNote=main.querySelector('[data-home-sales-caption-note]');
+ const salesCounter=main.querySelector('[data-home-sales-counter]');
+ const salesCopy=[
+  ['Una sola mirada para entender tu negocio.','Información de gestión en un mismo lugar.'],
+  ['Tus planillas, listas para trabajar.','Relacioná columnas y revisá los datos antes de incorporarlos.'],
+  ['Bancos y registros, más cerca.','Compará movimientos y confirmá cada coincidencia.']
+ ];
+ let salesIndex=0;
+ function showHomeSalesSlide(next){
+  salesIndex=(next+salesSlides.length)%salesSlides.length;
+  salesSlides.forEach((slide,index)=>{slide.hidden=index!==salesIndex;});
+  salesTabs.forEach((tab,index)=>{const active=index===salesIndex;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));});
+  salesTitle.textContent=salesCopy[salesIndex][0];
+  salesNote.textContent=salesCopy[salesIndex][1];
+  salesCounter.textContent=String(salesIndex+1).padStart(2,'0')+' / '+String(salesSlides.length).padStart(2,'0');
+ }
+ main.querySelector('[data-home-sales-prev]')?.addEventListener('click',()=>showHomeSalesSlide(salesIndex-1));
+ main.querySelector('[data-home-sales-next]')?.addEventListener('click',()=>showHomeSalesSlide(salesIndex+1));
+ showHomeSalesSlide(0);
  main.setAttribute('aria-busy','false');
 }
 function renderPage(title,group){
