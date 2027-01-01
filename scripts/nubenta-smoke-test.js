@@ -747,24 +747,20 @@ check("los recursos tienen una navegación local clara, jerarquía coherente y c
 check("Nosotros tiene una experiencia visual de marca con tablero BI, navegación horizontal y contenido honesto", () => {
   const aboutJs = fs.readFileSync(path.join(root, "nubenta-about-experience.js"), "utf8");
   const aboutCss = fs.readFileSync(path.join(root, "nubenta-about-experience.css"), "utf8");
-  assert.match(home, /nubenta-about-experience\\.js/);
-  assert.match(home, /nubenta-about-experience\\.css/);
-  assert.match(home, /nubenta-about-screen-mode/);
-  assert.match(home, /window\\.renderNubentaAboutExperience\\(title\\)/);
-  assert.match(aboutJs, /Quiénes somos/);
-  assert.match(aboutJs, /Por qué elegir NUBENTA/);
-  assert.match(aboutJs, /Empresas que eligen NUBENTA/);
-  assert.match(aboutJs, /Contacto/);
+  assert.ok(home.includes("nubenta-about-experience.js"));
+  assert.ok(home.includes("nubenta-about-experience.css"));
+  assert.ok(home.includes("nubenta-about-screen-mode"));
+  assert.ok(home.includes("window.renderNubentaAboutExperience(title)"));
+  for (const title of ["Quiénes somos", "Por qué elegir NUBENTA", "Empresas que eligen NUBENTA", "Contacto"])
+    assert.ok(aboutJs.includes(title), "Falta el apartado " + title + ".");
   for (const token of ["about-bi-kpis", "about-bi-donut", "about-bi-bars", "about-bi-feature-grid",
     "data-about-prev", "data-about-next", "data-about-dot", "pointerup", "aria-live",
     "15 días", "sin tarjeta", "no representa resultados comerciales"]) {
     assert.ok(aboutJs.includes(token), "Falta el contenido o control visual " + token + ".");
   }
-  assert.match(aboutCss, /about-light-card:before/);
-  assert.match(aboutCss, /about-bi-track/);
-  assert.match(aboutCss, /body\\.light\\.nubenta-about-screen-mode/);
-  assert.match(aboutCss, /@media\\(max-width:680px\\)/);
-  assert.match(aboutCss, /prefers-reduced-motion:reduce/);
+  for (const token of ["about-light-card:before", "about-bi-track", "body.light.nubenta-about-screen-mode",
+    "@media(max-width:680px)", "prefers-reduced-motion:reduce"])
+    assert.ok(aboutCss.includes(token), "Falta el estilo " + token + ".");
   assert.doesNotThrow(() => new Function(aboutJs), "El renderizador Nosotros debe tener JavaScript válido.");
 });
 
