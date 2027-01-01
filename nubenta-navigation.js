@@ -11,7 +11,7 @@
     if (!document.querySelector('link[data-nubenta-tour-css]')) {
       const tourCss=document.createElement('link');
       tourCss.rel='stylesheet';
-      tourCss.href=new URL('nubenta-product-tour.css?v=20261231-theme-coherence-1',document.currentScript.src).href;
+      tourCss.href=new URL('nubenta-product-tour.css?v=20270101-electric-blue-1',document.currentScript.src).href;
       tourCss.dataset.nubentaTourCss='true';
       document.head.appendChild(tourCss);
     }
