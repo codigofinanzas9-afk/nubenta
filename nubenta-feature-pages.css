@@ -50,3 +50,65 @@ body:not(.light) .nbf-index,body.dark-theme .nbf-index,body:not(.light) .nbf-ben
 .nbs-payroll-lines>div:last-child{border-bottom:0}
 .nbs-payroll-lines span{color:#adcbd2;font-size:8px;line-height:1.4}
 .nbs-payroll-lines b{color:#f1fbfb;font-size:9px;white-space:nowrap}
+
+
+/* NUBENTA PREMIUM — fichas visuales: azul limpio, producto protagonista y flecha perimetral */
+.nbf-hero{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  grid-template-columns:minmax(0,1fr) minmax(370px,.98fr)!important;
+  gap:clamp(28px,4vw,54px)!important;padding:clamp(28px,4vw,50px)!important;
+  border:1px solid #d8e5f2!important;border-radius:25px!important;
+  background:linear-gradient(128deg,#fff 0%,#f7faff 56%,#edf5ff 100%)!important;
+  box-shadow:0 24px 58px rgba(17,55,91,.085)!important
+}
+.nbf-hero:after{display:none!important}
+.nbf-kicker{background:#edf5ff!important;border:1px solid #d2e5fa!important;color:#1765b2!important}
+.nbf-kicker:before{background:#36a9ee!important;box-shadow:0 0 12px rgba(54,169,238,.42)!important}
+.nbf-copy h1{color:#102f4e!important}
+.nbf-copy>p{color:#526c82!important}
+.nbf-status{background:#fff!important;border-color:#dce8f2!important;color:#526d84!important}
+.nbf-actions a{background:linear-gradient(110deg,#1264bb,#168bd0 58%,#31b4e5)!important;border-color:#2589ce!important;box-shadow:0 10px 23px rgba(18,106,190,.2)!important}
+.nbf-actions a:hover{box-shadow:0 14px 28px rgba(18,106,190,.28)!important}
+.nbf-actions a.secondary{background:#fff!important;color:#24566a!important;border-color:#cbdde9!important;box-shadow:none!important}
+.nbf-visual{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:1px solid rgba(80,157,220,.48)!important;border-radius:21px!important;
+  background:linear-gradient(145deg,#0b2440 0%,#103e68 58%,#0e2d50 100%)!important;
+  box-shadow:0 25px 55px rgba(9,39,73,.23),0 0 0 7px rgba(40,117,190,.05)!important;
+  animation:none!important
+}
+.nbf-visual:before{
+  content:""!important;position:absolute!important;z-index:5!important;inset:0!important;padding:1.5px!important;border-radius:inherit!important;
+  background:conic-gradient(from var(--nbf-orbit-angle,0deg),transparent 0deg,transparent 235deg,#3b9cf1 269deg,#c2f3ff 287deg,#1671d0 310deg,transparent 342deg)!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+  -webkit-mask-composite:xor!important;mask-composite:exclude!important;pointer-events:none!important;
+  animation:nbfOrbit 8s linear infinite!important
+}
+.nbf-visual:after{
+  content:"➤"!important;position:absolute!important;z-index:6!important;top:0!important;left:0!important;
+  width:23px!important;height:23px!important;display:grid!important;place-items:center!important;
+  border:1px solid rgba(255,255,255,.8)!important;border-radius:50%!important;
+  background:linear-gradient(135deg,#7ceaff,#0875d5)!important;color:white!important;
+  font-size:11px!important;font-weight:900!important;line-height:1!important;
+  box-shadow:0 0 15px rgba(40,169,239,.75),0 0 28px rgba(42,128,224,.38)!important;
+  offset-path:inset(5px round 18px)!important;offset-distance:0%!important;offset-rotate:auto!important;offset-anchor:center!important;
+  animation:nbfArrowTravel 8s linear infinite!important;pointer-events:none!important
+}
+.nbf-visual-head,.nbf-visual-title,.nbf-visual-fields,.nbf-visual-total,.nbf-visual-status,.nbf-visual-note{z-index:2!important}
+.nbf-visual-logo{background:linear-gradient(140deg,#58cfff,#126dc3)!important}
+.nbf-visual-total{border-color:rgba(90,185,245,.3)!important;background:linear-gradient(105deg,rgba(26,106,177,.32),rgba(37,144,211,.16))!important}
+.nbf-visual-total b{color:#b9eaff!important}
+.nbf-benefit>span{background:#edf5ff!important;color:#176fc1!important;box-shadow:none!important}
+.nbf-index a:hover{background:#edf5ff!important;color:#126cc0!important}
+.nbf-final{background:linear-gradient(112deg,#0d2947,#11558a 68%,#126b9f)!important;border-color:#276a9a!important}
+.nbf-final a{background:linear-gradient(110deg,#1676c7,#20a3dc)!important}
+@keyframes nbfOrbit{to{--nbf-orbit-angle:360deg}}
+@keyframes nbfArrowTravel{to{offset-distance:100%}}
+@property --nbf-orbit-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+body:not(.light) .nbf-hero,body.dark-theme .nbf-hero{background:linear-gradient(128deg,#102a43,#0c2035)!important;border-color:#294860!important}
+body:not(.light) .nbf-copy h1,body.dark-theme .nbf-copy h1{color:#eff8ff!important}
+body:not(.light) .nbf-copy>p,body.dark-theme .nbf-copy>p{color:#b3c8d8!important}
+body:not(.light) .nbf-kicker,body.dark-theme .nbf-kicker{background:#143a5b!important;border-color:#28577f!important;color:#91d8ff!important}
+body:not(.light) .nbf-status,body.dark-theme .nbf-status{background:#102a43!important;border-color:#34536d!important;color:#c1d7e5!important}
+@media(max-width:920px){.nbf-hero{grid-template-columns:minmax(0,1fr)!important;gap:25px!important}.nbf-visual{max-width:760px!important;width:100%!important;margin-inline:auto!important}}
+@media(prefers-reduced-motion:reduce){.nbf-visual:before,.nbf-visual:after{animation:none!important;display:none!important}}
