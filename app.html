@@ -815,6 +815,29 @@ body:not(.light) .erp-sidebar>.primary-nav::-webkit-scrollbar-thumb{background:#
 <link rel="stylesheet" href="./nubenta-motion.css?v=20261230-fullpage-1">
 <link rel="stylesheet" href="./nubenta-app-experience.css?v=20261231-banner-orbit-1">
 <link rel="stylesheet" href="./nubenta-bank-pdf.css?v=20261230-pdf-1">
+
+<style id="nubenta-calculation-engine-style">
+.calc-center-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:25px;margin:0 0 17px;border:1px solid #2b7894;border-radius:18px;background:radial-gradient(circle at 90% 10%,#1d5875 0,transparent 35%),linear-gradient(125deg,#112c4b,#0b1e35);box-shadow:0 16px 38px #02091633}
+.calc-center-hero h2{font-size:clamp(25px,3vw,34px);margin:7px 0}.calc-center-hero p{max-width:720px;margin:0;color:#b9cde4;font-size:13px}
+.calc-center-status{min-width:210px;padding:15px 17px;border:1px solid #2d829f;border-radius:14px;background:#08243a;color:#8de7f6}.calc-center-status strong,.calc-center-status span{display:block}.calc-center-status span{margin-top:5px;font-size:11px;color:#a9c9df}
+.calc-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.calc-shortcut{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;min-width:0;text-align:left;background:linear-gradient(145deg,#122947,#0c1d34);color:#edf7ff;border:1px solid #294666;border-radius:14px;cursor:pointer;transition:border-color .16s,transform .16s,box-shadow .16s}
+.calc-shortcut:hover{border-color:#39bde4;transform:translateY(-2px);box-shadow:0 10px 24px #02091655}
+.calc-shortcut-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#0f3b56;color:#6fe4f4;font-size:23px}
+.calc-shortcut strong{font-size:14px}.calc-shortcut small{color:#9fb6d0;font-size:11px;line-height:1.5}.calc-shortcut-action{margin-top:auto;color:#75dff0;font-size:11px;font-weight:800}
+.calc-trace{margin-top:13px;padding:11px 13px;border:1px solid #2a5876;border-radius:12px;background:#0a2036;color:#c9d9ec}
+.calc-trace summary{cursor:pointer;color:#79def0;font-size:12px;font-weight:800}.calc-formula-list{display:grid;gap:8px;margin-top:12px}
+.calc-formula{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(170px,1fr) minmax(130px,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid #234968;border-radius:9px;background:#0c2943;font-size:11px}
+.calc-formula code{white-space:normal;color:#91dff0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.calc-formula span{color:#a9bfd6}.calc-formula b{color:#8decc9;white-space:nowrap}
+.calc-trace-note{margin-top:12px;font-size:11px;color:#b5c9df}.calc-trace-note ul{margin:5px 0;padding-left:18px}.calc-trace-meta{margin-top:10px;color:#7996b7;font-size:10px}
+body.light .calc-center-hero{background:radial-gradient(circle at 90% 10%,#d2f2fa 0,transparent 35%),linear-gradient(125deg,#e9f7ff,#f6faff);border-color:#a9dbe9}
+body.light .calc-center-hero p{color:#506d87}body.light .calc-center-status{background:#eefaff;color:#167a99;border-color:#a8d9e8}body.light .calc-center-status span{color:#53758d}
+body.light .calc-shortcut{background:linear-gradient(145deg,#fff,#f5faff);color:#17465e;border-color:#c8d8e8}body.light .calc-shortcut small{color:#55748d}body.light .calc-shortcut-icon{background:#e1f5fc;color:#1583a2}
+body.light .calc-trace{background:#f4faff;color:#31576e;border-color:#bfd7e7}body.light .calc-formula{background:#fff;border-color:#d3e2ed}body.light .calc-formula code{color:#147c9a}body.light .calc-formula span{color:#55748d}body.light .calc-formula b{color:#16845e}body.light .calc-trace-note{color:#55748d}
+@media(max-width:900px){.calc-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-formula{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.calc-center-hero{align-items:flex-start;flex-direction:column;padding:19px}.calc-center-status{width:100%;min-width:0}.calc-shortcut-grid{grid-template-columns:1fr}.calc-formula{grid-template-columns:1fr}.calc-formula b{white-space:normal}}
+</style>
+
 </head>
 <body class="light">
 <section class="auth-gate" id="authGate" aria-label="Registro y acceso a NUBENTA">
@@ -972,7 +995,8 @@ const modules=[
 ['NUBENTA IA','✧','Asistente contextual; requiere conexión segura a un servicio de IA.'],
 ['Portal de clientes','▣','Organizá el intercambio de documentos y solicitudes con tus clientes.'],
 ['Capacitación','▣','Consultá guías y procedimientos para utilizar NUBENTA.'],['Excel Inteligente','▤','Importá, validá y exportá libros Excel para cada módulo y empresa.'],['Google Drive','◫','Conectá Drive de forma opcional para seleccionar y guardar archivos.'],
-['Facturas recibidas','▧','Recibí, organizá y analizá facturas de proveedores asociadas al CUIT de tu empresa.']
+['Facturas recibidas','▧','Recibí, organizá y analizá facturas de proveedores asociadas al CUIT de tu empresa.'],
+['Centro de cálculos','∑','Ejecutá cálculos con fórmulas visibles, validaciones e historial por empresa.']
 ];
 const $=s=>document.querySelector(s); const fmt=n=>Number(n||0).toLocaleString('es-AR',{maximumFractionDigits:2}); const money=n=>'$ '+fmt(n); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storageKey=k=>{
@@ -1022,7 +1046,7 @@ let openNavGroup=null;
 const navGroups=[
  {label:'Panel principal',icon:'dashboard',items:[18],single:true},
  {label:'Contabilidad',icon:'book',items:[2,3,10,1]},
- {label:'Finanzas',icon:'chart',items:[0,4,5,7]},
+ {label:'Finanzas',icon:'chart',items:[0,4,5,7,33]},
  {label:'Compras y ventas',icon:'briefcase',items:[19,20,32]},
  {label:'Operaciones',icon:'boxes',items:[8,21,22,25]},
  {label:'Personas',icon:'users',items:[12,13,14,15,16]},
@@ -1074,7 +1098,62 @@ function openModule(i){active=i;openNavGroup=null;renderMenus();$('#pageTitle').
 function field(label,id,placeholder='',type='number',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}" ${type==='number'?'min="0" step="any"':''}></div>`}
 function panel(title,body,extra=''){return `<section class="panel"><div class="panel-head"><h2>${title}</h2>${extra}</div>${body}</section>`}
 function table(headers,rows,empty='Todavía no hay registros.'){return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">${empty}</td></tr>`}</tbody></table></div>`}
-function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations,receivedInvoices];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(active===32)initReceivedInvoices();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
+
+function calculationInput(id){const el=document.getElementById(id);return el?el.value:''}
+function calculationValue(value){return typeof value==='number'?money(value):(value===null||value===undefined?'No determinado':String(value))}
+function saveCalculationRun(calculation){
+ if(!window.NUBENTA_CALC||!calculation||!calculation.ok)return null;
+ const entry=window.NUBENTA_CALC.auditEntry(calculation);
+ const history=get('calculation_history',[]);
+ const next=[entry,...(Array.isArray(history)?history:[])].slice(0,window.NUBENTA_CALC.maxHistory||200);
+ if(!set('calculation_history',next))return null;
+ return entry;
+}
+function calculationTrace(calculation){
+ const formulas=(calculation.formulas||[]).map(function(item){
+  return '<div class="calc-formula"><strong>'+esc(item.label||'Fórmula')+'</strong><code>'+esc(item.expression||'')+'</code><span>'+esc(item.substitution||'')+'</span><b>'+esc(calculationValue(item.value))+'</b></div>';
+ }).join('');
+ const warnings=(calculation.warnings||[]).map(function(item){return '<li>'+esc(item)+'</li>'}).join('');
+ const assumptions=(calculation.assumptions||[]).map(function(item){return '<li>'+esc(item)+'</li>'}).join('');
+ return '<details class="calc-trace"><summary>Ver fórmula aplicada y trazabilidad</summary>'+(formulas?'<div class="calc-formula-list">'+formulas+'</div>':'')+(warnings?'<div class="calc-trace-note"><strong>Advertencias</strong><ul>'+warnings+'</ul></div>':'')+(assumptions?'<div class="calc-trace-note"><strong>Supuestos del cálculo</strong><ul>'+assumptions+'</ul></div>':'')+'<div class="calc-trace-meta">Motor '+esc(calculation.engineVersion||'')+' · '+esc(calculation.computedAt||'')+'</div></details>';
+}
+function calculationError(calculation){
+ const messages=(calculation.errors||[]).concat((calculation.missingInputs||[]).map(function(item){return 'Falta completar: '+item+'.'}));
+ return '<div class="notice">'+messages.map(esc).join('<br>')+'</div>';
+}
+function calculationCenter(){
+ const shortcuts=[
+  {label:'Diagnóstico financiero',module:0,description:'Rentabilidad, liquidez, solvencia y capital de trabajo.'},
+  {label:'Conciliación bancaria',module:1,description:'Movimientos bancarios y registros contables.'},
+  {label:'Punto de equilibrio',module:4,description:'Ventas y unidades necesarias para cubrir costos.'},
+  {label:'Análisis de proyectos',module:5,description:'VAN, TIR y recupero de inversiones.'},
+  {label:'Depreciación',module:6,description:'Importe depreciable y cuadro anual.'},
+  {label:'Préstamos',module:7,description:'Cuotas, amortización, intereses y saldo.'},
+  {label:'Inventario',module:8,description:'Existencias, valorización y métricas operativas.'},
+  {label:'IVA ARCA',module:9,description:'Conciliación de débitos, créditos y pagos a cuenta.'},
+  {label:'Ingresos Brutos',module:17,description:'Cálculo sujeto a jurisdicción y parámetros legales verificados.'}
+ ];
+ const history=get('calculation_history',[]);
+ const rows=(Array.isArray(history)?history:[]).slice(0,40).map(function(item){
+  const date=new Date(item.computedAt||'');
+  const when=Number.isNaN(date.getTime())?'—':date.toLocaleString('es-AR');
+  let summary='Resultado disponible';
+  const out=item.outputs||{};
+  if(item.calculator==='punto-equilibrio')summary=fmt(out.unitsAtBreakEven)+' unidades · '+money(out.revenueAtBreakEven);
+  else if(item.calculator==='analisis-proyectos')summary='VAN '+money(out.netPresentValue)+' · TIR '+(out.internalRateOfReturnPercent===null?'No determinada':fmt(out.internalRateOfReturnPercent)+'%');
+  else if(item.calculator==='depreciacion-lineal')summary='Anual '+money(out.annualDepreciation);
+  else if(item.calculator==='amortizacion-prestamos')summary='Primera cuota '+money(out.firstInstallment)+' · Intereses '+money(out.totalInterest);
+  else if(item.calculator==='saldo-iva-informado')summary='Saldo '+money(out.netBalance);
+  else if(item.calculator==='diagnostico-financiero'&&out.metrics)summary='Resultado neto '+money(out.metrics.net);
+  else if(item.calculator==='indicadores-inventario')summary='Stock valorizado '+money(out.currentStockValue);
+  return '<tr><td>'+esc(when)+'</td><td>'+esc(item.calculator||'Cálculo')+'</td><td>'+esc(item.period||'—')+'</td><td>'+esc(summary)+'</td><td>'+esc(item.currency||'ARS')+'</td></tr>';
+ });
+ return '<section class="calc-center-hero"><div><div class="eyebrow">NUBENTA · MOTOR CENTRAL</div><h2>Centro de cálculos</h2><p>Ejecutá cálculos sobre los datos ingresados, revisá las fórmulas y conservá un historial asociado a la empresa activa.</p></div><div class="calc-center-status"><strong>Motor '+esc(window.NUBENTA_CALC?window.NUBENTA_CALC.version:'no disponible')+'</strong><span>Fórmulas identificadas · validaciones · trazabilidad</span></div></section>'+
+ panel('Abrir una calculadora', '<div class="calc-shortcut-grid">'+shortcuts.map(function(item){return '<button class="calc-shortcut" type="button" data-calculation-open="'+item.module+'"><span class="calc-shortcut-icon">∑</span><strong>'+esc(item.label)+'</strong><small>'+esc(item.description)+'</small><span class="calc-shortcut-action">Abrir calculadora →</span></button>'}).join('')+'</div>')+
+ panel('Historial de cálculos', '<p class="muted small">Los cálculos nuevos se registran con empresa, usuario, período, moneda, datos de entrada, resultados, fórmulas y advertencias. El guardado en la nube utiliza el espacio de trabajo multiempresa existente.</p><div class="toolbar"><button class="btn secondary" id="exportCalculationHistory">Exportar historial CSV</button><button class="btn ghost" id="clearCalculationHistory">Limpiar historial de esta empresa</button></div><div style="margin-top:14px">'+table(['Fecha','Cálculo','Período','Resultado','Moneda'],rows,'Todavía no hay cálculos guardados para esta empresa.')+'</div>');
+}
+
+function renderModule(){let c=$('#content');const views=[diagnostic,bank,journal,adjustments,breakEven,projects,depreciation,loans,inventory,taxes,accounts,plans,hrEmployees,hrNovelties,hrLeave,hrPayroll,hrReports,iibb,homeDashboard,purchases,salesCRM,production,warehouses,budgets,fixedAssets,logistics,foreignTrade,aiAssistant,clientPortal,training,excelCenter,driveIntegrations,receivedInvoices,calculationCenter];c.innerHTML=views[active]();wireCurrent();if(active===30)initExcelCenter();if(active===31)initDriveIntegrations();if(active===32)initReceivedInvoices();if(typeof window.NUBENTA_APPLY_COMPANY_PERMISSIONS==='function')window.NUBENTA_APPLY_COMPANY_PERMISSIONS()}
 function invoiceCompanyIdentity(){
  const activeCompany=window.NUBENTA_ACTIVE_COMPANY||{},profile=window.NUBENTA_PROFILE||{},saved=get('company_profile',{});
  const companyId=window.NUBENTA_ACTIVE_COMPANY_ID||activeCompany.id||null;
@@ -2403,7 +2482,12 @@ function initDriveIntegrations(){
 async function waitNubentaCloudWrites(){if(typeof cloudWriteQueues!=='undefined')await Promise.all([...cloudWriteQueues.values()])}
 
 
-function wireCurrent(){if(active===18){document.querySelectorAll("[data-home-open]").forEach(b=>b.addEventListener("click",()=>openModule(Number(b.dataset.homeOpen))));bindHomeTrend()}
+function wireCurrent(){if(active===33){
+ document.querySelectorAll('[data-calculation-open]').forEach(function(button){button.addEventListener('click',function(){openModule(Number(button.dataset.calculationOpen))})});
+ $('#exportCalculationHistory').onclick=()=>{const rows=get('calculation_history',[]);csv('nubenta-historial-calculos.csv',['Fecha','Calculadora','Empresa','Período','Moneda','Resultado','Entradas','Fórmulas','Advertencias'],rows.map(function(item){return [item.computedAt,item.calculator,item.companyName,item.period,item.currency,JSON.stringify(item.outputs),JSON.stringify(item.inputs),JSON.stringify(item.formulas),JSON.stringify(item.warnings)]}))};
+ $('#clearCalculationHistory').onclick=()=>{if(!confirm('¿Limpiar el historial de cálculos de esta empresa?'))return;set('calculation_history',[]);renderModule();toast('Historial de cálculos limpiado.')};
+}
+if(active===18){document.querySelectorAll("[data-home-open]").forEach(b=>b.addEventListener("click",()=>openModule(Number(b.dataset.homeOpen))));bindHomeTrend()}
 if(active===0){
  const savedLast=get('financial_diagnostic_last',null);if(savedLast){window.NUBENTA_DIAGNOSTIC_PENDING=savedLast;$('#saveDiag').disabled=false;$('#exportDiag').disabled=false;$('#printDiag').disabled=false;}
  bindDiagnosticTrendControls();
@@ -2425,7 +2509,15 @@ if(active===0){
   if(error){toast(error);return}
   const report=calculateFinancialDiagnostic(d);
   window.NUBENTA_DIAGNOSTIC_PENDING=report;
-  $('#diagResult').innerHTML=renderFinancialDiagnostic(report);
+  const diagnosticCalculation=window.NUBENTA_CALC.financialSnapshot(d,{metrics:report.metrics,ratios:report.ratios},[
+   {label:'Ingresos totales',expression:'Ventas + otros ingresos',substitution:d.revenue+' + '+d.otherIncome,value:report.metrics.income},
+   {label:'Resultado bruto',expression:'Ingresos totales − costo de ventas',substitution:report.metrics.income+' − '+report.metrics.costSales,value:report.metrics.gross},
+   {label:'Resultado neto',expression:'Resultado operativo − gastos financieros − impuesto informado',substitution:report.metrics.operating+' − '+report.metrics.finance+' − '+report.metrics.tax,value:report.metrics.net},
+   {label:'Liquidez corriente',expression:'Activo corriente ÷ pasivo corriente',substitution:report.metrics.currentAssets+' ÷ '+report.metrics.currentLiabilities,value:report.ratios.currentRatio},
+   {label:'Margen neto',expression:'Resultado neto ÷ ingresos totales × 100',substitution:report.metrics.net+' ÷ '+report.metrics.income+' × 100',value:report.ratios.netMargin}
+  ],(report.alerts||[]).map(function(item){return typeof item==='string'?item:item.text||item.message||'Revisar alerta'}),['Los importes deben corresponder al mismo período y moneda.','Los rubros no informados pueden limitar indicadores; no se completan con datos estimados.']);
+  saveCalculationRun(diagnosticCalculation);
+  $('#diagResult').innerHTML=renderFinancialDiagnostic(report)+calculationTrace(diagnosticCalculation);
   bindDiagnosticTrendControls();
   $('#saveDiag').disabled=false;$('#exportDiag').disabled=false;$('#printDiag').disabled=false;
   toast('Diagnóstico generado con los datos ingresados.');
@@ -2452,12 +2544,48 @@ if(active===0){
 if(active===1){$('#addBank').onclick=()=>{let a=get('bank',[]),direction=$('#b_direction').value==='debit'?'debit':'credit',amount=Math.abs(val('b_amount'));a.push({date:$('#b_date').value,desc:$('#b_desc').value,amount:direction==='debit'?-amount:amount,direction,origin:$('#b_origin').value,done:false});set('bank',a);renderModule()};$('#bankCsv').onclick=()=>$('#bankFile').click();$('#bankFile').onchange=async e=>{let t=await e.target.files[0]?.text();if(!t)return;let lines=t.split(/\r?\n/).filter(Boolean),a=get('bank',[]);lines.slice(1).forEach(line=>{let p=line.split(',');if(p.length>=3)a.push({date:p[0],desc:p[1],amount:Number(p[2].replace(/[^0-9.-]/g,''))||0,origin:'Banco',done:false})});set('bank',a);renderModule();toast('CSV importado. Revisá las columnas.')};document.querySelectorAll('[data-bank]').forEach(b=>b.onclick=()=>{let a=get('bank',[]);a[+b.dataset.bank].done=!a[+b.dataset.bank].done;set('bank',a);renderModule()})}
 if(active===2){$('#addJournal').onclick=()=>{let r=get('journal',[]);let row={date:$('#j_date').value,num:$('#j_num').value,account:$('#j_account').value,desc:$('#j_desc').value,debe:val('j_debe'),haber:val('j_haber')};if(!row.date||!row.num||!row.account||!row.desc||row.debe<0||row.haber<0||(!row.debe&&!row.haber)||(row.debe>0&&row.haber>0)){toast('Completá los datos y un importe válido.');return}r.push(row);set('journal',r);renderModule()};$('#confirmJournal').onclick=()=>{let r=get('journal',[]),d=r.reduce((s,x)=>s+Number(x.debe),0),h=r.reduce((s,x)=>s+Number(x.haber),0);if(!r.length||Math.abs(d-h)>.005){toast('No se puede confirmar: Debe y Haber no coinciden.');return}toast('Asiento balanceado. En esta versión queda guardado en el navegador.');};document.querySelectorAll('[data-jdel]').forEach(b=>b.onclick=()=>{let r=get('journal',[]);r.splice(+b.dataset.jdel,1);set('journal',r);renderModule()});$('#exportJournal').onclick=()=>csv('libro-diario.csv',['Fecha','Asiento','Cuenta','Descripción','Debe','Haber'],get('journal',[]).map(x=>[x.date,x.num,x.account,x.desc,x.debe,x.haber]))}
 if(active===3){$('#addAdjustment').onclick=()=>{let a=get('adjustments',[]);a.push({date:$('#a_date').value,type:$('#a_type').value,account:$('#a_account').value,desc:$('#a_desc').value,debe:val('a_debe'),haber:val('a_haber')});set('adjustments',a);renderModule()}}
-if(active===4){$('#calcBE').onclick=()=>{let f=val('be_fixed'),v=val('be_variable'),p=val('be_price');if(p<=v){$('#beResult').innerHTML='<div class="notice">El precio de venta debe ser mayor que el costo variable unitario.</div>';return}let q=f/(p-v),uq=Math.ceil(q);$('#beResult').innerHTML=`<div class="result"><div class="muted small">Unidades para alcanzar el equilibrio</div><strong>${fmt(uq)} unidades</strong><div style="margin-top:9px">Facturación estimada: <b>${money(uq*p)}</b></div><div class="muted small">Margen de contribución unitario: ${money(p-v)}</div></div>`}}
-if(active===5){$('#calcProject').onclick=()=>{let inv=val('p_initial'),rate=val('p_rate')/100,flows=[val('p_f1'),val('p_f2'),val('p_f3')];let npv=-inv+flows.reduce((s,x,i)=>s+x/Math.pow(1+rate,i+1),0);let lo=-.99,hi=10;for(let i=0;i<150;i++){let mid=(lo+hi)/2,n=-inv+flows.reduce((s,x,j)=>s+x/Math.pow(1+mid,j+1),0);if(n>0)lo=mid;else hi=mid}let irr=(lo+hi)/2;$('#pResult').innerHTML=`<div class="result">VAN estimado: <strong>${money(npv)}</strong><div>TIR estimada: <b>${fmt(irr*100)}%</b></div><div class="muted small">Recupero simple: ${payback(inv,flows)}</div></div>`}}
-if(active===6){$('#calcDep').onclick=()=>{let cost=val('dep_cost'),res=val('dep_residual'),life=val('dep_life');if(life<=0||res>cost){$('#depResult').innerHTML='<div class="notice">Revisá vida útil y valor residual.</div>';return}$('#depResult').innerHTML=`<div class="result">Depreciación anual: <strong>${money((cost-res)/life)}</strong><div>Depreciación mensual: <b>${money((cost-res)/life/12)}</b></div></div>`}}
-if(active===7){$('#calcLoan').onclick=()=>{let cap=val('l_capital'),rate=val('l_rate')/1200,n=Math.floor(val('l_term')),sys=$('#l_system').value;if(cap<=0||n<=0){toast('Ingresá capital y plazo válidos.');return}let rows=[],bal=cap,total=0;for(let i=1;i<=Math.min(n,600);i++){let amort=sys==='french'?cap*(rate===0?1/n:rate*Math.pow(1+rate,n)/(Math.pow(1+rate,n)-1)):cap/n,interest=bal*rate,principal=sys==='french'?amort-interest:amort,pay=principal+interest;bal=Math.max(0,bal-principal);total+=pay;rows.push(`<tr><td>${i}</td><td>${money(pay)}</td><td>${money(principal)}</td><td>${money(interest)}</td><td>${money(bal)}</td></tr>`)}let firstPayment=sys==='french'?(rate===0?cap/n:cap*rate/(1-Math.pow(1+rate,-n))):(cap/n+cap*rate);$('#loanResult').innerHTML=`<div class="result">Primera cuota: <strong>${money(firstPayment)}</strong><div>Intereses estimados totales: <b>${money(total-cap)}</b></div></div><div style="margin-top:12px">${table(['Cuota','Pago','Capital','Interés','Saldo'],rows)}</div>`}}
+if(active===4){$('#calcBE').onclick=()=>{
+ const calculation=window.NUBENTA_CALC.breakEven({fixedCosts:calculationInput('be_fixed'),variableCostPerUnit:calculationInput('be_variable'),sellingPricePerUnit:calculationInput('be_price'),currency:'ARS'});
+ if(!calculation.ok){$('#beResult').innerHTML=calculationError(calculation);return}
+ saveCalculationRun(calculation);
+ const out=calculation.outputs;
+ $('#beResult').innerHTML='<div class="result"><div class="muted small">Unidades para alcanzar el equilibrio</div><strong>'+fmt(out.unitsAtBreakEven)+' unidades</strong><div style="margin-top:9px">Facturación estimada: <b>'+money(out.revenueAtBreakEven)+'</b></div><div class="muted small">Margen de contribución unitario: '+money(out.contributionPerUnit)+'</div></div>'+calculationTrace(calculation);
+}}
+if(active===5){$('#calcProject').onclick=()=>{
+ const calculation=window.NUBENTA_CALC.projectEvaluation({initialInvestment:calculationInput('p_initial'),discountRatePercent:calculationInput('p_rate'),cashFlows:[calculationInput('p_f1'),calculationInput('p_f2'),calculationInput('p_f3')],currency:'ARS'});
+ if(!calculation.ok){$('#pResult').innerHTML=calculationError(calculation);return}
+ saveCalculationRun(calculation);
+ const out=calculation.outputs;
+ const irr=out.internalRateOfReturnPercent===null?'No determinada':fmt(out.internalRateOfReturnPercent)+'%';
+ const paybackText=out.simplePaybackYears===null?'No se recupera en el horizonte ingresado':fmt(out.simplePaybackYears)+' año(s)';
+ $('#pResult').innerHTML='<div class="result">VAN estimado: <strong>'+money(out.netPresentValue)+'</strong><div>TIR estimada: <b>'+irr+'</b></div><div class="muted small">Recupero simple: '+paybackText+'</div></div>'+calculationTrace(calculation);
+}}
+if(active===6){$('#calcDep').onclick=()=>{
+ const calculation=window.NUBENTA_CALC.straightLineDepreciation({acquisitionCost:calculationInput('dep_cost'),residualValue:calculationInput('dep_residual')||'0',usefulLifeYears:calculationInput('dep_life'),currency:'ARS'});
+ if(!calculation.ok){$('#depResult').innerHTML=calculationError(calculation);return}
+ saveCalculationRun(calculation);
+ const out=calculation.outputs;
+ const rows=out.schedule.map(function(row){return '<tr><td>'+row.year+'</td><td>'+money(row.annualDepreciation)+'</td><td>'+money(row.accumulatedDepreciation)+'</td><td>'+money(row.netBookValue)+'</td></tr>'});
+ $('#depResult').innerHTML='<div class="result">Depreciación anual: <strong>'+money(out.annualDepreciation)+'</strong><div>Depreciación mensual: <b>'+money(out.monthlyDepreciation)+'</b></div><div>Valor residual final: <b>'+money(out.finalBookValue)+'</b></div></div>'+table(['Año','Depreciación del año','Acumulada','Valor neto'],rows)+calculationTrace(calculation);
+}}
+if(active===7){$('#calcLoan').onclick=()=>{
+ const calculation=window.NUBENTA_CALC.loanAmortization({principal:calculationInput('l_capital'),nominalAnnualRatePercent:calculationInput('l_rate'),termMonths:calculationInput('l_term'),system:$('#l_system').value,currency:'ARS'});
+ if(!calculation.ok){$('#loanResult').innerHTML=calculationError(calculation);return}
+ saveCalculationRun(calculation);
+ const out=calculation.outputs;
+ const rows=out.schedule.map(function(row){return '<tr><td>'+row.installment+'</td><td>'+money(row.payment)+'</td><td>'+money(row.principal)+'</td><td>'+money(row.interest)+'</td><td>'+money(row.closingBalance)+'</td></tr>'});
+ $('#loanResult').innerHTML='<div class="result">Primera cuota: <strong>'+money(out.firstInstallment)+'</strong><div>Intereses estimados totales: <b>'+money(out.totalInterest)+'</b></div><div>Total a pagar: <b>'+money(out.totalPaid)+'</b></div></div><div style="margin-top:12px">'+table(['Cuota','Pago','Capital','Interés','Saldo'],rows)+'</div>'+calculationTrace(calculation);
+}}
 if(active===8){$('#addStock').onclick=()=>{let r=get('stock',[]),x={code:$('#s_code').value.trim(),name:$('#s_name').value.trim(),qty:val('s_qty'),cost:val('s_cost'),warehouse:$('#s_wh').value.trim()||'Principal'};if(!x.code||!x.name||x.qty<0||x.cost<0){toast('Completá código, producto y valores válidos.');return}r.push(x);set('stock',r);renderModule()};document.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{let r=get('stock',[]);r.splice(+b.dataset.sdel,1);set('stock',r);renderModule()});$('#exportStock').onclick=()=>csv('inventario.csv',['Código','Producto','Almacén','Cantidad','Costo unitario'],get('stock',[]).map(x=>[x.code,x.name,x.warehouse||'Principal',x.qty,x.cost]))}
-if(active===9){$('#calcTax').onclick=()=>{let d=val('t_sales'),c=val('t_purchases'),w=val('t_withhold'),p=val('t_perceptions'),net=d-c-w-p;$('#taxResult').innerHTML=`<div class="result">Saldo estimado: <strong>${money(net)}</strong><div class="muted small">Débito fiscal menos crédito fiscal, retenciones y percepciones informadas.</div></div>`};$('#saveTax').onclick=()=>{set('taxes',{sales:val('t_sales'),purchases:val('t_purchases'),withhold:val('t_withhold'),perceptions:val('t_perceptions')});toast('Período guardado localmente.')}}
+if(active===9){$('#calcTax').onclick=()=>{
+ const period=get('taxes_period',new Date().toISOString().slice(0,7));
+ const calculation=window.NUBENTA_CALC.vatBalance({vatDebit:calculationInput('t_sales'),vatCredit:calculationInput('t_purchases'),withholdings:calculationInput('t_withhold'),perceptions:calculationInput('t_perceptions'),currency:'ARS',period:period});
+ if(!calculation.ok){$('#taxResult').innerHTML=calculationError(calculation);return}
+ saveCalculationRun(calculation);
+ const out=calculation.outputs;
+ const status=out.amountToPay>0?'Saldo estimado a ingresar':(out.balanceInFavor>0?'Saldo a favor estimado':'Sin saldo neto');
+ $('#taxResult').innerHTML='<div class="result">'+status+': <strong>'+money(Math.abs(out.netBalance))+'</strong><div class="muted small">Débito menos crédito fiscal, retenciones y percepciones previamente determinadas.</div></div>'+calculationTrace(calculation);
+};$('#saveTax').onclick=()=>{set('taxes',{sales:calculationInput('t_sales'),purchases:calculationInput('t_purchases'),withhold:calculationInput('t_withhold'),perceptions:calculationInput('t_perceptions')});toast('Período guardado en el espacio de trabajo.')}}
 if(active===10){$('#addAccount').onclick=()=>{let a=get('accounts',[]);if(!$('#c_code').value||!$('#c_name').value){toast('Ingresá código y nombre.');return}a.push({code:$('#c_code').value,name:$('#c_name').value,type:$('#c_type').value});set('accounts',a);renderModule()};document.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{let a=get('accounts',[]);a.splice(+b.dataset.cdel,1);set('accounts',a);renderModule()})}
 if(active===11){
  const prices={esencial:{monthly:24900,annual:253980},pro:{monthly:44900,annual:457980},estudios:{monthly:79900,annual:814980}};
@@ -2790,6 +2918,7 @@ window.NUBENTA_BANK_TOOLS={
 };
 renderMenus();refreshTrialStatus();$('#pageTitle').textContent=modules[active][0];$('#pageSubtitle').textContent=modules[active][2];renderModule();initSidebar();initNubentaAssistant();
 </script>
+<script src="./nubenta-calculation-engine.js?v=20270101-core-1"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
