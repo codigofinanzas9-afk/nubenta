@@ -814,6 +814,44 @@ check("Recursos presenta las seis tarjetas desplegables a la izquierda y el cont
   assert.doesNotMatch(resourceJs, /resource-experience-tabs/);
   assert.doesNotMatch(resourceJs, /class="resource-light-card"/);
   assert.doesNotThrow(() => new Function(resourceJs), "El renderizador lateral debe compilar.");
+
+check("cada solución tiene una ficha visual propia que explica tareas, alcance y resultados", () => {
+  const solutionJs = fs.readFileSync(path.join(root, "nubenta-solution-experience.js"), "utf8");
+  const solutionCss = fs.readFileSync(path.join(root, "nubenta-solution-experience.css"), "utf8");
+  const navigationJs = fs.readFileSync(path.join(root, "nubenta-navigation.js"), "utf8");
+  for (const slug of [
+    "erp-integral","finanzas-y-contabilidad","compras-y-proveedores","ventas-y-crm",
+    "inventarios-y-logistica","produccion","recursos-humanos","impuestos-arca",
+    "activos-fijos-y-presupuestos","nubenta-estudios","nubenta-ia","excel-inteligente",
+    "google-drive","factura-electronica","comprobantes-inteligentes","conciliacion-bancaria",
+    "integraciones","ajuste-por-inflacion","sueldos-y-gestion-laboral","gestor-de-tareas"
+  ]) assert.ok(solutionJs.includes('"'+slug+'":{'), "Falta el recorrido específico de " + slug + ".");
+  for (const token of ["Qué podés resolver con esta solución","QUÉ VAS A ENCONTRAR","EL PROBLEMA QUE AYUDA A ORDENAR","IDEAL PARA","data-solution-tab","solution-workbench-display","VISTA ILUSTRATIVA"])
+    assert.ok(solutionJs.includes(token), "Falta el bloque explicativo " + token + ".");
+  assert.match(navigationJs, /location\.pathname\.indexOf\("\/soluciones\/"\)/);
+  assert.match(navigationJs, /nubenta-solution-experience\.js/);
+  assert.match(navigationJs, /nubenta-solution-experience\.css/);
+  assert.match(solutionCss, /\.solution-workbench-shell\{display:grid/);
+  assert.match(solutionCss, /@media\(max-width:540px\)/);
+  assert.doesNotThrow(() => new Function(solutionJs), "La experiencia de soluciones debe compilar.");
+  for (const path of ["factura-electronica.html","comprobantes-inteligentes.html","integraciones.html","ajuste-por-inflacion.html"]) {
+    const page = fs.readFileSync(path.join(root,"soluciones",path),"utf8");
+    assert.doesNotMatch(page, /Organizá este aspecto dentro del flujo de gestión de NUBENTA/);
+    assert.doesNotMatch(page, /El objetivo es reducir tareas dispersas y que cada paso tenga un contexto fácil de consultar\./);
+  }
+});
+
+check("cada recurso tiene su propia vista previa, propósito y recorrido", () => {
+  const resourceJs = fs.readFileSync(path.join(root, "nubenta-resource-experience.js"), "utf8");
+  const resourceCss = fs.readFileSync(path.join(root, "nubenta-resource-experience.css"), "utf8");
+  for (const label of ["Centro de ayuda","Tutoriales de uso","Capacitación","Guías contables y fiscales","Actualidad empresarial","Preguntas frecuentes"])
+    assert.ok(resourceJs.includes('"'+label+'":{'), "Falta la vista particular de " + label + ".");
+  for (const token of ["previewTitle","previewText","benefitText","orbitTitle","mapTitle","flowTitle","resource-bi-preview-window","resource-bi-preview-benefit","v.items.map"])
+    assert.ok(resourceJs.includes(token), "Falta la explicación visual de Recursos: " + token + ".");
+  for (const token of [".resource-bi-preview-grid{",".resource-bi-preview-window{",".resource-bi-preview-benefit{","@media(max-width:820px)"])
+    assert.ok(resourceCss.includes(token), "Falta el estilo de Recursos: " + token + ".");
+  assert.doesNotThrow(() => new Function(resourceJs), "Las vistas de Recursos deben compilar.");
+});
 });
 
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
