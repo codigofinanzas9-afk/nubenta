@@ -1971,6 +1971,7 @@ body.light .section-preview-caption{color:#668195}
 @media(prefers-reduced-motion:reduce){.section-preview-panel:before{animation:none}}
 </style>
 
+<link rel="stylesheet" href="./nubenta-industry-experience.css?v=20270101-industry-slider-1">
 </head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
@@ -1994,6 +1995,7 @@ body.light .section-preview-caption{color:#668195}
   </div>
 </main>
 <footer class="footer"><div class="shell"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="./index.html"><span class="brand-symbol"><img src="./nubenta-symbol.svg" alt=""></span><span><span class="brand-name">NUBENTA</span><span class="tagline">Todo tu negocio, en un solo lugar.</span></span></a><p>Plataforma de gestión empresarial para organizaciones y estudios contables de Argentina.</p></div><div><h4>Explorá</h4><a href="#para-quien">Qué ofrece NUBENTA</a><a href="#soluciones-destacadas">Soluciones</a><a href="#planes">Planes y precios</a><a href="./app.html">Ingresar</a></div><div><h4>Información</h4><a href="#centro-ayuda" data-page="centro-ayuda">Centro de ayuda</a><a href="#quienes-somos" data-page="quienes-somos">Nosotros</a><a href="#contacto" data-page="contacto">Contacto</a></div></div><div class="copyright">© <span id="year"></span> NUBENTA. Plataforma independiente. No es un organismo público ni reemplaza el asesoramiento profesional. Las integraciones fiscales requieren habilitación y validación.</div></div></footer>
+<script src="./nubenta-industry-experience.js"></script>
 <script>
 const menuData={
  soluciones:[
@@ -2934,6 +2936,22 @@ const sectionPreviewHtml='<aside class="section-preview-panel" aria-label="Vista
  };
  const sectionTitle=solutionMarketing?solutionMarketing.sectionTitle:isIndustry?'Procesos que importan en tu actividad':isResource?(resourceSectionTitle[title]||'Recursos para aprender y resolver tareas'):isAbout?(aboutSectionTitle[title]||'Una propuesta construida alrededor de la gestión'):isERP?'Las áreas principales de tu empresa, en un mismo entorno.':'Herramientas para organizar esta área de trabajo.';
  const sectionLead=solutionMarketing?solutionMarketing.sectionLead:isIndustry?'Explorá los circuitos que NUBENTA busca acompañar en organizaciones de este sector.':isResource?(resourceSectionLead[title]||'Contenidos para aprender, consultar y aplicar en el trabajo cotidiano.'):isAbout?(aboutSectionLead[title]||'Conocé los principios que orientan el desarrollo de NUBENTA.'):isERP?'Activá y utilizá las soluciones que tu organización necesita, con una visión integral de los procesos.':'Conocé las capacidades previstas para acompañar este proceso de forma ordenada.';
+
+ if(isIndustry){
+  document.body.classList.add('nubenta-industry-screen-mode');
+  window.renderNubentaIndustryExperience({
+   title,
+   headline:chosen[0],
+   description:chosen[1],
+   cardIcon:industryIcon(title),
+   index:Math.max(0,menuData.industrias.findIndex(item=>item[0]===title)),
+   total:menuData.industrias.length,
+   features:modules.slice(0,4).map(item=>({title:item[1],description:item[2],icon:featureIcon(item[1])}))
+  });
+  document.getElementById('mainContent').setAttribute('aria-busy','false');
+  return;
+ }
+
  document.getElementById('mainContent').innerHTML=
  '<section class="shell content-page solution-page '+(isERP?'erp-detail':isTraining?'academy-page':isHelp?'help-center-page':isTutorial?'tutorials-page':isGuides?'accounting-guides-page':isFAQ?'faq-page':isDedicatedResource?'dedicated-resource-page':'')+'"><button class="back-home" id="backHome">← Volver al inicio</button>'+
  '<div class="breadcrumbs">NUBENTA / '+escapeHtml(group)+' / '+escapeHtml(title)+'</div>'+(isResource?resourceNavigationHtml():'')+
