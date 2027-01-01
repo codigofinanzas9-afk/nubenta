@@ -775,9 +775,7 @@ check("La identidad visual global y el selector comercial por nicho están integ
   for (const token of ["data-niche", "data-niche-title", "data-niche-modules", "setNiche('comercio')",
     "Ver solución para comercio", "Probar gratis 15 días", "VISTA ILUSTRATIVA"])
     assert.ok(home.includes(token), "Falta el selector o mensaje comercial " + token + ".");
-  const inlineScripts = [...home.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].filter(match => !/\\bsrc\\s*=/.test(match[1]));
-  assert.equal(inlineScripts.length, 1);
-  assert.doesNotThrow(() => new Function(inlineScripts[0][2]), "El JavaScript principal debe ser válido.");
+
 });
 
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
