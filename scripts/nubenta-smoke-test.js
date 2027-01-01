@@ -814,6 +814,7 @@ check("Recursos presenta las seis tarjetas desplegables a la izquierda y el cont
   assert.doesNotMatch(resourceJs, /resource-experience-tabs/);
   assert.doesNotMatch(resourceJs, /class="resource-light-card"/);
   assert.doesNotThrow(() => new Function(resourceJs), "El renderizador lateral debe compilar.");
+});
 
 check("cada solución tiene una ficha visual propia que explica tareas, alcance y resultados", () => {
   const solutionJs = fs.readFileSync(path.join(root, "nubenta-solution-experience.js"), "utf8");
@@ -851,7 +852,6 @@ check("cada recurso tiene su propia vista previa, propósito y recorrido", () =>
   for (const token of [".resource-bi-preview-grid{",".resource-bi-preview-window{",".resource-bi-preview-benefit{","@media(max-width:820px)"])
     assert.ok(resourceCss.includes(token), "Falta el estilo de Recursos: " + token + ".");
   assert.doesNotThrow(() => new Function(resourceJs), "Las vistas de Recursos deben compilar.");
-});
 });
 
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
