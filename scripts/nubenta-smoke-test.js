@@ -215,6 +215,8 @@ check("los temas claro y oscuro se aplican de forma excluyente y coordinada en l
   assert.match(navigation, /dataset\.nubentaTheme=dark\?"dark":"light"/);
   assert.match(productTourCss, /body\.light \.nbt-tour-compact/);
   assert.match(productTourCss, /body\.dark-theme \.nbt-tour-compact/);
+  assert.match(productTourCss, /nubenta-solutions-banner\\.webp/);
+  assert.match(productTourCss, /nbtBannerSweep/);
   assert.match(productTourCss, /\.nbt-tour-copy h3\{color:#173f50\}/);
 });
 
@@ -258,7 +260,7 @@ check("cada solución carga su recorrido visual y Excel mantiene una ficha indiv
   for (const name of solutionPages) {
     if (name === "activos-y-presupuestos.html") continue;
     const source = fs.readFileSync(path.join(solutionDir, name), "utf8");
-    assert.ok(source.includes("nubenta-navigation.js?v=20261231-theme-coherence-1"), name + " debe cargar la navegación compartida con temas coordinados.");
+    assert.ok(source.includes("nubenta-navigation.js?v=20270101-electric-blue-1"), name + " debe cargar la navegación compartida con temas coordinados.");
   }
 });
 
