@@ -743,4 +743,29 @@ check("los recursos tienen una navegación local clara, jerarquía coherente y c
   assert.doesNotThrow(() => new Function(inlineScripts[0][2]), "El renderizador de recursos debe ser JavaScript válido.");
 });
 
+
+check("Nosotros tiene una experiencia visual de marca con tablero BI, navegación horizontal y contenido honesto", () => {
+  const aboutJs = fs.readFileSync(path.join(root, "nubenta-about-experience.js"), "utf8");
+  const aboutCss = fs.readFileSync(path.join(root, "nubenta-about-experience.css"), "utf8");
+  assert.match(home, /nubenta-about-experience\\.js/);
+  assert.match(home, /nubenta-about-experience\\.css/);
+  assert.match(home, /nubenta-about-screen-mode/);
+  assert.match(home, /window\\.renderNubentaAboutExperience\\(title\\)/);
+  assert.match(aboutJs, /Quiénes somos/);
+  assert.match(aboutJs, /Por qué elegir NUBENTA/);
+  assert.match(aboutJs, /Empresas que eligen NUBENTA/);
+  assert.match(aboutJs, /Contacto/);
+  for (const token of ["about-bi-kpis", "about-bi-donut", "about-bi-bars", "about-bi-feature-grid",
+    "data-about-prev", "data-about-next", "data-about-dot", "pointerup", "aria-live=\\"polite\\"",
+    "15 días", "sin tarjeta", "no representa resultados comerciales"]) {
+    assert.ok(aboutJs.includes(token), "Falta el contenido o control visual " + token + ".");
+  }
+  assert.match(aboutCss, /about-light-card:before/);
+  assert.match(aboutCss, /about-bi-track/);
+  assert.match(aboutCss, /body\\.light\\.nubenta-about-screen-mode/);
+  assert.match(aboutCss, /@media\\(max-width:680px\\)/);
+  assert.match(aboutCss, /prefers-reduced-motion:reduce/);
+  assert.doesNotThrow(() => new Function(aboutJs), "El renderizador Nosotros debe tener JavaScript válido.");
+});
+
 process.stdout.write("\nResultado: " + (process.exitCode ? "hay pruebas fallidas." : "todas las pruebas pasaron.") + "\n");
