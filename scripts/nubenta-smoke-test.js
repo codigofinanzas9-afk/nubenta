@@ -75,7 +75,7 @@ check("la portada es una única pantalla comercial y no contiene secciones dupli
   assert.match(home, /<body class="light nubenta-home-screen-mode">/, "El pie debe estar oculto desde el primer render, sin saltos.");
   assert.match(home, /home-sales-window-body\{grid-template-columns:66px minmax\(0,1fr\);min-height:210px\}/, "La vista debe compactarse en teléfonos.");
   assert.match(renderer, /nubenta-home-screen-mode/, "El modo de portada debe activarse al entrar.");
-  assert.match(home, /classList\.remove\('nubenta-home-screen-mode'\)/, "El pie de página debe volver a mostrarse en páginas internas.");
+  assert.match(home, /classList\.remove\('nubenta-home-screen-mode'(?:,'nubenta-industry-screen-mode')?\)/, "Al salir de la portada deben limpiarse los modos de pantalla anteriores.");
   const ids = [...home.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   const repeatedIds = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
   assert.deepEqual(repeatedIds, [], "No deben existir identificadores duplicados.");
