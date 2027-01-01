@@ -1881,6 +1881,12 @@ body.light .guide-review-steps span,body.light .resource-conversion-cta p{color:
 .dedicated-resource-page .solution-actions .btn-outline{border-color:#3d83a0;color:#9be4f0}
 .dedicated-resource-page .solution-trust{margin-top:20px}
 @media(max-width:720px){.dedicated-resource-page .solution-hero{gap:25px}}
+</style><style id="nubenta-guide-search-tuning">
+.guides-hero-search-label{display:block;margin:18px 0 7px;color:#b4c9de;font-size:10px;font-weight:800}
+.guides-hero-search{display:flex;align-items:center;gap:9px;padding:0 11px;border:1px solid #507394;border-radius:11px;background:#071a30}
+.guides-hero-search>span{color:#79d8e9;font-size:20px}
+.guides-hero-search input{width:100%;height:40px;border:0;outline:0;background:transparent;color:#eff8ff;font:inherit;font-size:11px}
+.guides-hero-search input::placeholder{color:#829bb6}
 </style></head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
@@ -2438,9 +2444,9 @@ function renderPage(title,group){
  };
  const resourceVideoLibrary={
   'Tutoriales de uso':{
-   kicker:'BIBLIOTECA DE VIDEOS',
-   title:'Aprendé a usar NUBENTA, paso a paso.',
-   lead:'Tutoriales prácticos para conocer la plataforma y resolver tareas reales de gestión.',
+   kicker:'GUÍAS INTERACTIVAS',
+   title:'Elegí la tarea que necesitás resolver.',
+   lead:'Recorridos guiados para conocer la plataforma y completar tareas reales. Cada tutorial tiene una guía interactiva; los videos se publicarán cuando estén listos.',
    items:[
     {tag:'PRIMER INGRESO',title:'Conocé el espacio de trabajo',desc:'Ubicá el Panel principal, los grupos de navegación y los accesos rápidos para empezar con orientación.'},
     {tag:'PREPARACIÓN DE DATOS',title:'Prepará tu planilla de Excel',desc:'Elegí el módulo de destino, descargá su plantilla y organizá los datos antes de importarlos.'},
@@ -2565,7 +2571,7 @@ const academyAudienceSectionHtml=()=>{
  };
  const accountingGuidesHeroHtml=()=>{
   if(!isGuides)return '';
-  return '<aside class="guides-hero-panel" aria-label="Fuentes contables y fiscales argentinas"><div class="guides-hero-top"><span class="guides-hero-mark">N</span><div><b>REFERENCIAS PARA ARGENTINA</b><small>ORGANISMOS Y NORMAS OFICIALES</small></div><span class="guides-hero-live">FUENTES</span></div><div class="guides-hero-title">Consultá desde el origen.</div><p>Accesos directos a organismos nacionales, provinciales y profesionales.</p><div class="guides-source-stack"><span><b>ARCA</b><small>Tributos nacionales</small></span><span><b>COMARB</b><small>Convenio Multilateral</small></span><span><b>FACPCE</b><small>Normas contables</small></span><span><b>FISCOS</b><small>Jurisdicciones locales</small></span></div><div class="guides-hero-foot"><span>Fuente primaria</span><span>Verificá período y vigencia ↗</span></div></aside>';
+  return '<aside class="guides-hero-panel" aria-label="Fuentes contables y fiscales argentinas"><div class="guides-hero-top"><span class="guides-hero-mark">N</span><div><b>REFERENCIAS PARA ARGENTINA</b><small>ORGANISMOS Y NORMAS OFICIALES</small></div><span class="guides-hero-live">FUENTES</span></div><div class="guides-hero-title">Consultá desde el origen.</div><p>Accesos directos a organismos nacionales, provinciales y profesionales.</p><label class="guides-hero-search-label" for="guideSearch">Buscá por tema u organismo</label><div class="guides-hero-search"><span aria-hidden="true">⌕</span><input id="guideSearch" type="search" placeholder="Ej.: IVA, SIFERE, Córdoba…" autocomplete="off"></div><div class="guides-source-stack"><span><b>ARCA</b><small>Tributos nacionales</small></span><span><b>COMARB</b><small>Convenio Multilateral</small></span><span><b>FACPCE</b><small>Normas contables</small></span><span><b>FISCOS</b><small>Jurisdicciones locales</small></span></div><div class="guides-hero-foot"><span>Fuente primaria</span><span>Verificá período y vigencia ↗</span></div></aside>';
  };
  const faqHeroHtml=()=>{
   if(!isFAQ)return '';
