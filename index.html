@@ -1785,6 +1785,37 @@ body.light .help-footer-link{background:#edf7f9}
 }
 @media(prefers-reduced-motion:reduce){.tutorial-guide-card,.tutorial-guide-open,.tutorials-resource-links a{transition:none!important}.tutorial-guide-card:hover,.tutorial-guide-open:hover,.tutorials-resource-links a:hover{transform:none!important}}
 </style>
+<style id="nubenta-resource-pathways">
+/* Recursos conectados: cada sección cumple una función distinta. */
+.academy-next-step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(360px,1.1fr);gap:40px;align-items:center;margin:28px 0 6px;padding:42px 0 8px;border-top:1px solid var(--line)}
+.academy-next-step h2{max-width:560px;margin:9px 0 10px;font-size:clamp(24px,2.8vw,33px);line-height:1.16;letter-spacing:-.7px}
+.academy-next-step p{max-width:560px;margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.academy-next-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.academy-next-links a{position:relative;display:grid;grid-template-columns:32px 1fr 18px;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:17px 15px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#102944,#0c1c31);transition:border-color .18s ease,transform .18s ease}
+.academy-next-links a:hover{transform:translateY(-2px);border-color:#42c4df}
+.academy-next-links a>span{grid-row:1/3;color:#60cce3;font-size:11px;font-weight:900}
+.academy-next-links b{font-size:13px;line-height:1.3}
+.academy-next-links small{grid-column:2;color:var(--muted);font-size:10px;line-height:1.45;margin-top:5px}
+.academy-next-links i{grid-column:3;grid-row:1/3;color:#70d5e7;font-style:normal;font-size:16px}
+.help-academy-link{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:13px;padding:16px 18px;border:1px solid #35b9d455;border-radius:14px;background:linear-gradient(100deg,#12314a88,#0d789015)}
+.help-academy-link>span{display:grid;gap:4px}
+.help-academy-link b{font-size:12px}
+.help-academy-link small{color:var(--muted);font-size:11px;line-height:1.5}
+.help-academy-link a{flex:none;color:#70d5e7;font-size:11px;font-weight:850}
+.academy-course-card .academy-video-cover{position:relative;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:18px 20px}
+.academy-course-cover-mark{display:flex;align-items:center;gap:12px}
+.academy-course-cover-mark b{font-size:clamp(40px,5vw,58px);line-height:1;font-weight:900;letter-spacing:-3px;color:#e5f7ff}
+.academy-course-cover-mark span{max-width:120px;color:#b5d5e8;font-size:9px;font-weight:900;letter-spacing:1.7px;line-height:1.45}
+.academy-course-card .academy-video-state{position:relative;top:auto;right:auto}
+.academy-course-card .academy-video-cover small{position:relative;left:auto;bottom:auto;margin-top:10px}
+.academy-program-library .academy-video-grid{align-items:stretch}
+body.light .academy-next-links a{background:linear-gradient(145deg,#f3fbff,#eaf4fa);border-color:#c8dbe6}
+body.light .academy-course-cover-mark b{color:#f3fbff}
+body.light .help-academy-link{background:linear-gradient(100deg,#edf8fb,#f5fbff);border-color:#bddce6}
+@media(max-width:900px){.academy-next-step{grid-template-columns:1fr;gap:22px}.academy-next-links{max-width:700px}}
+@media(max-width:560px){.academy-next-step{padding-top:30px}.academy-next-links{grid-template-columns:1fr}.help-academy-link{align-items:flex-start;flex-direction:column}.help-academy-link a{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.academy-next-links a{transition:none}}
+</style>
 </head>
 <body class="light nubenta-home-screen-mode">
 <header class="header">
@@ -2303,7 +2334,7 @@ function renderPage(title,group){
  const resourcePromise={
   'Centro de ayuda':'Desde la primera configuración hasta las consultas del día a día, encontrá orientación clara para aprovechar NUBENTA y avanzar con seguridad.',
   'Tutoriales de uso':'Conocé cómo se realizan las tareas más habituales y convertí cada explicación en un paso concreto para tu empresa.',
-  'Capacitación':'Impulsá la adopción de NUBENTA con recorridos de aprendizaje pensados para las personas y responsabilidades de cada equipo.',
+  'Capacitación':'Prepará a tu equipo con programas de formación por rol, prácticas guiadas y una visión completa de los procesos de gestión.',
   'Guías contables y fiscales':'Accedé a referencias organizadas para el contexto argentino y verificá siempre fuente, jurisdicción, período y vigencia.',
   'Actualidad empresarial':'Menos ruido y más criterio: entendé qué cambió, si alcanza a tu empresa y qué deberías revisar antes de tomar una decisión.',
   'Preguntas frecuentes':'Evaluá NUBENTA con tranquilidad: encontrá respuestas concretas sobre cómo empezar, qué incluye y cómo se administra tu cuenta.'
@@ -2319,7 +2350,7 @@ function renderPage(title,group){
  const resourceWorkflowTitle={
   'Centro de ayuda':'De la primera consulta a una gestión más segura.',
   'Tutoriales de uso':'Mirá el proceso, seguí cada paso y llevalo a la práctica.',
-  'Capacitación':'Un equipo preparado aprovecha mejor cada herramienta.',
+  'Capacitación':'Formación continua para trabajar con un mismo criterio.',
   'Guías contables y fiscales':'Consultá la referencia. Verificá la vigencia. Aplicá con criterio.',
   'Actualidad empresarial':'De la novedad a una decisión más clara.',
   'Preguntas frecuentes':'Respuestas claras para evaluar y empezar con confianza.'
@@ -2327,7 +2358,7 @@ function renderPage(title,group){
  const resourceWorkflowText={
   'Centro de ayuda':'Elegí el tema que necesitás, seguí las indicaciones y volvé a consultar la guía cuando aparezca una nueva duda. Los contenidos se organizarán para acompañarte desde el inicio.',
   'Tutoriales de uso':'Cada recorrido estará enfocado en una tarea concreta: qué necesitás preparar, dónde encontrar la función y cómo revisar el resultado antes de continuar.',
-  'Capacitación':'La formación se organizará por perfiles y niveles para que cada integrante aprenda lo que necesita, comparta criterios y aplique buenas prácticas.',
+  'Capacitación':'NUBENTA Academy estará orientada a recorridos completos por rol, con fundamentos, casos de gestión y buenas prácticas. Para resolver una tarea concreta, consultá Tutoriales de uso.',
   'Guías contables y fiscales':'Las guías ofrecerán contexto y referencias para orientar la consulta. Antes de liquidar, presentar o registrar, verificá la normativa vigente y el caso particular con tu profesional.',
   'Actualidad empresarial':'Cada actualización distingue qué se anunció, qué norma lo respalda, a quién alcanza y desde cuándo rige. La lectura termina con puntos concretos para revisar en la gestión, sin reemplazar el criterio profesional.',
   'Preguntas frecuentes':'Reuniremos las dudas más habituales para que puedas comparar opciones, conocer las condiciones y resolver cuestiones prácticas sin perder tiempo.'
@@ -2335,7 +2366,7 @@ function renderPage(title,group){
  const resourceFinalTitle={
   'Centro de ayuda':'Empezá con una plataforma que te acompaña.',
   'Tutoriales de uso':'Conocé NUBENTA y aprendé a usarla en tu trabajo.',
-  'Capacitación':'Prepará a tu equipo para trabajar mejor.',
+  'Capacitación':'Prepará a tu equipo para gestionar con más autonomía.',
   'Guías contables y fiscales':'Ordená tu gestión con información y referencias claras.',
   'Actualidad empresarial':'Información confiable para anticiparte, organizarte y decidir mejor.',
   'Preguntas frecuentes':'Probá NUBENTA con toda la información a tu alcance.'
@@ -2354,13 +2385,13 @@ function renderPage(title,group){
   },
   'Capacitación':{
    kicker:'NUBENTA ACADEMY · BIBLIOTECA DE APRENDIZAJE',
-   title:'Clases breves para resolver tareas concretas.',
-   lead:'Contenidos organizados por módulo, con ejemplos aplicados a empresas y estudios contables de Argentina.',
+   title:'Formación estructurada para cada responsabilidad.',
+   lead:'Programas progresivos para desarrollar conocimientos, criterio y buenas prácticas en empresas y estudios contables de Argentina.',
    items:[
-    {tag:'PRIMEROS PASOS',title:'Configurá tu empresa y tu espacio de trabajo',desc:'Prepará los datos iniciales, conocé la navegación y ubicá las funciones que utiliza tu equipo.'},
-    {tag:'ADMINISTRACIÓN',title:'Organizá compras, ventas y documentación',desc:'Comprendé el recorrido de una operación y los controles que conviene realizar en cada etapa.'},
-    {tag:'CONTABILIDAD E IMPUESTOS',title:'Ordená la información contable y fiscal',desc:'Conocé cómo organizar comprobantes, registraciones, conciliaciones e información de IVA e Ingresos Brutos.'},
-    {tag:'GESTIÓN Y ANÁLISIS',title:'Interpretá reportes e indicadores',desc:'Aprendé a comparar períodos, reconocer desvíos y preparar información para conversar con tu equipo.'}
+    {tag:'ADMINISTRACIÓN Y CONTROL',title:'Administración y control de la empresa',desc:'Profundizá en la organización de la empresa, los roles, los permisos, los circuitos internos y los controles que sostienen el trabajo diario.'},
+    {tag:'GESTIÓN COMERCIAL Y OPERATIVA',title:'Compras, ventas y operaciones conectadas',desc:'Comprendé cómo se relacionan clientes, proveedores, pedidos, inventarios y documentación a lo largo de una operación.'},
+    {tag:'PRÁCTICA CONTABLE ARGENTINA',title:'Circuitos contables e impuestos argentinos',desc:'Trabajá criterios de organización documental, registración y conciliación, con referencias a IVA, ARCA e Ingresos Brutos sujetas a fuente y vigencia.'},
+    {tag:'DIRECCIÓN Y FINANZAS',title:'Finanzas e indicadores para decidir',desc:'Desarrollá una lectura integral de resultados, presupuestos, flujo de fondos, márgenes y desvíos para acompañar decisiones.'}
    ]
   }
  };
@@ -2413,9 +2444,9 @@ const resourceVideoSectionHtml=()=>{
   const cards=data.items.map((v,n)=>'<article class="tutorial-guide-card"><div class="tutorial-guide-art art-'+(n+1)+'"><div class="tutorial-guide-art-top"><span>GUÍA '+String(n+1).padStart(2,'0')+'</span><b>GUÍA INTERACTIVA</b></div><div class="tutorial-guide-icon">'+solutionIcon(icons[n])+'</div><div class="tutorial-guide-art-lines"><i></i><i></i><i></i></div><span class="tutorial-guide-art-label">'+escapeHtml(v.tag)+'</span></div><div class="tutorial-guide-copy"><span class="tutorial-guide-index">TUTORIAL '+String(n+1).padStart(2,'0')+'</span><h3>'+escapeHtml(v.title)+'</h3><p>'+escapeHtml(v.desc)+'</p><div class="tutorial-guide-meta"><span>VIDEO: PRÓXIMAMENTE</span><b>GUÍA DISPONIBLE</b></div><button class="tutorial-guide-open" type="button" data-tutorial-guide="'+String(n+1)+'">Abrir guía paso a paso <span aria-hidden="true">→</span></button></div></article>').join('');
   return '<section class="tutorial-library" id="tutorial-library" aria-labelledby="tutorial-library-title"><div class="tutorial-library-heading"><div><div class="section-kicker">BIBLIOTECA DE TAREAS</div><h2 id="tutorial-library-title">¿Qué necesitás aprender a hacer?</h2><p class="solution-section-lead">Elegí una tarea concreta y seguí la guía interactiva. Cada recorrido incluye preparación, pasos y una comprobación final.</p></div><span class="tutorial-library-count">04 GUÍAS DISPONIBLES</span></div><div class="tutorial-guide-grid">'+cards+'</div><div class="tutorial-guide-detail" id="tutorialGuideDetail" hidden aria-live="polite"></div></section>';
  }
- const cards=data.items.map((v,n)=>'<article class="academy-video-card"><div class="academy-video-cover"><span class="academy-video-state">PRÓXIMAMENTE</span><span class="academy-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 10 6-10 6z"/></svg></span><small>'+escapeHtml(v.tag)+'</small></div><div class="academy-video-copy"><span class="academy-video-number">MÓDULO '+String(n+1).padStart(2,'0')+'</span><h3>'+escapeHtml(v.title)+'</h3><p>'+escapeHtml(v.desc)+'</p><span class="academy-video-caption">Narración en español argentino · Córdoba Capital</span></div></article>').join('');
- const voiceTitle=title==='Capacitación'?'Cómo serán las clases: presentadora virtual con IA, narración en español argentino y demostraciones de pantalla.':'Narración clara en español argentino, con demostraciones de pantalla y pasos fáciles de seguir.';
- return '<section class="academy-video-library"><div class="academy-video-heading"><div><div class="section-kicker">'+data.kicker+'</div><h2>'+data.title+'</h2><p class="solution-section-lead">'+data.lead+'</p></div><div class="academy-video-count">'+data.items.length+' CONTENIDOS PREVISTOS</div></div><div class="academy-video-grid">'+cards+'</div><div class="academy-video-voice"><span class="academy-voice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4m-4 0h8"/></svg></span><div><strong>'+voiceTitle+'</strong><p>'+resourceVideoVoice+'</p></div></div></section>';
+ const cards=data.items.map((v,n)=>'<article class="academy-video-card academy-course-card"><div class="academy-video-cover"><span class="academy-video-state">EN PREPARACIÓN</span><div class="academy-course-cover-mark"><b>'+String(n+1).padStart(2,'0')+'</b><span>NUBENTA ACADEMY</span></div><small>'+escapeHtml(v.tag)+'</small></div><div class="academy-video-copy"><span class="academy-video-number">PROGRAMA '+String(n+1).padStart(2,'0')+'</span><h3>'+escapeHtml(v.title)+'</h3><p>'+escapeHtml(v.desc)+'</p><span class="academy-video-caption">Recorrido formativo · Contenido en desarrollo</span></div></article>').join('');
+ const voiceTitle='Formato previsto: presentadora virtual con IA, narración natural en español argentino y demostraciones de pantalla.';
+ return '<section class="academy-video-library academy-program-library"><div class="academy-video-heading"><div><div class="section-kicker">'+data.kicker+'</div><h2>'+data.title+'</h2><p class="solution-section-lead">'+data.lead+'</p></div><div class="academy-video-count">'+data.items.length+' PROGRAMAS PREVISTOS</div></div><div class="academy-video-grid">'+cards+'</div><div class="academy-video-voice"><span class="academy-voice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4m-4 0h8"/></svg></span><div><strong>'+voiceTitle+'</strong><p>'+resourceVideoVoice+'</p></div></div></section>';
 };
 const initTutorialLibrary=()=>{
  const host=document.getElementById('tutorial-library'),detail=document.getElementById('tutorialGuideDetail');if(!host||!detail)return;
@@ -2432,6 +2463,10 @@ const initTutorialLibrary=()=>{
   if(e.target.closest('[data-tutorial-next]')){currentStep=Math.min(tutorialWalkthroughs[currentId].steps.length-1,currentStep+1);render();return}
  });
 };
+const academyNextStepHtml=()=>{
+ if(!isTraining)return '';
+ return '<section class="academy-next-step" aria-label="Otros recursos para aprender y resolver"><div><span class="section-kicker">SEGUÍ POR EL RECURSO ADECUADO</span><h2>Formación para crecer. Guías para resolver.</h2><p>NUBENTA Academy está pensada para desarrollar conocimientos y criterios en el equipo. Cuando necesitás completar una tarea concreta, tenés guías interactivas y un Centro de ayuda para consultas puntuales.</p></div><div class="academy-next-links"><a href="#tutoriales-de-uso"><span>01</span><b>Tutoriales de uso</b><small>Guías interactivas para tareas concretas</small><i>↗</i></a><a href="#centro-de-ayuda"><span>02</span><b>Centro de ayuda</b><small>Orientación para dudas y consultas</small><i>↗</i></a></div></section>';
+};
 const tutorialsFooterLinksHtml=()=>{
  if(!isTutorial)return '';
  return '<section class="tutorials-next-step" aria-label="Otros recursos de aprendizaje"><div><span class="section-kicker">¿NECESITÁS OTRA COSA?</span><h2>Seguí por el recurso indicado.</h2><p>Para resolver una consulta puntual, usá el Centro de ayuda. Para formar a todo tu equipo, conocé NUBENTA Academy.</p></div><div class="tutorials-resource-links"><a href="#centro-de-ayuda"><span>01</span><b>Centro de ayuda</b><small>Respuestas y orientación</small><i>↗</i></a><a href="#capacitacion"><span>02</span><b>NUBENTA Academy</b><small>Formación por perfil</small><i>↗</i></a></div></section>';
@@ -2439,11 +2474,11 @@ const tutorialsFooterLinksHtml=()=>{
 const academyAudienceSectionHtml=()=>{
   if(!isTraining)return '';
   const tracks=[
-   {icon:'briefcase',label:'ADMINISTRACIÓN',title:'Para quienes llevan la operación diaria',text:'Configuración, compras, ventas, documentación y seguimiento de tareas para trabajar con un circuito ordenado.'},
-   {icon:'ledger',label:'ESTUDIOS CONTABLES',title:'Para quienes gestionan información contable',text:'Organización por empresa, registraciones, conciliaciones y preparación de información para el trabajo profesional.'},
-   {icon:'chart',label:'DIRECCIÓN Y GESTIÓN',title:'Para quienes necesitan una visión integral',text:'Lectura de indicadores, presupuestos, resultados y desvíos para acompañar decisiones con información.'}
+   {icon:'briefcase',label:'ADMINISTRACIÓN',title:'Para responsables de la gestión diaria',text:'Organización de equipos, permisos, circuitos administrativos y controles para sostener una operación consistente.'},
+   {icon:'ledger',label:'ESTUDIOS CONTABLES',title:'Para profesionales y equipos contables',text:'Criterios de trabajo multiempresa, documentación, registraciones y seguimiento de temas fiscales argentinos.'},
+   {icon:'chart',label:'DIRECCIÓN Y GESTIÓN',title:'Para quienes conducen y toman decisiones',text:'Interpretación de resultados, presupuestos, indicadores y flujo de fondos para evaluar el rumbo del negocio.'}
   ];
-  return '<section class="academy-pathways" aria-labelledby="academy-pathways-title"><div class="academy-pathways-heading"><div><div class="section-kicker">FORMACIÓN POR PERFIL</div><h2 id="academy-pathways-title">Tres recorridos. Un aprendizaje útil para cada función.</h2><p class="solution-section-lead">Cada persona encuentra contenidos relacionados con su responsabilidad, sin mezclar temas ni repetir explicaciones.</p></div><span class="academy-pathways-status">ITINERARIOS EN DESARROLLO</span></div><div class="academy-pathway-grid">'+tracks.map((track,n)=>'<article class="academy-pathway-card"><div class="academy-pathway-top"><span class="academy-pathway-icon">'+solutionIcon(track.icon)+'</span><span>RECORRIDO 0'+(n+1)+'</span></div><small>'+track.label+'</small><h3>'+track.title+'</h3><p>'+track.text+'</p></article>').join('')+'</div></section>';
+  return '<section class="academy-pathways" aria-labelledby="academy-pathways-title"><div class="academy-pathways-heading"><div><div class="section-kicker">FORMACIÓN POR PERFIL</div><h2 id="academy-pathways-title">Tres recorridos. Un aprendizaje útil para cada función.</h2><p class="solution-section-lead">Cada persona encuentra contenidos relacionados con su responsabilidad, sin mezclar temas ni repetir explicaciones.</p></div><span class="academy-pathways-status">RECORRIDOS EN DESARROLLO</span></div><div class="academy-pathway-grid">'+tracks.map((track,n)=>'<article class="academy-pathway-card"><div class="academy-pathway-top"><span class="academy-pathway-icon">'+solutionIcon(track.icon)+'</span><span>RECORRIDO 0'+(n+1)+'</span></div><small>'+track.label+'</small><h3>'+track.title+'</h3><p>'+track.text+'</p></article>').join('')+'</div></section>';
  };
  const helpCenterContentHtml=()=>{
   if(!isHelp)return '';
@@ -2455,7 +2490,7 @@ const academyAudienceSectionHtml=()=>{
    {icon:'receipt',tag:'ARGENTINA · IMPUESTOS',title:'Referencias contables y fiscales',desc:'Accedé al material sobre IVA, ARCA, Ingresos Brutos y Convenio Multilateral, cuando esté publicado.',keywords:'argentina impuestos iva arca afip ingresos brutos iibb convenio multilateral contable fiscal normativa',link:'#guias-contables-y-fiscales',action:'Ver guías contables y fiscales'}
   ];
   const cards=topics.map(item=>'<article class="help-topic-card" data-help-item data-help-keywords="'+item.keywords+'"><div class="help-topic-top"><span class="help-topic-icon">'+solutionIcon(item.icon)+'</span><span>'+item.tag+'</span></div><h3>'+item.title+'</h3><p>'+item.desc+'</p><a href="'+item.link+'">'+item.action+' <span aria-hidden="true">↗</span></a></article>').join('');
-  return '<section class="help-center-content" aria-labelledby="helpTopicsTitle"><div class="help-topic-heading"><div><div class="section-kicker">EXPLORÁ POR TEMA</div><h2 id="helpTopicsTitle">Llegá al recurso indicado, sin dar vueltas.</h2><p>Elegí una categoría o usá el buscador de arriba. Cada acceso te lleva al contenido relacionado.</p></div><div class="help-topic-total"><strong>05</strong><span>ÁREAS DE AYUDA</span></div></div><div class="help-topic-grid">'+cards+'</div><div class="help-empty" id="helpSearchEmpty" hidden><strong>No encontramos ese tema.</strong><span>Probá con otra palabra, por ejemplo “Excel”, “acceso” o “reportes”.</span></div><div class="help-footer-link"><span>¿Buscabas información sobre el producto o las condiciones del servicio?</span><a href="#preguntas-frecuentes">Ir a preguntas frecuentes <span aria-hidden="true">→</span></a></div></section>';
+  return '<section class="help-center-content" aria-labelledby="helpTopicsTitle"><div class="help-topic-heading"><div><div class="section-kicker">EXPLORÁ POR TEMA</div><h2 id="helpTopicsTitle">Llegá al recurso indicado, sin dar vueltas.</h2><p>Elegí una categoría o usá el buscador de arriba. Cada acceso te lleva al contenido relacionado.</p></div><div class="help-topic-total"><strong>05</strong><span>ÁREAS DE AYUDA</span></div></div><div class="help-topic-grid">'+cards+'</div><div class="help-empty" id="helpSearchEmpty" hidden><strong>No encontramos ese tema.</strong><span>Probá con otra palabra, por ejemplo “Excel”, “acceso” o “reportes”.</span></div><div class="help-footer-link"><span>¿Buscabas información sobre el producto o las condiciones del servicio?</span><a href="#preguntas-frecuentes">Ir a preguntas frecuentes <span aria-hidden="true">→</span></a></div><div class="help-academy-link"><span><b>¿Necesitás formar a todo tu equipo?</b><small>NUBENTA Academy reúne recorridos de aprendizaje por perfil y responsabilidad.</small></span><a href="#capacitacion">Conocer Academy <span aria-hidden="true">↗</span></a></div></section>';
  };
  const aboutData={
  'Quiénes somos':['Tecnología para que la gestión empresarial sea más clara.','NUBENTA es una plataforma de gestión pensada para reunir en un solo entorno la información y los procesos que usan empresas, equipos administrativos y estudios contables. Nuestro objetivo es ayudar a ordenar el trabajo cotidiano, conectar áreas y entender mejor los números del negocio.',['Desarrollada con foco en la gestión argentina','Una experiencia clara y fácil de recorrer','Herramientas para empresas y estudios contables','Evolución a partir de necesidades reales']],
@@ -2576,7 +2611,7 @@ const moduleCards=modules.map((x)=>{const photo=isERP?erpModulePhotos[x[1]]:null
  const resourceSectionTitle={
   'Centro de ayuda':'Encontrá el tema que necesitás resolver',
   'Tutoriales de uso':'Aprendé los procesos más importantes',
-  'Capacitación':'Formación pensada para cada rol de tu equipo',
+  'Capacitación':'Programas de formación para cada rol',
   'Guías contables y fiscales':'Temas contables y fiscales de Argentina',
   'Actualidad empresarial':'Un radar editorial para anticiparte',
   'Preguntas frecuentes':'Lo que necesitás saber antes de empezar'
@@ -2584,7 +2619,7 @@ const moduleCards=modules.map((x)=>{const photo=isERP?erpModulePhotos[x[1]]:null
  const resourceSectionLead={
   'Centro de ayuda':'Recorridos para configurar tu espacio, ubicar funciones, administrar accesos y resolver consultas habituales.',
   'Tutoriales de uso':'Ejemplos y recorridos paso a paso para configurar, cargar, revisar, analizar y exportar información.',
-  'Capacitación':'Contenidos organizados por perfil y nivel para acompañar a quienes administran, registran y analizan información.',
+  'Capacitación':'Programas progresivos para desarrollar criterio y autonomía en administración, estudios contables y dirección. Las tareas puntuales se resuelven desde Tutoriales de uso.',
   'Guías contables y fiscales':'Referencias sobre IVA, ARCA, Ingresos Brutos, registración y conciliación. Cada material debe indicar fuente, jurisdicción, período y fecha de revisión.',
   'Actualidad empresarial':'Lecturas seleccionadas por relevancia para PyMEs y estudios contables. Cada ficha resume el cambio, identifica su vigencia y explica qué conviene revisar, con fuente oficial para profundizar.',
   'Preguntas frecuentes':'Respuestas sobre registro, prueba gratuita, planes, modalidades de pago, permisos, datos e integraciones.'
@@ -2605,7 +2640,7 @@ const moduleCards=modules.map((x)=>{const photo=isERP?erpModulePhotos[x[1]]:null
  '<div class="solution-visual-bottom"><span>'+(isActuality?'FUENTES OFICIALES · IMPACTO':isResource?'PARA TU TRABAJO DIARIO':'Procesos relacionados')+'</span><b>'+(isActuality?'Del cambio a la decisión':isResource?'Guías claras, paso a paso':'De la operación al análisis')+'</b></div><small class="solution-disclaimer">'+(isActuality?'Edición editorial con fuentes consultables. Verificá siempre el alcance y la vigencia antes de actuar.':isResource?'Recursos para conocer la plataforma y resolver tareas habituales.':'Representación conceptual de la propuesta y las áreas de NUBENTA.')+'</small></div>')
  + erpConnectionSection + solutionWorkSection + '<section class="solution-benefits"><div class="section-kicker">'+(isIndustry?'PARA TU ACTIVIDAD':isResource?'APRENDER CON CLARIDAD':isAbout?'NUESTRO ENFOQUE':'EL VALOR PARA TU EMPRESA')+'</div><h2>'+(solutionMarketing?solutionMarketing.benefitsTitle:isIndustry?'Una gestión que acompaña el ritmo de tu sector.':isResource?'Aprendé con claridad. Aplicá con confianza.':isAbout?(aboutBenefitTitle[title]||'Todo tu negocio, en un solo lugar.'):'Más control sobre el trabajo. Más claridad para decidir.')+'</h2><p class="solution-section-lead">'+(solutionMarketing?solutionMarketing.benefitsLead:isIndustry?'La operación, los costos y las prioridades cambian según la actividad. Por eso la gestión debe poder adaptarse a cada organización.':isResource?'El objetivo es que cada persona pueda encontrar explicaciones útiles y aplicar los pasos con confianza.':isAbout?'Diseñamos NUBENTA con foco en la claridad, la utilidad y las necesidades cotidianas de la gestión empresarial.':'NUBENTA reúne información y procesos para que tu equipo pueda dedicar menos tiempo a buscar datos y más tiempo a gestionar.')+'</p><div class="solution-benefit-grid">'+cards+'</div></section>'+
  '<section class="solution-modules" id="solution-modules"><div class="section-kicker">'+(isResource?'TEMAS Y MATERIALES':isAbout?'LO QUE NOS GUÍA':'QUÉ PODÉS GESTIONAR')+'</div><h2>'+sectionTitle+'</h2><p class="solution-section-lead">'+sectionLead+'</p><div class="solution-module-grid">'+moduleCards+'</div></section>'+
- resourceNewsSectionHtml()+academyAudienceSectionHtml()+resourceVideoSectionHtml()+tutorialsFooterLinksHtml()+helpCenterContentHtml()+'<section class="solution-workflow"><div><div class="section-kicker">'+(isResource?'APRENDIZAJE CONTINUO':isAbout?'NUESTRO COMPROMISO':isIndustry?'GESTIÓN CONECTADA':'UNA FORMA DE TRABAJAR MÁS CONECTADA')+'</div><h2>'+(solutionMarketing?solutionMarketing.workflowTitle:isResource?(resourceWorkflowTitle[title]||'Aprendé, aplicá y consultá cuando lo necesites.'):isAbout?(aboutWorkflowTitle[title]||'Tecnología útil, con expectativas claras.'):isIndustry?'De la operación diaria a una visión más completa.':'La información no debería quedar aislada en cada área.')+'</h2><p>'+(solutionMarketing?solutionMarketing.workflowText:isResource?(resourceWorkflowText[title]||'Encontrá explicaciones claras para aprender y llevar cada paso a la práctica.'):isAbout?(aboutWorkflowText[title]||'Explicamos con claridad qué ofrece cada herramienta y qué requiere configuración.'):isIndustry?'Una operación bien organizada permite relacionar compras, ventas, inventarios, costos y finanzas para seguir mejor el funcionamiento del negocio.':'Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.')+'</p><a class="btn btn-outline" href="./app.html">Explorar NUBENTA →</a></div>'+
+ resourceNewsSectionHtml()+academyAudienceSectionHtml()+resourceVideoSectionHtml()+academyNextStepHtml()+tutorialsFooterLinksHtml()+helpCenterContentHtml()+'<section class="solution-workflow"><div><div class="section-kicker">'+(isResource?'APRENDIZAJE CONTINUO':isAbout?'NUESTRO COMPROMISO':isIndustry?'GESTIÓN CONECTADA':'UNA FORMA DE TRABAJAR MÁS CONECTADA')+'</div><h2>'+(solutionMarketing?solutionMarketing.workflowTitle:isResource?(resourceWorkflowTitle[title]||'Aprendé, aplicá y consultá cuando lo necesites.'):isAbout?(aboutWorkflowTitle[title]||'Tecnología útil, con expectativas claras.'):isIndustry?'De la operación diaria a una visión más completa.':'La información no debería quedar aislada en cada área.')+'</h2><p>'+(solutionMarketing?solutionMarketing.workflowText:isResource?(resourceWorkflowText[title]||'Encontrá explicaciones claras para aprender y llevar cada paso a la práctica.'):isAbout?(aboutWorkflowText[title]||'Explicamos con claridad qué ofrece cada herramienta y qué requiere configuración.'):isIndustry?'Una operación bien organizada permite relacionar compras, ventas, inventarios, costos y finanzas para seguir mejor el funcionamiento del negocio.':'Una compra puede actualizar inventario y cuentas por pagar. Una venta puede relacionar clientes, stock, cobranzas e información financiera. NUBENTA está pensada para conectar esos circuitos y facilitar su seguimiento.')+'</p><a class="btn btn-outline" href="./app.html">Explorar NUBENTA →</a></div>'+
  '<div class="solution-steps"><div><b>01</b><span><strong>'+(isResource?'Encontrá':'Organizá')+'</strong><small>'+(isResource?'Elegí el tema o módulo que necesitás.':'Centralizá operaciones y documentación.')+'</small></span></div><div><b>02</b><span><strong>'+(isResource?'Aprendé':'Conectá')+'</strong><small>'+(isResource?'Seguí instrucciones y revisá los pasos.':'Relacioná procesos entre las áreas.')+'</small></span></div><div><b>03</b><span><strong>'+(isResource?'Aplicá':'Analizá')+'</strong><small>'+(isResource?'Llevá lo aprendido a tu trabajo.':'Consultá reportes y seguí resultados.')+'</small></span></div></div></section>'+
  '<section class="solution-final-cta"><div><div class="section-kicker">EMPEZÁ CON NUBENTA</div><h2>'+(solutionMarketing?solutionMarketing.finalTitle:isResource?(resourceFinalTitle[title]||'Conocé la plataforma y aprendé a utilizarla.'):isAbout?(aboutFinalTitle[title]||'Conocé una nueva forma de organizar tu gestión.'):'Tu empresa puede trabajar con más orden y control.')+'</h2><p>Probá NUBENTA durante 15 días y conocé cómo se adapta a tu forma de gestionar.</p></div><a class="btn btn-primary" href="./app.html">Crear mi cuenta gratis →</a></section>'+
  '<p class="solution-note">'+(isResource?(isActuality?'Edición editorial de referencia revisada al 1 de enero de 2027. Las fechas, alcances y condiciones pueden cambiar; verificá siempre la norma y el organismo emisor antes de actuar. Este contenido orienta la consulta y no reemplaza el asesoramiento profesional.':'Los materiales de ayuda, tutoriales y capacitación se habilitarán progresivamente. Las guías contables y fiscales deben consultarse según su fuente, jurisdicción, período y vigencia; no reemplazan el asesoramiento profesional ni las presentaciones ante organismos.'):'Las funcionalidades e integraciones se habilitan de acuerdo con el estado de implementación, el plan y la configuración de cada organización. Los contenidos contables y fiscales deben verificarse según su fuente y vigencia. NUBENTA no reemplaza el asesoramiento profesional ni las presentaciones ante organismos.')+'</p></section>';
