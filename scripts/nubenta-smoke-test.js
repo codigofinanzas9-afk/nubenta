@@ -927,10 +927,10 @@ check("el motor central de cálculos valida entradas y ejecuta fórmulas trazabl
 check("la app conecta el motor central al Centro de cálculos y registra el historial por empresa", () => {
   const app = fs.readFileSync(appPath, "utf8");
   const engine = fs.readFileSync(path.join(root, "nubenta-calculation-engine.js"), "utf8");
-  assert.match(app, /nubenta-calculation-engine\\.js\\?v=20270101-core-1/);
-  assert.match(app, /\\['Centro de cálculos','∑'/);
-  assert.match(app, /items:\\[0,4,5,7,33\\]/);
-  assert.match(app, /,calculationCenter\\]/);
+  assert.ok(app.includes("nubenta-calculation-engine.js?v=20270101-core-1"));
+  assert.ok(app.includes("['Centro de cálculos','∑'"), "Falta el módulo Centro de cálculos.");
+  assert.ok(app.includes("items:[0,4,5,7,33]"));
+  assert.ok(app.includes(",calculationCenter]"));
   for (const token of [
     "window.NUBENTA_CALC.breakEven",
     "window.NUBENTA_CALC.projectEvaluation",
